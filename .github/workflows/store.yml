@@ -1,0 +1,82 @@
+# Reicht jedes veröffentlichte GitHub-Release auch im Microsoft Store ein. Texte, Bilder und Trailer übernimmt der Store
+# aus der letzten Veröffentlichung. Einrichtung und Hilfe bei Fehlern: docs/store.md
+# Von Hand gestartet (Actions > Store > Run workflow) prüft er nur die Verbindung und reicht nichts ein.
+name: Store
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: store
+
+env:
+  APP_ID: 9N76VXBF3SSJ
+  RELEASE: ${{ github.event.release.tag_name }}   # leer beim Start von Hand
+
+jobs:
+  submit:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check secrets
+        id: secrets
+        shell: pwsh
+        env:
+          TENANT: ${{ secrets.STORE_TENANT_ID }}
+          SELLER: ${{ secrets.STORE_SELLER_ID }}
+          CLIENT: ${{ secrets.STORE_CLIENT_ID }}
+          SECRET: ${{ secrets.STORE_CLIENT_SECRET }}
+        run: |
+          if ($env:TENANT -and $env:SELLER -and $env:CLIENT -and $env:SECRET) { 'ready=true' >> $env:GITHUB_OUTPUT; exit 0 }
+          $text = 'Nothing was sent to the Microsoft Store: the four STORE_ secrets are not complete, see docs/store.md.'
+          if ($env:GITHUB_EVENT_NAME -eq 'release') { "::warning::$text" } else { "::error::$text"; exit 1 }
+
+      - uses: actions/checkout@v7
+        if: steps.secrets.outputs.ready
+
+      - uses: microsoft/microsoft-store-apppublisher@v1.4
+        if: steps.secrets.outputs.ready
+
+      # msstore publish löscht eine laufende Einreichung ohne Rückfrage, deshalb hier vorher abbrechen
+      - name: Check Store
+        if: steps.secrets.outputs.ready
+        shell: pwsh
+        env:
+          TENANT: ${{ secrets.STORE_TENANT_ID }}
+          SELLER: ${{ secrets.STORE_SELLER_ID }}
+          CLIENT: ${{ secrets.STORE_CLIENT_ID }}
+          SECRET: ${{ secrets.STORE_CLIENT_SECRET }}
+        run: |
+          msstore reconfigure --tenantId $env:TENANT --sellerId $env:SELLER --clientId $env:CLIENT --clientSecret $env:SECRET
+          if ($LASTEXITCODE) { '::error::Partner Center rejected the credentials. Has the client secret expired? See docs/store.md.'; exit 1 }
+          ./installer/Store/Check-Store.ps1 -AppId $env:APP_ID -Release $env:RELEASE
+
+      - name: Build
+        if: steps.secrets.outputs.ready && github.event_name == 'release'
+        shell: pwsh
+        run: dotnet build src -c Release -p:Store=true -o build-store; if ($LASTEXITCODE) { exit 1 }
+
+      - name: Pack
+        if: steps.secrets.outputs.ready && github.event_name == 'release'
+        shell: pwsh
+        run: ./installer/Store/Pack-Store.ps1 -Exe build-store/ScreenMoon.exe -Out dist-store
+
+      - name: Test package
+        if: steps.secrets.outputs.ready && github.event_name == 'release'
+        shell: powershell
+        run: ./tests/Test-Store.ps1 -Exe build-store/ScreenMoon.exe -Out dist-store/test
+
+      - name: Submit
+        if: steps.secrets.outputs.ready && github.event_name == 'release'
+        shell: pwsh
+        run: |
+          $msix = @(Get-Item dist-store/*.msix)
+          if ($msix.Count -ne 1) { throw "$($msix.Count) packages" }
+          msstore publish $msix[0].FullName --appId $env:APP_ID
+          if ($LASTEXITCODE) { '::error::The submission failed. Look for a draft in Partner Center and see docs/store.md.'; exit 1 }
+          "$($msix[0].Name) is submitted. Microsoft now checks it, after that the Store updates by itself." >> $env:GITHUB_STEP_SUMMARY

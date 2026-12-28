@@ -131,7 +131,7 @@ jobs:
           path: tests/bilder
           if-no-files-found: ignore
 
-  # Fassung für den Microsoft Store: das Artefakt ScreenMoon-Store wird im Partner Center hochgeladen (siehe docs/store.md)
+  # Fassung für den Microsoft Store. Eingereicht wird sie von store.yml, das Artefakt ist für den Weg von Hand (siehe docs/store.md)
   store:
     runs-on: windows-latest
     timeout-minutes: 30

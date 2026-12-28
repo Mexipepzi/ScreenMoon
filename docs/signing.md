@@ -26,4 +26,4 @@ How a signed ScreenMoon release is made, and what has to be set up once. The pol
 1. Raise `Version` in [ScreenMoon.csproj](../src/ScreenMoon.csproj) and write [release-notes.md](release-notes.md).
 2. Actions > Build > Run workflow, tick *Prepare a release*.
 3. Approve the signing request in SignPath (skipped until signing is set up).
-4. Check the draft under Releases and publish it. Both files must stay attached under their names: `ScreenMoon-Setup.exe` is loaded by the app, `ScreenMoon-Setup.zip` by the script versions 1.2.0 to 1.3.0.
+4. Check the draft under Releases and publish it. Publishing also submits the version to the Microsoft Store (see [store.md](store.md)). Both files must stay attached under their names: `ScreenMoon-Setup.exe` is loaded by the app, `ScreenMoon-Setup.zip` by the script versions 1.2.0 to 1.3.0.
