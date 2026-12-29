@@ -39,6 +39,11 @@ Check (Wait { (TaskState) -eq 2 }) "Autostart wie dort eingeschaltet (Zustand $(
 Check (-not (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue).ScreenMoon) 'kein Eintrag unter Run'
 Start-Sleep 3
 Check (@(Moon).Count -eq 1) 'läuft noch'
+# so ruft Claude Code ScreenMoon auf (Agents.cs); ohne KI-Feld muss der Aufruf still und sofort enden
+$alias = "$env:LOCALAPPDATA\Microsoft\WindowsApps\ScreenMoon.exe"
+$i = New-Object Diagnostics.ProcessStartInfo $alias, '-ClaudeHook'; $i.UseShellExecute = $false; $i.RedirectStandardInput = $i.RedirectStandardOutput = $true
+$h = [Diagnostics.Process]::Start($i); $h.StandardInput.Write('{}'); $h.StandardInput.Close()
+Check ($h.WaitForExit(15000) -and $h.ExitCode -eq 0 -and $h.StandardOutput.ReadToEnd() -eq '') 'Aufruf durch Claude Code über den festen Namen'
 Check (Quit) 'beendet sich auf das Signal'
 Check (-not (Get-ChildItem $env:LOCALAPPDATA\CrashDumps -Filter 'ScreenMoon*' -ErrorAction SilentlyContinue)) 'kein Absturz'
 

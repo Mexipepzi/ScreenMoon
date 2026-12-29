@@ -40,10 +40,18 @@
             <uap:DisplayName>ScreenMoon</uap:DisplayName>
           </uap3:Protocol>
         </uap3:Extension>
+        <!-- fester Name, unter dem Claude Code ScreenMoon aufruft (Agents.cs) -->
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="ScreenMoon.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap3:AppExecutionAlias>
+            <desktop:ExecutionAlias Alias="ScreenMoon.exe" />
+          </uap3:AppExecutionAlias>
+        </uap3:Extension>
       </Extensions>
     </Application>
   </Applications>
   <Capabilities>
+    <!-- Feld "Benachrichtigungen" im Bildschirmschoner (Notices.cs) -->
+    <uap3:Capability Name="userNotificationListener" />
     <rescap:Capability Name="runFullTrust" />
   </Capabilities>
 </Package>

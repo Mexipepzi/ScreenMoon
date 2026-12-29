@@ -357,6 +357,9 @@ class Setup
                 if (k != null && SamePath(ProgramPath(k.GetValue("ScreenMoon") as string), Self)) k.DeleteValue("ScreenMoon", false);
             if (SamePath(ProgramPath(ReadValue(linkKey + @"\shell\open\command", "")), Self)) Registry.CurrentUser.DeleteSubKeyTree(linkKey, false);
 
+            // sonst würde Claude Code bei jeder Antwort ein Programm suchen, das es nicht mehr gibt
+            try { if (!sandbox && ClaudeCode.Connected) ClaudeCode.Connect(false); } catch (Exception) { }
+
             // auch selbst angelegte Verknüpfungen auf diese Installation, etwa auf dem Desktop
             foreach (var l in Shortcuts()) if (SamePath(Path.GetDirectoryName(l.Value), folder)) TryDelete(l.Key);
 

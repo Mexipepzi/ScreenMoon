@@ -1,0 +1,46 @@
+name: tmp-ki
+on: { push: { branches: [claude/project-thread-om48xx] } }
+permissions: { contents: read }
+jobs:
+  ki:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - shell: pwsh
+        run: |
+          dotnet build src -c Release -o build; if ($LASTEXITCODE) { exit 1 }
+          dotnet build tests/Ki -o build-ki; if ($LASTEXITCODE) { exit 1 }
+      - shell: pwsh
+        run: ./build-ki/KiTest.exe build/ScreenMoon.exe bilder
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: bilder, path: bilder }
+  echt:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - shell: pwsh
+        run: |
+          dotnet build src -c Release -o build; dotnet build tests/Ki -o build-ki; if ($LASTEXITCODE) { exit 1 }
+          npm install -g @anthropic-ai/claude-code 2>&1 | Select-Object -Last 2
+          $f = Start-Process python 'tests/tmp-e2e/fake.py' -PassThru -NoNewWindow
+          $s = Start-Process build-ki/KiTest.exe 'build/ScreenMoon.exe bilder serve' -PassThru -NoNewWindow -RedirectStandardOutput serve.txt
+          Start-Sleep 5
+          Get-Content $HOME/.claude/settings.json
+          mkdir proj | Out-Null; cd proj
+          $env:ANTHROPIC_BASE_URL='http://127.0.0.1:8765'; $env:ANTHROPIC_API_KEY='dummykey-dummykey-20ch'; $env:CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC='1'
+          'GO b' | claude -p --permission-mode default
+          "Datei: $(Get-Content ok.txt -ErrorAction SilentlyContinue)"
+          cd ..; Start-Sleep 2; Get-Content serve.txt -Encoding utf8
+          if (-not (Test-Path proj/ok.txt)) { exit 1 }
+  store:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - shell: pwsh
+        run: dotnet build src -c Release -p:Store=true -o build-store; if ($LASTEXITCODE) { exit 1 }
+      - shell: powershell
+        run: ./tests/Test-Store.ps1 -Exe build-store/ScreenMoon.exe -Out dist-store/test

@@ -604,18 +604,6 @@ Personnaliser l'écran de veille
 Diseñar salvapantallas
 Ekran koruyucuyu tasarla
 Zaprojektuj wygaszacz
-+ UHR
-+ CLOCK
-+ HORLOGE
-+ RELOJ
-+ SAAT
-+ ZEGAR
-+ WETTER
-+ WEATHER
-+ MÉTÉO
-+ TIEMPO
-+ HAVA
-+ POGODA
 DUPLIZIEREN
 DUPLICATE
 DUPLIQUER
@@ -4282,12 +4270,6 @@ Impossible d'appliquer cette résolution pour le moment. Vérifie RÉSOLUTION da
 Ahora no se puede aplicar esta resolución. Compruébalo en los ajustes, en RESOLUCIÓN.
 Bu çözünürlük şu anda ayarlanamıyor. Ayarlarda ÇÖZÜNÜRLÜK bölümüne bak.
 Nie można teraz ustawić tej rozdzielczości. Sprawdź ustawienia w zakładce ROZDZIELCZOŚĆ.
-+ MUSIK
-+ MUSIC
-+ MUSIQUE
-+ MÚSICA
-+ MÜZİK
-+ MUZYKA
 > MUSIK
 > MUSIC
 > MUSIQUE
@@ -4377,7 +4359,265 @@ CLOCKS, WEATHER AND YOUR MUSIC,
 HORLOGES, MÉTÉO ET TA MUSIQUE,
 RELOJES, TIEMPO Y TU MÚSICA,
 SAATLER, HAVA DURUMU VE MÜZİĞİN,
-ZEGARY, POGODA I TWOJA MUZYKA,";
+ZEGARY, POGODA I TWOJA MUZYKA,
++ ELEMENT …
++ ELEMENT …
++ ÉLÉMENT …
++ ELEMENTO …
++ ÖGE …
++ ELEMENT …
+BENACHRICHTIGUNGEN
+NOTIFICATIONS
+NOTIFICATIONS
+NOTIFICACIONES
+BİLDİRİMLER
+POWIADOMIENIA
+KI
+AI
+IA
+IA
+YAPAY ZEKA
+AI
+> BENACHRICHTIGUNGEN
+> NOTIFICATIONS
+> NOTIFICATIONS
+> NOTIFICACIONES
+> BİLDİRİMLER
+> POWIADOMIENIA
+> KI
+> AI
+> IA
+> IA
+> YAPAY ZEKA
+> AI
+ANZAHL
+NUMBER
+NOMBRE
+CANTIDAD
+SAYI
+LICZBA
+INHALT
+CONTENT
+CONTENU
+CONTENIDO
+İÇERİK
+TREŚĆ
+NUR PROGRAMM
+APP ONLY
+APP SEULE
+SOLO LA APP
+YALNIZCA UYGULAMA
+TYLKO PROGRAM
+MIT TEXT
+WITH TEXT
+AVEC TEXTE
+CON TEXTO
+METİNLE
+Z TEKSTEM
+MIT PASSWORT
+WITH PASSWORD
+AVEC MOT DE PASSE
+CON CONTRASEÑA
+PAROLA VARKEN
+PRZY HAŚLE
+VERBERGEN
+HIDE
+MASQUER
+OCULTAR
+GİZLE
+UKRYJ
+ZEIGEN
+SHOW
+AFFICHER
+MOSTRAR
+GÖSTER
+POKAŻ
+ZUGRIFF IN WINDOWS …
+ACCESS IN WINDOWS …
+ACCÈS DANS WINDOWS …
+ACCESO EN WINDOWS …
+WINDOWS ERİŞİMİ …
+DOSTĘP W WINDOWS …
+FERTIGE ANTWORTEN
+FINISHED ANSWERS
+RÉPONSES FINIES
+RESPUESTAS LISTAS
+BİTEN YANITLAR
+GOTOWE ODPOWIEDZI
+OFFENE KI-APPS
+OPEN AI APPS
+APPS IA OUVERTES
+APPS DE IA ABIERTAS
+AÇIK YZ UYGULAMALARI
+OTWARTE APLIKACJE AI
+VERBINDEN
+CONNECT
+CONNECTER
+CONECTAR
+BAĞLA
+POŁĄCZ
+TRENNEN
+DISCONNECT
+DÉCONNECTER
+DESCONECTAR
+BAĞLANTIYI KES
+ROZŁĄCZ
+NICHT GEFUNDEN
+NOT FOUND
+INTROUVABLE
+NO ENCONTRADO
+BULUNAMADI
+NIE ZNALEZIONO
+WINDOWS LÄSST SCREENMOON DIE BENACHRICHTIGUNGEN NICHT LESEN. KLICKE RECHTS AUF ZUGRIFF.
+WINDOWS DOES NOT LET SCREENMOON READ NOTIFICATIONS. CLICK ACCESS ON THE RIGHT.
+WINDOWS NE LAISSE PAS SCREENMOON LIRE LES NOTIFICATIONS. CLIQUE SUR ACCÈS À DROITE.
+WINDOWS NO DEJA QUE SCREENMOON LEA LAS NOTIFICACIONES. HAZ CLIC EN ACCESO A LA DERECHA.
+WINDOWS, SCREENMOON'UN BİLDİRİMLERİ OKUMASINA İZİN VERMİYOR. SAĞDAKİ ERİŞİM'E TIKLA.
+WINDOWS NIE POZWALA SCREENMOON CZYTAĆ POWIADOMIEŃ. KLIKNIJ DOSTĘP PO PRAWEJ.
+DIESES WINDOWS GIBT BENACHRICHTIGUNGEN NICHT WEITER.
+THIS WINDOWS DOES NOT SHARE NOTIFICATIONS.
+CE WINDOWS NE TRANSMET PAS LES NOTIFICATIONS.
+ESTE WINDOWS NO COMPARTE LAS NOTIFICACIONES.
+BU WINDOWS BİLDİRİMLERİ PAYLAŞMIYOR.
+TEN WINDOWS NIE UDOSTĘPNIA POWIADOMIEŃ.
+ZEIGT DIE NEUESTEN BENACHRICHTIGUNGEN VON WINDOWS. SIE BLEIBEN AUF DIESEM PC.
+SHOWS THE LATEST WINDOWS NOTIFICATIONS. THEY STAY ON THIS PC.
+MONTRE LES DERNIÈRES NOTIFICATIONS DE WINDOWS. ELLES RESTENT SUR CE PC.
+MUESTRA LAS ÚLTIMAS NOTIFICACIONES DE WINDOWS. SE QUEDAN EN ESTE PC.
+WINDOWS'UN SON BİLDİRİMLERİNİ GÖSTERİR. BU BİLGİSAYARDA KALIRLAR.
+POKAZUJE NAJNOWSZE POWIADOMIENIA WINDOWS. ZOSTAJĄ NA TYM KOMPUTERZE.
+CLAUDE CODE FRAGT HIER NACH. CLAUDE, CHATGPT UND ANDERE ÖFFNEST DU PER KNOPF.
+CLAUDE CODE ASKS HERE. OPEN CLAUDE, CHATGPT AND OTHERS WITH A BUTTON.
+CLAUDE CODE DEMANDE ICI. OUVRE CLAUDE, CHATGPT ET D'AUTRES AVEC UN BOUTON.
+CLAUDE CODE PREGUNTA AQUÍ. ABRE CLAUDE, CHATGPT Y OTROS CON UN BOTÓN.
+CLAUDE CODE BURADA SORAR. CLAUDE, CHATGPT VE DİĞERLERİNİ DÜĞMEYLE AÇ.
+CLAUDE CODE PYTA TUTAJ. CLAUDE, CHATGPT I INNE OTWORZYSZ PRZYCISKIEM.
+VERBUNDEN. GILT FÜR CLAUDE CODE AUF DIESEM PC, AUCH IN DER CLAUDE-APP.
+CONNECTED. APPLIES TO CLAUDE CODE ON THIS PC, ALSO IN THE CLAUDE APP.
+CONNECTÉ. VAUT POUR CLAUDE CODE SUR CE PC, AUSSI DANS L'APP CLAUDE.
+CONECTADO. VALE PARA CLAUDE CODE EN ESTE PC, TAMBIÉN EN LA APP DE CLAUDE.
+BAĞLANDI. BU BİLGİSAYARDAKİ CLAUDE CODE İÇİN GEÇERLİ, CLAUDE UYGULAMASINDA DA.
+POŁĄCZONO. DOTYCZY CLAUDE CODE NA TYM KOMPUTERZE, TAKŻE W APLIKACJI CLAUDE.
+GETRENNT. CLAUDE CODE FRAGT NUR NOCH SELBST.
+DISCONNECTED. CLAUDE CODE NOW ONLY ASKS BY ITSELF.
+DÉCONNECTÉ. CLAUDE CODE NE DEMANDE PLUS QUE CHEZ LUI.
+DESCONECTADO. CLAUDE CODE YA SOLO PREGUNTA ÉL MISMO.
+BAĞLANTI KESİLDİ. CLAUDE CODE ARTIK YALNIZCA KENDİSİ SORAR.
+ROZŁĄCZONO. CLAUDE CODE PYTA JUŻ TYLKO U SIEBIE.
+DIE EINSTELLUNGEN VON CLAUDE CODE SIND NICHT LESBAR. ES WURDE NICHTS GEÄNDERT.
+THE CLAUDE CODE SETTINGS CANNOT BE READ. NOTHING WAS CHANGED.
+LES RÉGLAGES DE CLAUDE CODE SONT ILLISIBLES. RIEN N'A ÉTÉ MODIFIÉ.
+NO SE PUEDEN LEER LOS AJUSTES DE CLAUDE CODE. NO SE HA CAMBIADO NADA.
+CLAUDE CODE AYARLARI OKUNAMIYOR. HİÇBİR ŞEY DEĞİŞTİRİLMEDİ.
+NIE MOŻNA ODCZYTAĆ USTAWIEŃ CLAUDE CODE. NIC NIE ZMIENIONO.
+KLICK DANEBEN: ZURÜCK ZUM BILDSCHIRMSCHONER
+CLICK BESIDE IT: BACK TO THE SCREENSAVER
+CLIC À CÔTÉ : RETOUR À L'ÉCRAN DE VEILLE
+CLIC AL LADO: VOLVER AL SALVAPANTALLAS
+YANINA TIKLA: EKRAN KORUYUCUYA DÖN
+KLIKNIJ OBOK: POWRÓT DO WYGASZACZA
+mein-projekt
+my-project
+mon-projet
+mi-proyecto
+projem
+moj-projekt
+Bis gleich!
+See you soon!
+À tout de suite !
+¡Hasta ahora!
+Görüşürüz!
+Do zobaczenia!
+Neuer Termin
+New event
+Nouveau rendez-vous
+Nueva cita
+Yeni randevu
+Nowe spotkanie
+Morgen, 10 Uhr
+Tomorrow, 10 am
+Demain, 10 h
+Mañana, 10:00
+Yarın, 10.00
+Jutro, 10:00
+Kein Zugriff auf Benachrichtigungen
+No access to notifications
+Pas d'accès aux notifications
+Sin acceso a las notificaciones
+Bildirimlere erişim yok
+Brak dostępu do powiadomień
+Wartet auf deine Antwort
+Waiting for your answer
+Attend ta réponse
+Espera tu respuesta
+Yanıtını bekliyor
+Czeka na twoją odpowiedź
+Ist fertig
+Is done
+A terminé
+Ha terminado
+Bitti
+Gotowe
+ANZEIGEN
+VIEW
+VOIR
+VER
+GÖRÜNTÜLE
+ZOBACZ
+Darf Claude {0} benutzen?
+May Claude use {0}?
+Claude peut-il utiliser {0} ?
+¿Puede Claude usar {0}?
+Claude {0} kullanabilir mi?
+Czy Claude może użyć {0}?
+ERLAUBEN
+ALLOW
+AUTORISER
+PERMITIR
+İZİN VER
+ZEZWÓL
+ABLEHNEN
+DENY
+REFUSER
+DENEGAR
+REDDET
+ODMÓW
+SEITE
+PAGE
+PAGE
+PÁGINA
+SAYFA
+STRONA
+ÖFFNEN
+OPEN
+OUVRIR
+ABRIR
+AÇ
+OTWÓRZ
+GELESEN
+READ
+LU
+LEÍDO
+OKUNDU
+PRZECZYTANE
+NÄCHSTE
+NEXT
+SUIVANTE
+SIGUIENTE
+SONRAKİ
+NASTĘPNA
+UHR
+CLOCK
+HORLOGE
+RELOJ
+SAAT
+ZEGAR
+WETTER
+WEATHER
+MÉTÉO
+TIEMPO
+HAVA DURUMU
+POGODA";
 }
 
 // ================================================================ Einstellungen
@@ -5995,6 +6235,8 @@ class BlackForm : Form
     public Func<bool> Buttons = () => false;
     public bool HasButtons { get { return stage != null && stage.HasButtons; } }
     public Action PointerMoved;
+    public Action<Action> Guard = a => a();     // fragt vor geschützten Knöpfen nach dem Passwort
+    public FeedView Feed { get { return stage == null ? null : stage.Feed; } }
     bool pointer;                       // Zeiger ist zu sehen
     ItemPainter.Part pressed;
 
@@ -6126,7 +6368,7 @@ class BlackForm : Form
         base.OnMouseUp(e);
         if (mouse) { Back(true); return; }
         var b = pressed == null ? null : stage.ButtonAt(e.Location);
-        if (b != null && b.Id == pressed.Id && b.Click != null && e.Button == MouseButtons.Left) b.Click();
+        if (b != null && b.Id == pressed.Id && b.Click != null && e.Button == MouseButtons.Left) { if (b.Guarded) Guard(b.Click); else b.Click(); }
         pressed = null;
         PointerMoved();
     }
@@ -6271,7 +6513,12 @@ class BlackScreen
     int lastInput;
     bool leaving, closed, unlocked, cursor;
 
-    public bool Locked { get { return pass.Length > 0 && !unlocked; } }
+    DateTime openUntil = DateTime.MinValue;     // nach dem Passwort für einen Knopf (KI) bleibt kurz alles bedienbar
+    Action after;                       // was nach dem Passwort passiert, null = Bildschirmschoner beenden
+    GuestWindow guest;                  // Fenster von Claude, ChatGPT ... über dem Bildschirmschoner
+    const int OpenSeconds = 60;
+
+    public bool Locked { get { return pass.Length > 0 && !unlocked && DateTime.UtcNow >= openUntil; } }
 
     // light = auch das Hintergrundlicht senken, scene = Bildschirmschoner statt Schwarz, others = dasselbe für die anderen Bildschirme,
     // auto = von selbst gestartet: Mausbewegung beendet, und der PC darf wie sonst schlafen gehen
@@ -6332,8 +6579,10 @@ class BlackScreen
             f.MoveEnds = auto;
             f.Key = key;
             f.Back = Leave;
-            if (Locked) f.Ask = AskPassword;
-            f.Buttons = () => forms.Exists(o => o.HasButtons);
+            if (Locked) f.Ask = () => { if (Locked) AskPassword(null); else Leave(false); };
+            f.Buttons = () => guest != null || pointer.Enabled || forms.Exists(o => o.HasButtons);
+            f.Guard = Guard;
+            if (f.Feed != null) { f.Feed.Private = () => Locked; f.Feed.Open = OpenGuest; }
             f.PointerMoved = PointerMoved;
             f.FormClosing += (s, e) => { if (!closed && e.CloseReason != CloseReason.WindowsShutDown) { e.Cancel = true; Leave(false); } };
             forms.Add(f);
@@ -6351,6 +6600,14 @@ class BlackScreen
     void Front()
     {
         var now = Foreground();
+        if (guest != null)
+        {
+            int still = DimmerContext.IdleSeconds();
+            if (pass.Length > 0 && still < OpenSeconds) openUntil = DateTime.UtcNow.AddSeconds(OpenSeconds);
+            if (!guest.Alive || still >= (pass.Length > 0 ? OpenSeconds : 300)) CloseGuest();
+            else if (!guest.Owns(now) && !forms.Exists(f => f.Handle == now)) Focus(guest.Handle);        // kein anderes Programm dazwischen
+            return;
+        }
         bool ours = false;
         foreach (var f in forms) { Raise(f.Handle); if (f.Handle == now) ours = true; }
         if (ours) return;
@@ -6363,7 +6620,8 @@ class BlackScreen
     public void Leave(bool mouse)
     {
         if (leaving) return;
-        if (Locked) { AskPassword(); return; }
+        if (guest != null) { CloseGuest(); return; }
+        if (Locked) { AskPassword(null); return; }
         leaving = true;
         hint.Stop();
         if (light) Hardware.Dark(false);
@@ -6371,21 +6629,56 @@ class BlackScreen
         last.Start();
     }
 
+    void Guard(Action action)
+    {
+        if (!Locked) { action(); return; }
+        AskPassword(action);
+    }
+
+    void OpenGuest(IntPtr window)
+    {
+        if (leaving || window == IntPtr.Zero) return;
+        CloseGuest();
+        guest = new GuestWindow(window, Screen.FromHandle(forms[0].Handle).WorkingArea);
+        Focus(window);
+        forms[0].ShowHint(new[] { Lang.T("KLICK DANEBEN: ZURÜCK ZUM BILDSCHIRMSCHONER") });
+    }
+
+    void CloseGuest()
+    {
+        if (guest == null) return;
+        guest.Back();
+        guest = null;
+        openUntil = DateTime.MinValue;
+        if (leaving) return;
+        forms[0].ShowHint(null);
+        foreach (var f in forms) f.ForgetMouse();
+        Front();
+    }
+
     void PointerMoved()
     {
         if (leaving) return;
+        if (pass.Length > 0 && !Locked) openUntil = DateTime.UtcNow.AddSeconds(OpenSeconds);
         ShowCursor(true);
         foreach (var f in forms) f.ShowPointer(true);
         pointer.Stop();
         pointer.Start();
     }
 
-    void AskPassword()
+    void AskPassword(Action then)
     {
         if (leaving) return;
         if (forms[0].Asking) { forms[0].Activate(); return; }       // Klick auf einem anderen Bildschirm: weiter im Feld tippen
         lastInput = Environment.TickCount;
-        forms[0].ShowPanel(pass, () => { unlocked = true; forms[0].HidePanel(); Leave(true); });
+        after = then;
+        forms[0].ShowPanel(pass, () =>
+        {
+            forms[0].HidePanel();
+            if (after == null) { unlocked = true; Leave(true); return; }
+            openUntil = DateTime.UtcNow.AddSeconds(OpenSeconds);
+            after();
+        });
         forms[0].Activate();
         forms[0].PanelUsed = () => lastInput = Environment.TickCount;
         ShowCursor(true);
@@ -6404,6 +6697,7 @@ class BlackScreen
     {
         if (closed) return;
         leaving = closed = true;
+        CloseGuest();
         guard.Dispose(); hint.Dispose(); last.Dispose(); idle.Dispose(); pointer.Dispose();
         if (light) Hardware.Dark(false);
         if (!auto) KeepAwake(false);
@@ -9863,15 +10157,17 @@ class Place
 }
 
 // Eine Uhr oder ein Wetter-Feld. Lage und Größe sind Anteile des Bildschirms, damit es auf jedem gleich aussieht.
-enum ItemKind { Clock, Weather, Music }
+enum ItemKind { Clock, Weather, Music, Agents, Notices }
 
 class SceneItem
 {
-    static readonly string[] Names = { "uhr", "wetter", "musik" };      // so stehen sie in der ScreenMoon.ini, Reihenfolge wie ItemKind
+    static readonly string[] Names = { "uhr", "wetter", "musik", "ki", "meldungen" };      // so stehen sie in der ScreenMoon.ini, Reihenfolge wie ItemKind
     public ItemKind Kind;
     public bool Clock { get { return Kind == ItemKind.Clock; } }
     public bool Weather { get { return Kind == ItemKind.Weather; } }
     public bool Music { get { return Kind == ItemKind.Music; } }
+    public bool Agents { get { return Kind == ItemKind.Agents; } }
+    public bool Notices { get { return Kind == ItemKind.Notices; } }
     public double X = 0.5, Y = 0.5;         // Mitte
     public double Size = 0.12;              // Höhe der großen Schrift
     public int Font, Font2 = -1;            // Font2 für Datum, Ort und die kleineren Texte, -1 = wie Font
@@ -9882,7 +10178,7 @@ class SceneItem
     public bool H12;                        // Uhr
     public int Precision = 2;               // 0 = nur Stunden ... 6 = Nanosekunden
     public int Date;                        // 0 = keins, 1 = kurz, 2 = lang
-    public bool Fahrenheit, Icon = true, Words = true, Range = true, Wind;        // Wetter; bei Musik: -, Cover, Interpret, Fortschritt, Knöpfe
+    public bool Fahrenheit, Icon = true, Words = true, Range = true, Wind;        // Wetter; bei Musik: -, Cover, Interpret, Fortschritt, Knöpfe; bei KI: -, -, fertige Antworten, offene Apps, trotz Passwort zeigen; bei Meldungen: -, -, Text, -, trotz Passwort zeigen (Anzahl in Precision)
 
     public const double MinSize = 0.015, MaxSize = 0.6;
 
@@ -9894,7 +10190,7 @@ class SceneItem
             var f = new List<string>
             {
                 Names[(int)Kind], Whole(X), Whole(Y), Whole(Size), ItemPainter.FontKey(Font) + (Font2 < 0 ? "" : ";" + ItemPainter.FontKey(Font2)), Scene.Hex(Fore), Scene.Hex(Back), b(ShowPlace),
-                b(Weather ? Fahrenheit : H12), Clock ? Precision.ToString() : b(Icon), Clock ? Date.ToString() : b(Words), b(Range), b(Wind)
+                b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : b(Icon), Clock ? Date.ToString() : b(Words), b(Range), b(Wind)
             };
             if (Place != null) f.AddRange(new[] { Uri.EscapeDataString(Place.Name), Place.Num(Place.Lat), Place.Num(Place.Lon), Uri.EscapeDataString(Place.Zone) });
             return string.Join("|", f.ToArray());
@@ -9918,7 +10214,7 @@ class SceneItem
         i.Fore = Scene.ReadHex(f[5], Color.White);
         i.Back = Scene.ReadHex(f[6], Color.Empty);
         i.ShowPlace = f[7] == "1";
-        if (!i.Clock) { i.Fahrenheit = f[8] == "1"; i.Icon = a == 1; i.Words = b == 1; }
+        if (!i.Clock) { i.Fahrenheit = f[8] == "1"; i.Icon = a == 1; i.Words = b == 1; if (i.Notices) i.Precision = (int)Within(a, 1, 6); }
         else { i.H12 = f[8] == "1"; i.Precision = (int)Within(a, 0, 6); i.Date = (int)Within(b, 0, 2); }
         i.Range = f[11] == "1";
         i.Wind = f[12] == "1";
@@ -10294,9 +10590,9 @@ static class ItemPainter
     static readonly Dictionary<int, FontFamily> families = new Dictionary<int, FontFamily>();
     static readonly Dictionary<int, float> widths = new Dictionary<int, float>();
     static readonly Dictionary<int, Font> fonts = new Dictionary<int, Font>();
-    static readonly StringFormat Tight = MakeFormat();
+    internal static readonly StringFormat Tight = MakeFormat();
 
-    public class Part { public char Kind; public string Text; public float X, Y, W, Em; public int Font; public double Value; public string Id; public float H; public Action Click; }       // Id = Knopf mit der Fläche W x H, Click = null: gerade gesperrt       // T = Text, D = Ziffern, I = Wettersymbol, bei Musik: M = Text bis zur Breite W, C = Cover, B = Fortschritt, K = Knopf mit Symbol
+    public class Part { public char Kind; public string Text; public float X, Y, W, Em; public int Font; public double Value; public string Id; public float H; public Action Click; public bool Guarded; }       // Id = Knopf mit der Fläche W x H, Click = null: gerade gesperrt, Guarded = fragt zuerst nach dem Passwort       // T = Text, D = Ziffern, I = Wettersymbol, bei Musik: M = Text bis zur Breite W, C = Cover, B = Fortschritt, K = Knopf mit Symbol
     public class Block { public readonly List<Part> Parts = new List<Part>(); public RectangleF Box; public string Key = ""; public NowPlaying Music; }
 
     static StringFormat MakeFormat()
@@ -10360,7 +10656,7 @@ static class ItemPainter
         return FontStyle.Bold | FontStyle.Italic;
     }
 
-    static Font Get(int font, float px)
+    internal static Font Get(int font, float px)
     {
         int size = Math.Max(8, (int)Math.Round(px * 4)), key = font * 1000000 + size;
         Font f;
@@ -10389,7 +10685,7 @@ static class ItemPainter
         return widths[key] = w;
     }
 
-    static float TextWidth(int font, string s) { float w = 0; foreach (char c in s) w += CharWidth(font, c); return w; }
+    internal static float TextWidth(int font, string s) { float w = 0; foreach (char c in s) w += CharWidth(font, c); return w; }
 
     // Ziffern stehen in gleich breiten Feldern, sonst zittert die Uhr
     static float DigitWidth(int font)
@@ -10416,7 +10712,7 @@ static class ItemPainter
         var s = Style(f);
         return f.GetLineSpacing(s) / (float)f.GetEmHeight(s);
     }
-    static float LineHeight(int font) { return Math.Min(MaxLine, Spacing(font)); }
+    internal static float LineHeight(int font) { return Math.Min(MaxLine, Spacing(font)); }
 
     // Bei der Digitaluhr werden auch Datum und Temperatur aus Balken gezeichnet, solange es nur Zahlen sind
     static bool AsDigits(int font, string s)
@@ -10524,7 +10820,7 @@ static class ItemPainter
         return f.GetCellAscent(s) / (float)f.GetEmHeight(s) + Lift(font);
     }
     // Schriften mit sehr viel Luft über und unter den Zeichen rutschen sonst aus ihrer Zeile
-    static float Lift(int font) { return Math.Min(0, MaxLine - Spacing(font)) / 2; }
+    internal static float Lift(int font) { return Math.Min(0, MaxLine - Spacing(font)) / 2; }
 
     // ---------- Musik: links das Cover, daneben Titel, Interpret, Fortschritt und Knöpfe
     public const string Previous = "zurück", Toggle = "pause", Next = "weiter";
@@ -10656,7 +10952,7 @@ static class ItemPainter
             foreach (var p in block.Parts)
             {
                 if (p.Kind == 'I') { WeatherIcon(g, p.Text[0] - '0', p.Text[1] == 'd', new RectangleF(p.X, p.Y + p.Em * (Ascent(p.Font) - 0.97f), p.Em * 1.1f, p.Em * 1.1f), it.Fore); continue; }
-                if (p.Kind != 'T' && p.Kind != 'D') { DrawMusic(g, it, block, p, brush, hot); continue; }
+                if (p.Kind != 'T' && p.Kind != 'D') { if (it.Music) DrawMusic(g, it, block, p, brush, hot); else Feed.Draw(g, it, p, brush, hot); continue; }
                 var font = Get(p.Font, p.Em);
                 float x = p.X, y = p.Y + Lift(p.Font) * p.Em;
                 if (p.Kind == 'T') { g.DrawString(p.Text, font, brush, x, y, Tight); continue; }
@@ -11126,7 +11422,7 @@ class Stage : Control
     {
         long now = AtomTime.UtcTicks;
         var music = Music();
-        return scene.Items.ConvertAll(i => ItemPainter.Build(i, ClientSize, now, music)).ToArray();
+        return scene.Items.ConvertAll(i => i.Agents || i.Notices ? ScreenMoon.Feed.Build(i, ClientSize, Feed) : ItemPainter.Build(i, ClientSize, now, music)).ToArray();
     }
 
     protected NowPlaying Music()
@@ -11137,6 +11433,8 @@ class Stage : Control
 
     // ---------- Knöpfe in Elementen. Maus und Tasten bekommt das Fenster dahinter und reicht sie weiter.
     string hot;
+    FeedView feed;
+    public FeedView Feed { get { return feed ?? (feed = new FeedView { Example = Example }); } }
     public bool HasButtons { get { return blocks != null && Array.Exists(blocks, b => b.Parts.Exists(p => p.Id != null)); } }
 
     // Knopf unter dem Punkt, null = keiner
@@ -12559,10 +12857,10 @@ class SceneForm : TermForm
     public Action<Scene> Test;
     readonly EditStage stage;
     readonly string before;
-    readonly Panel clock, weather, music, ground;
+    readonly Panel clock, weather, music, notices, agents, ground;
     readonly Label hint;
     readonly TermButton copy, delete, undo;
-    readonly List<Action<SceneItem>> loadClock = new List<Action<SceneItem>>(), loadWeather = new List<Action<SceneItem>>(), loadMusic = new List<Action<SceneItem>>();
+    readonly List<Action<SceneItem>> loadClock = new List<Action<SceneItem>>(), loadWeather = new List<Action<SceneItem>>(), loadMusic = new List<Action<SceneItem>>(), loadNotices = new List<Action<SceneItem>>(), loadAgents = new List<Action<SceneItem>>();
     TermValue groundKind, whole, shade;
     TermColors groundColor;
     TermButton file;
@@ -12599,21 +12897,30 @@ class SceneForm : TermForm
         Controls.Add(stage);
 
         int y = 46 + high + 10;
-        var addClock = SmallButton("+ UHR", 0, y, left);
-        addClock.Click += (s, e) => Add(new SceneItem { X = 0.5, Y = FreeY(), Size = 0.12 });
-        var addWeather = SmallButton("+ WETTER", 1, y, left);
-        addWeather.Click += (s, e) =>
+        var add = SmallButton("+ ELEMENT …", 0, y, left);
+        var menu = new TermMenu();
+        Action<string, Action> entry = (text, act) => menu.Items.Add(Lang.T(text), null, delegate { act(); });
+        entry("UHR", () => Add(new SceneItem { X = 0.5, Y = FreeY(), Size = 0.12 }));
+        entry("WETTER", () =>
         {
             using (var f = new PlaceForm(false))
                 if (f.ShowDialog(this) == DialogResult.OK) Add(new SceneItem { Kind = ItemKind.Weather, X = 0.5, Y = FreeY(), Size = 0.1, Place = f.Chosen, ShowPlace = true });
-        };
-        var addMusic = SmallButton("+ MUSIK", 2, y, left);
-        addMusic.Click += (s, e) => Add(new SceneItem { Kind = ItemKind.Music, X = 0.5, Y = FreeY(), Size = 0.045, Wind = true });
-        copy = SmallButton("DUPLIZIEREN", 3, y, left);
+        });
+        entry("MUSIK", () => Add(new SceneItem { Kind = ItemKind.Music, X = 0.5, Y = FreeY(), Size = 0.045, Wind = true }));
+        entry("BENACHRICHTIGUNGEN", () =>
+        {
+            Add(new SceneItem { Kind = ItemKind.Notices, X = 0.5, Y = FreeY(), Size = 0.026, Font = 1, Precision = 3, Back = Color.Black });
+            AskNotices();
+        });
+        entry("KI", () => Add(new SceneItem { Kind = ItemKind.Agents, X = 0.5, Y = FreeY(), Size = 0.026, Font = 1, Back = Color.Black }));
+        menu.Style();
+        add.Click += (s, e) => menu.Show(add, new Point(0, -menu.PreferredSize.Height));
+        Disposed += delegate { menu.Dispose(); };
+        copy = SmallButton("DUPLIZIEREN", 1, y, left);
         copy.Click += (s, e) => Duplicate();
-        delete = SmallButton("LÖSCHEN", 4, y, left);
+        delete = SmallButton("LÖSCHEN", 2, y, left);
         delete.Click += (s, e) => Delete();
-        undo = SmallButton("RÜCKGÄNGIG", 5, y, left);
+        undo = SmallButton("RÜCKGÄNGIG", 3, y, left);
         undo.Click += (s, e) => Undo();
 
         hint = Theme.MakeLabel("", Theme.Muted, 24, y + 38);
@@ -12625,6 +12932,10 @@ class SceneForm : TermForm
         BuildWeather();
         music = SidePanel(left, high);
         BuildMusic();
+        notices = SidePanel(left, high);
+        BuildNotices();
+        agents = SidePanel(left, high);
+        BuildAgents();
         ground = SidePanel(left, high);
         BuildGround();
 
@@ -12660,10 +12971,10 @@ class SceneForm : TermForm
         Finish();
     }
 
-    static readonly string[] Small = { "+ UHR", "+ WETTER", "+ MUSIK", "DUPLIZIEREN", "LÖSCHEN", "RÜCKGÄNGIG" };
+    static readonly string[] Small = { "+ ELEMENT …", "DUPLIZIEREN", "LÖSCHEN", "RÜCKGÄNGIG" };
     TermButton SmallButton(string text, int i, int y, int left)
     {
-        // Breite nach der Länge des Textes, sonst passen sechs nicht nebeneinander
+        // Breite nach der Länge des Textes, damit lange Wörter passen
         int sum = 0, before = 0;
         for (int k = 0; k < Small.Length; k++) { int n = Lang.T(Small[k]).Length + 3; sum += n; if (k < i) before += n; }
         int room = left - (Small.Length - 1) * 8, x = room * before / sum;
@@ -12780,6 +13091,55 @@ class SceneForm : TermForm
         LookRows(p, l, "SCHRIFT TEXT", 132);
     }
 
+    static readonly string[] LockNames = { "VERBERGEN", "ZEIGEN" };
+
+    void BuildNotices()
+    {
+        var p = notices;
+        var l = loadNotices;
+        p.Controls.Add(Theme.MakeLabel("> BENACHRICHTIGUNGEN", Theme.Fg, 0, 0));
+        Choice(p, l, "ANZAHL", new[] { "1", "2", "3", "4", "5", "6" }, 24, i => i.Precision - 1, (i, v) => i.Precision = v + 1);
+        Choice(p, l, "INHALT", new[] { "NUR PROGRAMM", "MIT TEXT" }, 50, i => i.Words ? 1 : 0, (i, v) => i.Words = v == 1);
+        Choice(p, l, "MIT PASSWORT", LockNames, 76, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
+        var access = new TermButton("ZUGRIFF IN WINDOWS …", 0, 104, Side, 24);
+        access.Click += (s, e) => { if (Notices.State == Notices.Access.Unknown) AskNotices(); else Notices.OpenSettings(); };
+        p.Controls.Add(access);
+        LookRows(p, l, "SCHRIFT TEXT", 134);
+    }
+
+    // Windows zeigt dabei höchstens beim ersten Mal eine Frage
+    void AskNotices()
+    {
+        Notices.Ask(a =>
+        {
+            try { BeginInvoke((MethodInvoker)delegate { if (!IsDisposed) ShowHint(); }); }
+            catch (InvalidOperationException) { }       // Fenster schon zu
+        });
+    }
+
+    void BuildAgents()
+    {
+        var p = agents;
+        var l = loadAgents;
+        p.Controls.Add(Theme.MakeLabel("> KI", Theme.Fg, 0, 0));
+        p.Controls.Add(new TermLeader("CLAUDE CODE", 0, 22, 144, 24));
+        var link = new TermButton("", 150, 22, Side - 150, 24);
+        link.Click += (s, e) =>
+        {
+            bool on = !ClaudeCode.Connected;
+            try { ClaudeCode.Connect(on); hint.Text = Lang.T(on ? "VERBUNDEN. GILT FÜR CLAUDE CODE AUF DIESEM PC, AUCH IN DER CLAUDE-APP." : "GETRENNT. CLAUDE CODE FRAGT NUR NOCH SELBST."); }
+            catch (Exception) { hint.Text = Lang.T("DIE EINSTELLUNGEN VON CLAUDE CODE SIND NICHT LESBAR. ES WURDE NICHTS GEÄNDERT."); }
+            LoadValues();
+        };
+        l.Add(i => link.Text = Lang.T(ClaudeCode.Connected ? "TRENNEN" : ClaudeCode.Installed ? "VERBINDEN" : "NICHT GEFUNDEN"));
+        l.Add(i => link.Enabled = ClaudeCode.Installed);
+        p.Controls.Add(link);
+        Choice(p, l, "FERTIGE ANTWORTEN", OffOn, 50, i => i.Words ? 1 : 0, (i, v) => i.Words = v == 1);
+        Choice(p, l, "OFFENE KI-APPS", OffOn, 76, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
+        Choice(p, l, "MIT PASSWORT", LockNames, 102, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
+        LookRows(p, l, "SCHRIFT TEXT", 132);
+    }
+
     void BuildWeather()
     {
         var p = weather;
@@ -12863,7 +13223,7 @@ class SceneForm : TermForm
             whole.Value = g.Whole ? 1 : 0;
             ShowGroundRows();
         }
-        else foreach (var load in it.Weather ? loadWeather : it.Music ? loadMusic : loadClock) load(it);
+        else foreach (var load in it.Weather ? loadWeather : it.Music ? loadMusic : it.Notices ? loadNotices : it.Agents ? loadAgents : loadClock) load(it);
         loading = false;
         undo.Enabled = marks.Count > 0;
     }
@@ -12875,6 +13235,8 @@ class SceneForm : TermForm
         clock.Visible = it != null && it.Clock;
         weather.Visible = it != null && it.Weather;
         music.Visible = it != null && it.Music;
+        notices.Visible = it != null && it.Notices;
+        agents.Visible = it != null && it.Agents;
         ground.Visible = it == null;
         copy.Enabled = delete.Enabled = it != null;
         ShowHint();
@@ -12886,6 +13248,10 @@ class SceneForm : TermForm
         hint.Text = Lang.T(it == null ? "KLICKE AUF EIN ELEMENT, UM ES ZU ÄNDERN."
             : it.Weather ? "WETTERDATEN: OPEN-METEO.COM (CC BY 4.0). DORTHIN GEHEN NUR DIE KOORDINATEN DES ORTES."
             : it.Music ? "ZEIGT, WAS IN WINDOWS LÄUFT, SONST NICHTS. KLICK NEBEN DIE KNÖPFE BEENDET."
+            : it.Notices ? (Notices.State == Notices.Access.Denied ? "WINDOWS LÄSST SCREENMOON DIE BENACHRICHTIGUNGEN NICHT LESEN. KLICKE RECHTS AUF ZUGRIFF."
+                : Notices.State == Notices.Access.Missing ? "DIESES WINDOWS GIBT BENACHRICHTIGUNGEN NICHT WEITER."
+                : "ZEIGT DIE NEUESTEN BENACHRICHTIGUNGEN VON WINDOWS. SIE BLEIBEN AUF DIESEM PC.")
+            : it.Agents ? "CLAUDE CODE FRAGT HIER NACH. CLAUDE, CHATGPT UND ANDERE ÖFFNEST DU PER KNOPF."
             : it.Precision == 6 ? "NACH ATOMUHR GESTELLT. WINDOWS MISST IN 100 NS, DIE LETZTEN 2 STELLEN SIND GESCHÄTZT."
             : "ZIEHEN = VERSCHIEBEN, ECKE ODER MAUSRAD = GRÖSSE, ALT = NICHT EINRASTEN, ENTF = LÖSCHEN");
     }
@@ -14856,6 +15222,7 @@ class DimmerContext : ApplicationContext
         ui.CreateControl();
         Hardware.RecoverDark();
         ApplySettings();
+        ClaudeCode.Repair();
         timer.Start();
 
         // Monitor an-/abgesteckt oder PC aufgewacht: kurz warten, bis der Monitor antwortet, dann neu suchen
@@ -15033,6 +15400,7 @@ class DimmerContext : ApplicationContext
         mode = newMode;
         Theme.Motion = settings.Motion;
         Theme.IntroAlways = settings.IntroAlways;
+        if (black == null) RunAgents();
 
         normalIcon = Icons.ToIcon(Icons.Normal(settings, Icons.TrayColor()));
         dimIcon = Icons.ToIcon(Icons.Dimmed(settings, Icons.TrayColor()));
@@ -15215,15 +15583,24 @@ class DimmerContext : ApplicationContext
             if (settingsForm != null) settingsForm.S.BlackKnown = true;
         }
         var key = settingsForm != null ? settingsForm.S.Keys[6] : settings.Keys[6];
+        if (scene != null) RunAgents(scene, others);
         black = new BlackScreen(key, explain, scene == null && mode != "overlay", scene, others, auto, pass, () =>
         {
             black = null;
+            RunAgents();
             var next = afterBlack;
             afterBlack = null;
             if (next != null) ui.BeginInvoke((MethodInvoker)delegate { if (!quitting) next(); });
             if (screensChanged) { screensChanged = false; RestartScreenTimer(); }
         });
     }
+
+    // Rückfragen von Claude Code nimmt ScreenMoon nur an, wenn ein KI-Feld sie auch zeigt
+    void RunAgents(Scene scene, Scene others)
+    {
+        Agents.Run((scene != null && scene.Items.Exists(i => i.Agents)) || (others != null && others.Items.Exists(i => i.Agents)));
+    }
+    void RunAgents() { RunAgents(settings.Scene, settings.ForOthers()); }
 
     void EndBlack() { if (black != null) black.Close(); }
 
