@@ -15,6 +15,7 @@ static class Start
     [STAThread]
     static int Main(string[] args)
     {
+        if (args.Length == 1 && args[0] == AgentHook.Switch) return AgentHook.Run();       // von Claude Code gestartet, siehe Agents.cs
         try
         {
 #if STORE

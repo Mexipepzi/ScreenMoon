@@ -26,6 +26,10 @@ All features listed here are included in the [latest version](../../releases/lat
 - Now playing: title, artist, cover and progress of whatever plays in Spotify, your browser or another app, with previous, pause and next buttons. Move the mouse to get the pointer, click next to the buttons to leave. Needs Windows 10 1809 or newer
 - Every font installed in Windows, and a second one for the date and the smaller texts. With the DIGITAL font, a date made of numbers looks like the clock
 - Design it with the mouse: drag everything anywhere in the preview, pull a corner to resize, everything snaps into place, undo with Ctrl + Z
+- Windows notifications, if you want: the latest one to six, with their text or only the name of the app
+- AI, if you want: read what Claude Code asks and answer it right there (allow, deny or pick an option), read its finished answers. Show the chat, scroll through the last messages, write back, and switch between AIs, projects and chats. Claude projects, ChatGPT and Gemini open as a small pop-up on top of the screensaver. An optional button brings the window of Claude, ChatGPT and others on top of the screensaver
+- Notifications and AI as cards or chat bubbles: round, square or in pixel style with the pixel size you like, and a background as transparent as you want
+- With a screensaver password, notifications and AI stay hidden until you enter it, unless you choose to show them. Answering and opening windows always needs the password
 - Background: a color, your own picture or video, a starry sky or digital rain
 - Six templates to start from
 - Share your design as a code or link, see below
@@ -126,6 +130,8 @@ ScreenMoon has no account, no ads and no usage statistics. The full [privacy pol
 | GitHub | About once a day: looks for a new version and the list of community presets. When you open the About tab: names and pictures of the contributors | Nothing about you or your settings, only the version of ScreenMoon | Settings > System, check for updates. Without it, the preset list is not loaded either |
 | [Open-Meteo](https://open-meteo.com/) | Only for a screensaver with weather and when you search for a place | The coordinates of the places you chose, the text of your search | Do not use weather |
 | Time servers (PTB, Cloudflare, Microsoft) | Only while a clock with seconds is on screen, at most once an hour | A time request without personal data | Do not show seconds |
+
+Notifications and AI messages are only shown, never saved and never sent. With the chat history switched on, the screensaver also reads the latest chats that Claude Code keeps on your PC. A message you type there is handed to your own Claude Code (`claude --resume`), which sends it to Anthropic as usual. To ask you in the screensaver, ScreenMoon adds two hooks to the settings of Claude Code (`.claude/settings.json` in your user folder), only after you click Connect. Disconnect removes them again. If you use the version from the Microsoft Store, disconnect before you uninstall it.
 
 As with every connection on the internet, these services see your IP address. Everything else, including your settings and your list of programs and websites, stays on your PC. A code or link you share contains only what you ticked.
 
