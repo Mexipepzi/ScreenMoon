@@ -3,7 +3,7 @@ on: { push: { branches: [claude/project-thread-om48xx] } }
 permissions: { contents: read }
 jobs:
   ki:
-    strategy: { fail-fast: false, matrix: { n: [1, 2, 3] } }
+    strategy: { fail-fast: false, matrix: { n: [1] } }
     runs-on: windows-latest
     timeout-minutes: 15
     steps:

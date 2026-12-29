@@ -13759,14 +13759,14 @@ class SceneForm : TermForm
         Choice(p, l, "KNOPF KI ÖFFNEN", OffOn, 72, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
         Choice(p, l, "MIT PASSWORT", LockNames, 96, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
         Choice(p, l, "CHATVERLAUF", new[] { "AUS", "KLEIN", "MITTEL", "GROSS" }, 120, i => i.Chat, (i, v) => i.Chat = v);
-        p.Controls.Add(new TermLeader("CLAUDE-PROJEKTE", 0, 145, 144, 24));
-        var links = new TermButton("", 150, 145, Side - 150, 24);
+        p.Controls.Add(new TermLeader("CLAUDE-PROJEKTE", 0, 144, 144, 24));
+        var links = new TermButton("", 150, 144, Side - 150, 24);
         links.Click += (s, e) => { using (var f = new LinksForm()) if (f.ShowDialog(this) == DialogResult.OK) LoadValues(); };
         l.Add(i => links.Text = Chats.Links.Count == 0 ? Lang.T("EINTRAGEN …") : Lang.T("{0} BEARBEITEN …", Chats.Links.Count));
         p.Controls.Add(links);
-        ShapeRows(p, l, 171);
-        LookRows(p, l, "SCHRIFT TEXT", 273);
-        ClearRow(p, l, 472);
+        ShapeRows(p, l, 168);
+        LookRows(p, l, "SCHRIFT TEXT", 267);
+        ClearRow(p, l, 464);
         p.Height += Theme.Px(24);
     }
 
