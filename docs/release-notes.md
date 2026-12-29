@@ -1,12 +1,19 @@
-# ScreenMoon 1.4.0
+# ScreenMoon 1.4.1
 
 ## What's new
 
-- **ScreenMoon is now a real program** (ScreenMoon.exe) instead of a PowerShell script. No console window flashes up at the start or when you click a link.
-- **Easier to install:** double-click ScreenMoon-Setup.exe, nothing to extract.
-- **Free software under the GPL v3.** GitHub builds every version in public from the source code.
+The screensaver has four new elements. Add them in the **Screensaver** tab, in the design window with **+ ELEMENT**.
 
-## Update
+- **Music:** title, artist, cover and progress of what is playing, with previous, pause and next buttons.
+- **Lyrics** in time with the music, from your own folder with .lrc files or, only if you switch it on, from LRCLIB.
+- **Notifications:** the latest Windows notifications, with their text or only the name of the app.
+- **AI:** read questions and answers from Claude Code and reply right there. Open Claude projects, ChatGPT and Gemini as a small pop-up.
 
-- From version 1.2.0 on, the update works as usual with one click. Your settings are kept and the script version is removed.
-- The program is not signed yet, so Windows may show a warning.
+Also new: **all Windows fonts** for clocks, dates and texts. With the DIGITAL font, a date made of numbers looks like the clock.
+
+With a screensaver password, notifications and AI stay hidden until you enter it, unless you choose to show them.
+
+## Fixed
+
+- After an import, the reminder to save now stands next to the SAVE button and stays until you save or cancel.
+- Volume and media keys no longer end the screensaver.

@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <!-- Die einzige Stelle für die Versionsnummer: Programm, Dateieigenschaften, Setup und Release lesen sie von hier. -->
-    <Version>1.4.0</Version>
+    <Version>1.4.1</Version>
     <!-- Seit Windows 10 1803 in Windows enthalten, es muss also nichts nachinstalliert werden. -->
     <TargetFramework>net472</TargetFramework>
     <OutputType>WinExe</OutputType>
