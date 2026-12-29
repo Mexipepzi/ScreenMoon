@@ -131,7 +131,7 @@ static class KiTest
             }
         Lang.Missing = null;
         Lang.Set("de");
-        missing.RemoveAll(s => s == "CLAUDE CODE" || s == "OK" || s.Length == 1);
+        missing.RemoveAll(s => s == "CLAUDE CODE" || s == "OK" || s == "10" || s.Length == 1);
         Check(missing.Count == 0, "Übersetzungen vollständig " + string.Join(" / ", missing.ToArray()));
     }
 
@@ -309,11 +309,12 @@ static class KiTest
     }
     static bool OnTop(Process p) { var r = Screen.PrimaryScreen.Bounds; uint id; GetWindowThreadProcessId(WindowFromPoint(new Point(r.Width / 2, r.Height / 2)), out id); return id == p.Id; }
 
+    static int look;
     static Scene Fields(bool openly)
     {
         var s = Scene.Preset(2);
         s.Items[0].Y = 0.2; s.Items[0].Size = 0.16;
-        s.Items.Add(new SceneItem { Kind = ItemKind.Agents, X = 0.32, Y = 0.68, Size = 0.026, Font = 1, Back = Color.FromArgb(48, 52, 66), Clear = 30, Bubbles = true, Wind = openly });
+        s.Items.Add(new SceneItem { Kind = ItemKind.Agents, X = 0.32, Y = 0.68, Size = 0.026, Font = 1, Back = Color.FromArgb(48, 52, 66), Clear = 30, Bubbles = true, Form = look, Frame = look == SceneItem.Pixels ? SceneItem.Strong : SceneItem.Thin, Wind = openly });
         s.Items.Add(new SceneItem { Kind = ItemKind.Notices, X = 0.76, Y = 0.68, Size = 0.026, Font = 1, Precision = 3, Back = Color.FromArgb(48, 52, 66), Clear = 30, Wind = openly });
         return s;
     }
@@ -363,6 +364,7 @@ static class KiTest
         Check(Until(() => over, 3), "nächster Klick beendet");
 
         // mit Passwort
+        look = SceneItem.Pixels;
         b = start(Password.Make("abcd"));
         p = Hook(Permission("dotnet build", ""));
         Until(() => Button(b, "zeigen") != null); Shot("8-passwort-verborgen");
@@ -372,6 +374,7 @@ static class KiTest
         SendKeys.SendWait("falsch{ENTER}"); Wait(0.5); Check(Black(b).Asking && Button(b, "-ja") == null, "falsches Passwort zeigt nichts");
         SendKeys.SendWait("abcd{ENTER}"); Wait(0.5);
         Check(!over && Until(() => Button(b, "-ja") != null, 3), "richtiges Passwort zeigt die Rückfrage, der Bildschirmschoner bleibt");
+        Wait(1); Shot("10-pixel");
         Check(Press(b, "-ja") && Decision(p, out d) == "allow", "erlaubt mit Passwort");
         typeof(BlackScreen).GetField("openUntil", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(b, DateTime.MinValue);
         Wait(0.3);
@@ -425,8 +428,15 @@ static class KiTest
         Application.ThreadException -= caught;
     }
 
+    static bool Shown(Control c, string text)
+    {
+        foreach (Control k in c.Controls) if (k.Visible && (k.Text == text || Shown(k, text))) return true;
+        return false;
+    }
+
     static void Editor()
     {
+        look = SceneItem.Rounded;
         foreach (var l in new[] { "de", "en", "fr", "pl" })
         {
             Lang.Set(l);
@@ -442,7 +452,9 @@ static class KiTest
                 st.Changed(); st.Pick(1); Wait(0.3); Shot("gestalten-stil");
                 foreach (var i in st.Scene.Items) { i.Bubbles = true; i.Form = SceneItem.Pixels; i.Frame = SceneItem.Strong; }
                 st.Changed(); st.Pick(1); Wait(0.3); Shot("gestalten-pixel");
+                Check(Shown(f, "PIXELGRÖSSE") && !Shown(f, "RUNDUNG"), "KI: Pixelgröße statt Rundung");
                 st.Pick(2); Wait(0.3); Shot("gestalten-pixel-meldungen");
+                Check(Shown(f, "PIXELGRÖSSE") && !Shown(f, "RUNDUNG"), "Benachrichtigungen: Pixelgröße statt Rundung");
                 foreach (Control c in f.Controls) if (c is TermButton && c.Text.StartsWith("+")) { ((TermButton)c).PerformClick(); Wait(0.4); Shot("gestalten-menue"); break; }
             }
         }

@@ -13249,7 +13249,7 @@ class SceneForm : TermForm
         var round = p.Controls[p.Controls.Count - 1];
         Choice(p, load, "PIXELGRÖSSE", Grains, y + 52, i => i.Grain - 1, (i, v) => i.Grain = v + 1);
         var pixel = p.Controls[p.Controls.Count - 1];
-        load.Add(i => { pixel.Visible = i.Form == SceneItem.Pixels; round.Visible = !pixel.Visible; round.Enabled = i.Form == SceneItem.Rounded; });
+        load.Add(i => { bool on = i.Form == SceneItem.Pixels; pixel.Visible = on; round.Visible = !on; round.Enabled = i.Form == SceneItem.Rounded; });
         Choice(p, load, "RAHMEN", FrameNames, y + 78, i => i.Frame, (i, v) => i.Frame = v);
     }
 
