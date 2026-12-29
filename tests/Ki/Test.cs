@@ -141,6 +141,11 @@ static class KiTest
             Check(SceneItem.Parse(i.Line).Line == i.Line && SceneItem.Parse(i.Line).Kind == i.Kind, "gespeichert und gelesen: " + i.Line);
         var plain = SceneItem.Parse(new SceneItem { Kind = ItemKind.Agents, Bubbles = true, Clear = 35 }.Line);
         Check(plain.Bubbles && plain.Clear == 35 && !SceneItem.Parse(new SceneItem { Kind = ItemKind.Notices, Clear = 100 }.Line).Bubbles, "Stil und Durchsichtigkeit gespeichert");
+        var shaped = new SceneItem { Kind = ItemKind.Notices, Bubbles = true, Clear = 100, Form = SceneItem.Pixels, Grain = 10, Frame = SceneItem.NoFrame };
+        var back = SceneItem.Parse(shaped.Line);
+        Check(back.Line == shaped.Line && back.Form == shaped.Form && back.Grain == 10 && back.Frame == shaped.Frame && back.Bubbles && back.Clear == 100, "Form, Pixelgröße und Rahmen gespeichert");
+        var older = SceneItem.Parse("ki|5000|5000|260|1|FFFFFF|303442|0|1030|1|1|0|0");
+        Check(older.Bubbles && older.Clear == 30 && older.Form == SceneItem.Rounded && older.Grain == 5 && older.Frame == SceneItem.Thin, "Element der vorigen Testfassung gelesen");
         foreach (bool bubbles in new[] { false, true })
             foreach (bool button in new[] { false, true })
                 Check(Feed.Build(new SceneItem { Kind = ItemKind.Agents, Size = 0.03, Bubbles = bubbles, Range = button }, new Size(1600, 900), new FeedView { Example = true }).Parts.Exists(q => q.Id != null && q.Id.StartsWith("ki-app-")) == button, "Knopf zum Öffnen " + (button ? "an" : "aus") + (bubbles ? ", Chatblasen" : ", Karte"));
@@ -435,6 +440,9 @@ static class KiTest
                 if (l != "de") continue;
                 foreach (var i in st.Scene.Items) { i.Bubbles = !i.Bubbles; i.Range = false; }
                 st.Changed(); st.Pick(1); Wait(0.3); Shot("gestalten-stil");
+                foreach (var i in st.Scene.Items) { i.Bubbles = true; i.Form = SceneItem.Pixels; i.Frame = SceneItem.Strong; }
+                st.Changed(); st.Pick(1); Wait(0.3); Shot("gestalten-pixel");
+                st.Pick(2); Wait(0.3); Shot("gestalten-pixel-meldungen");
                 foreach (Control c in f.Controls) if (c is TermButton && c.Text.StartsWith("+")) { ((TermButton)c).PerformClick(); Wait(0.4); Shot("gestalten-menue"); break; }
             }
         }

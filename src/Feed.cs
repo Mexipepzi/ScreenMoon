@@ -52,6 +52,7 @@ static class Feed
 
         public void Open(float pad)
         {
+            pad += Pixel(Item, Em) * 0.5f / Em;
             open.Push(new Frame { At = Block.Parts.Count, Y = y, X = left, W = W, Widest = widest, Pad = pad * Em });
             left += pad * Em;
             W -= 2 * pad * Em;
@@ -65,7 +66,13 @@ static class Feed
             EndRow();
             var f = open.Pop();
             y += f.Pad;
-            float w = narrow ? Math.Min(f.W, widest + 2 * f.Pad) : f.W;
+            float w = narrow ? Math.Min(f.W, widest + 2 * f.Pad) : f.W, px = Pixel(Item, Em);
+            if (px > 0 && look != Inset)
+            {
+                // ganze Pixel, dann passt auch der Abstand zu dem, was folgt
+                w = Math.Min((float)Math.Ceiling(w / px), (float)Math.Floor(f.W / px)) * px;
+                y = f.Y + (float)Math.Ceiling((y - f.Y) / px) * px;
+            }
             Block.Parts.Insert(f.At, new ItemPainter.Part { Kind = 'P', Text = "", Em = Em, X = f.X, Y = f.Y, W = w, H = y - f.Y, Value = look });
             left = f.X;
             W = f.W;
@@ -76,7 +83,7 @@ static class Feed
         public void Face(string name)
         {
             float d = Em * 1.7f;
-            Block.Parts.Add(new ItemPainter.Part { Kind = 'O', Text = name.Length == 0 ? "?" : char.IsHighSurrogate(name[0]) && name.Length > 1 ? name.Substring(0, 2) : name.Substring(0, 1).ToUpperInvariant(), Em = Em * 0.85f, Font = Item.SmallFont, X = left - Em * 2.2f, Y = y - d, W = d, H = d, Value = FaceColor(name).ToArgb() });
+            Block.Parts.Add(new ItemPainter.Part { Kind = 'O', Text = name.Length == 0 ? "?" : char.IsHighSurrogate(name[0]) && name.Length > 1 ? name.Substring(0, 2) : name.Substring(0, 1).ToUpperInvariant(), Em = Em * 0.85f, Font = Item.SmallFont, X = left - Em * 2.2f - Tail(Item, Em), Y = y - d, W = d, H = d, Value = FaceColor(name).ToArgb() });
         }
 
         // ganze Zeile; rechts steht zum Beispiel die Uhrzeit. Kind: M = normal, m = blasser
@@ -214,7 +221,7 @@ static class Feed
     static Sheet Start(SceneItem it, Size stage, float wide)
     {
         var s = new Sheet(it, stage, wide);
-        if (it.Bubbles) s.Indent(2.2f); else s.Open(1);
+        if (it.Bubbles) s.Indent(2.2f + Tail(it, s.Em) / s.Em); else s.Open(1);
         return s;
     }
 
@@ -363,11 +370,16 @@ static class Feed
     }
 
     // ---------- Zeichnen
+    // Größe eines Pixels im Pixel-Stil, sonst 0
+    static float Pixel(SceneItem it, float em) { return it.Form == SceneItem.Pixels ? Math.Max(1, (float)Math.Round(em * 0.06f * it.Grain)) : 0; }
+    static float Tail(SceneItem it, float em) { return 2 * Pixel(it, em); }        // so weit ragt der Zipfel einer Pixel-Blase heraus
+
     // Ecken: oben links, oben rechts, unten rechts, unten links
     static GraphicsPath Round(float x, float y, float w, float h, float r, float last)
     {
         var path = new GraphicsPath();
-        r = Math.Max(0.5f, Math.Min(r, Math.Min(w, h) / 2));
+        r = Math.Min(r, Math.Min(w, h) / 2);
+        if (r < 0.5f) { path.AddRectangle(new RectangleF(x, y, w, h)); return path; }
         last = Math.Max(0.5f, Math.Min(r, last));
         path.AddArc(x, y, 2 * r, 2 * r, 180, 90);
         path.AddArc(x + w - 2 * r, y, 2 * r, 2 * r, 270, 90);
@@ -377,23 +389,65 @@ static class Feed
         return path;
     }
 
+    // Ecken als Treppe mit so vielen Stufen, unten links auf Wunsch ein Zipfel statt der Ecke
+    static PointF[] Stairs(float x, float y, float w, float h, float pixel, int steps, bool tail)
+    {
+        float r = x + w, b = y + h;
+        var all = new List<PointF>();
+        for (int i = steps; i > 0; i--) { all.Add(new PointF(x + (steps - i) * pixel, y + i * pixel)); all.Add(new PointF(x + (steps - i + 1) * pixel, y + i * pixel)); }
+        all.Add(new PointF(x + steps * pixel, y));
+        for (int i = 0; i < steps; i++) { all.Add(new PointF(r - (steps - i) * pixel, y + i * pixel)); all.Add(new PointF(r - (steps - i) * pixel, y + (i + 1) * pixel)); }
+        all.Add(new PointF(r, y + steps * pixel));
+        for (int i = steps; i > 0; i--) { all.Add(new PointF(r - (steps - i) * pixel, b - i * pixel)); all.Add(new PointF(r - (steps - i + 1) * pixel, b - i * pixel)); }
+        all.Add(new PointF(r - steps * pixel, b));
+        int way = tail ? -1 : 1;
+        for (int i = 0; i < steps; i++) { all.Add(new PointF(x + way * (steps - i) * pixel, b - i * pixel)); all.Add(new PointF(x + way * (steps - i) * pixel, b - (i + 1) * pixel)); }
+        all.Add(new PointF(x, b - steps * pixel));
+        return all.ToArray();
+    }
+
+    // Fläche in der gewählten Form. round = Rundung bei mittlerer Einstellung, line = Rahmen, beides darf fehlen (Color.Empty)
+    static void Shape(Graphics g, SceneItem it, float em, float x, float y, float w, float h, float round, bool bubble, Color fill, Color line, float thick)
+    {
+        if (it.Form == SceneItem.Pixels)
+        {
+            float px = Math.Max(1, Math.Min(Pixel(it, em), (float)Math.Floor(Math.Min(w, h) / 6)));
+            x = (float)Math.Round(x); y = (float)Math.Round(y);
+            w = (float)Math.Ceiling(w / px - 0.01f) * px; h = (float)Math.Ceiling(h / px - 0.01f) * px;
+            var was = g.SmoothingMode;
+            g.SmoothingMode = SmoothingMode.None;       // harte Kanten
+            using (var path = new GraphicsPath(FillMode.Alternate))
+            {
+                if (line.A > 0)
+                {
+                    var inner = Stairs(x + px, y + px, w - 2 * px, h - 2 * px, px, 1, bubble);
+                    if (fill.A > 0) using (var b = new SolidBrush(fill)) g.FillPolygon(b, inner);
+                    path.AddPolygon(inner);
+                }
+                path.AddPolygon(Stairs(x, y, w, h, px, 2, bubble));
+                var c = line.A > 0 ? line : fill;
+                if (c.A > 0) using (var b = new SolidBrush(c)) g.FillPath(b, path);
+            }
+            g.SmoothingMode = was;
+            return;
+        }
+        float r = it.Form == SceneItem.Box ? 0 : round * it.Grain / 5;
+        using (var path = Round(x, y, w, h, r, bubble ? em * 0.2f : r))
+        {
+            if (fill.A > 0) using (var b = new SolidBrush(fill)) g.FillPath(b, path);
+            if (line.A > 0) using (var pen = new Pen(line, thick)) g.DrawPath(pen, path);
+        }
+    }
+
     static Color Faint(int alpha, Color c) { return Color.FromArgb(alpha, c); }
 
     static void Panel(Graphics g, SceneItem it, ItemPainter.Part p)
     {
         int look = (int)p.Value;
-        if (look == Inset)
-        {
-            using (var path = Round(p.X, p.Y, p.W, p.H, p.Em * 0.45f, p.Em * 0.45f))
-            using (var b = new SolidBrush(Faint(26, it.Fore))) g.FillPath(b, path);
-            return;
-        }
-        if (it.Back.A == 0 && look == Card) return;
-        using (var path = Round(p.X, p.Y, p.W, p.H, p.Em * 0.95f, look == Bubble ? p.Em * 0.2f : p.Em * 0.95f))
-        {
-            if (it.Back.A > 0) using (var b = new SolidBrush(Faint(255 * (100 - it.Clear) / 100, it.Back))) g.FillPath(b, path);
-            using (var pen = new Pen(Faint(it.Back.A > 0 ? 34 : 110, it.Fore), Math.Max(1, p.Em * 0.04f))) g.DrawPath(pen, path);
-        }
+        if (look == Inset) { Shape(g, it, p.Em * 0.6f, p.X, p.Y, p.W, p.H, p.Em * 0.45f, false, Faint(26, it.Fore), Color.Empty, 0); return; }
+        bool filled = it.Back.A > 0, strong = it.Frame == SceneItem.Strong;
+        var line = it.Frame == SceneItem.NoFrame || (!filled && !strong && look == Card) ? Color.Empty : Faint(strong ? 255 : filled ? 40 : 110, it.Fore);
+        Shape(g, it, p.Em, p.X, p.Y, p.W, p.H, p.Em * 0.95f, look == Bubble, filled ? Faint(255 * (100 - it.Clear) / 100, it.Back) : Color.Empty, line, Math.Max(1, p.Em * (strong ? 0.12f : 0.04f)));
     }
 
     public static void Draw(Graphics g, SceneItem it, ItemPainter.Part p, Brush brush, string hot)
@@ -406,7 +460,7 @@ static class Feed
         {
             if (p.Kind == 'O')
             {
-                using (var b = new SolidBrush(Color.FromArgb((int)p.Value))) g.FillEllipse(b, p.X, p.Y, p.W, p.H);
+                Shape(g, it, p.Em * 0.8f, p.X, p.Y, p.W, p.H, p.W, false, Color.FromArgb((int)p.Value), Color.Empty, 0);
                 f.Alignment = f.LineAlignment = StringAlignment.Center;
                 g.DrawString(p.Text, font, Brushes.White, new RectangleF(p.X, p.Y, p.W, p.H), f);
                 return;
@@ -418,9 +472,7 @@ static class Feed
             }
             int look = (int)p.Value;
             bool on = p.Click != null, light = on && p.Id == hot, strong = look == Strong, choice = look >= Option;
-            float round = choice ? p.Em * 0.8f : p.H / 2;
-            using (var path = Round(p.X, p.Y, p.W, p.H, round, round))
-            using (var fill = new SolidBrush(Faint(strong ? !on ? 70 : light ? 255 : 230 : !on ? 16 : light ? 75 : look == Ticked ? 60 : 36, it.Fore))) g.FillPath(fill, path);
+            Shape(g, it, p.Em, p.X, p.Y, p.W, p.H, choice ? p.Em * 0.8f : p.H / 2, false, Faint(strong ? !on ? 70 : light ? 255 : 230 : !on ? 16 : light ? 75 : look == Ticked ? 60 : 36, it.Fore), Color.Empty, 0);
             var ink = strong && on ? it.Fore.GetBrightness() > 0.5f ? Color.FromArgb(18, 18, 22) : Color.White : Faint(on ? 255 : 110, it.Fore);
             using (var b = new SolidBrush(ink))
             {
@@ -435,7 +487,7 @@ static class Feed
                 {
                     // Kästchen mit Haken
                     float d = p.Em * 1.05f, top = y + (step - d) / 2;
-                    using (var box = Round(x, top, d, d, d * 0.28f, d * 0.28f))
+                    using (var box = Round(x, top, d, d, it.Form == SceneItem.Rounded ? d * 0.28f : 0, d * 0.28f))
                     using (var pen = new Pen(ink, Math.Max(1, p.Em * 0.08f)))
                     {
                         if (look == Unticked) g.DrawPath(pen, box);

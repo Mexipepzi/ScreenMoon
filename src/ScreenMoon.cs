@@ -4468,6 +4468,66 @@ BULLES
 BURBUJAS
 BALONLAR
 DYMKI
+FORM
+SHAPE
+FORME
+FORMA
+BİÇİM
+KSZTAŁT
+RUND
+ROUND
+RONDE
+REDONDA
+YUVARLAK
+OKRĄGŁY
+ECKIG
+BOX
+CARRÉE
+CUADRADA
+KÖŞELİ
+KANCIASTY
+PIXEL
+PIXEL
+PIXEL
+PÍXEL
+PİKSEL
+PIKSEL
+RUNDUNG
+ROUNDNESS
+ARRONDI
+REDONDEO
+YUVARLAKLIK
+ZAOKRĄGLENIE
+PIXELGRÖSSE
+PIXEL SIZE
+TAILLE PIXEL
+TAMAÑO PÍXEL
+PİKSEL BOYUTU
+ROZMIAR PIKSELA
+RAHMEN
+BORDER
+CADRE
+BORDE
+ÇERÇEVE
+RAMKA
+FEIN
+THIN
+FIN
+FINO
+İNCE
+CIENKA
+DICK
+THICK
+ÉPAIS
+GRUESO
+KALIN
+GRUBA
+KEINER
+NONE
+AUCUN
+NINGUNO
+YOK
+BRAK
 DURCHSICHTIG
 TRANSPARENT
 TRANSPARENT
@@ -10212,6 +10272,8 @@ class SceneItem
 
     public bool Bubbles;                    // KI und Meldungen: Chatblasen statt Karte
     public int Clear;                       // dort: wie durchsichtig der Hintergrund ist, 0 bis 100 Prozent
+    public const int Rounded = 0, Box = 1, Pixels = 2, Thin = 0, Strong = 1, NoFrame = 2;
+    public int Form, Frame, Grain = 5;      // dort: Form und Rahmen der Flächen; Grain = Rundung oder Pixelgröße, 1 bis 10
 
     public const double MinSize = 0.015, MaxSize = 0.6;
 
@@ -10223,7 +10285,7 @@ class SceneItem
             var f = new List<string>
             {
                 Names[(int)Kind], Whole(X), Whole(Y), Whole(Size), ItemPainter.FontKey(Font) + (Font2 < 0 ? "" : ";" + ItemPainter.FontKey(Font2)), Scene.Hex(Fore), Scene.Hex(Back), b(ShowPlace),
-                Agents || Notices ? ((Bubbles ? 1000 : 0) + Clear).ToString() : b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : b(Icon), Clock ? Date.ToString() : b(Words), b(Range), b(Wind)
+                Agents || Notices ? (Clear + (Bubbles ? 1000 : 0) + Form * 10000 + Grain * 100000 + Frame * 10000000).ToString() : b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : b(Icon), Clock ? Date.ToString() : b(Words), b(Range), b(Wind)
             };
             if (Place != null) f.AddRange(new[] { Uri.EscapeDataString(Place.Name), Place.Num(Place.Lat), Place.Num(Place.Lon), Uri.EscapeDataString(Place.Zone) });
             return string.Join("|", f.ToArray());
@@ -10250,7 +10312,15 @@ class SceneItem
         if (!i.Clock) { i.Fahrenheit = f[8] == "1"; i.Icon = a == 1; i.Words = b == 1; if (i.Notices) i.Precision = (int)Within(a, 1, 6); }
         else { i.H12 = f[8] == "1"; i.Precision = (int)Within(a, 0, 6); i.Date = (int)Within(b, 0, 2); }
         int look;
-        if ((i.Agents || i.Notices) && int.TryParse(f[8], out look)) { i.Bubbles = look >= 1000; i.Clear = (int)Within(look % 1000, 0, 100); }
+        if ((i.Agents || i.Notices) && int.TryParse(f[8], out look) && look >= 0)
+        {
+            i.Clear = (int)Within(look % 1000, 0, 100);
+            i.Bubbles = look / 1000 % 10 == 1;
+            i.Form = (int)Within(look / 10000 % 10, 0, 2);
+            int grain = look / 100000 % 100;
+            if (grain > 0) i.Grain = Math.Min(grain, 10);
+            i.Frame = (int)Within(look / 10000000, 0, 2);
+        }
         i.Range = f[11] == "1";
         i.Wind = f[12] == "1";
         if (f.Length == 17)
@@ -13168,6 +13238,21 @@ class SceneForm : TermForm
     static readonly Color Glass = Color.FromArgb(48, 52, 66);
     static readonly string[] LookNames = { "KARTE", "CHATBLASEN" };
 
+    static readonly string[] FormNames = { "RUND", "ECKIG", "PIXEL" }, FrameNames = { "FEIN", "DICK", "KEINER" }, Grains = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10" };
+
+    // Stil, Form, Rahmen und Pixelgröße oder Rundung: 104 hoch
+    void ShapeRows(Panel p, List<Action<SceneItem>> load, int y)
+    {
+        Choice(p, load, "STIL", LookNames, y, i => i.Bubbles ? 1 : 0, (i, v) => i.Bubbles = v == 1);
+        Choice(p, load, "FORM", FormNames, y + 26, i => i.Form, (i, v) => { i.Form = v; LoadValues(); });
+        Choice(p, load, "RUNDUNG", Grains, y + 52, i => i.Grain - 1, (i, v) => i.Grain = v + 1);
+        var round = p.Controls[p.Controls.Count - 1];
+        Choice(p, load, "PIXELGRÖSSE", Grains, y + 52, i => i.Grain - 1, (i, v) => i.Grain = v + 1);
+        var pixel = p.Controls[p.Controls.Count - 1];
+        load.Add(i => { pixel.Visible = i.Form == SceneItem.Pixels; round.Visible = !pixel.Visible; round.Enabled = i.Form == SceneItem.Rounded; });
+        Choice(p, load, "RAHMEN", FrameNames, y + 78, i => i.Frame, (i, v) => i.Frame = v);
+    }
+
     // 46 hoch, unter LookRows
     void ClearRow(Panel p, List<Action<SceneItem>> load, int y)
     {
@@ -13191,9 +13276,9 @@ class SceneForm : TermForm
         var access = new TermButton("ZUGRIFF IN WINDOWS …", 0, 104, Side, 24);
         access.Click += (s, e) => { if (Notices.State == Notices.Access.Unknown) AskNotices(); else Notices.OpenSettings(); };
         p.Controls.Add(access);
-        Choice(p, l, "STIL", LookNames, 134, i => i.Bubbles ? 1 : 0, (i, v) => i.Bubbles = v == 1);
-        LookRows(p, l, "SCHRIFT TEXT", 162);
-        ClearRow(p, l, 362);
+        ShapeRows(p, l, 132);
+        LookRows(p, l, "SCHRIFT TEXT", 238);
+        ClearRow(p, l, 438);
     }
 
     // Windows zeigt dabei höchstens beim ersten Mal eine Frage
@@ -13226,9 +13311,9 @@ class SceneForm : TermForm
         Choice(p, l, "FERTIGE ANTWORTEN", OffOn, 50, i => i.Words ? 1 : 0, (i, v) => i.Words = v == 1);
         Choice(p, l, "KNOPF KI ÖFFNEN", OffOn, 76, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
         Choice(p, l, "MIT PASSWORT", LockNames, 102, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
-        Choice(p, l, "STIL", LookNames, 128, i => i.Bubbles ? 1 : 0, (i, v) => i.Bubbles = v == 1);
-        LookRows(p, l, "SCHRIFT TEXT", 158);
-        ClearRow(p, l, 358);
+        ShapeRows(p, l, 128);
+        LookRows(p, l, "SCHRIFT TEXT", 236);
+        ClearRow(p, l, 436);
     }
 
     void BuildWeather()
