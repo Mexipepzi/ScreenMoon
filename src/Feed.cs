@@ -362,7 +362,7 @@ static class Feed
             else Show(s, view.Example ? cards[0] : Pick(cards), cards, view);
         }
         // Knöpfe zum Öffnen nur auf Wunsch
-        var apps = !it.Range ? new List<KeyValuePair<string, IntPtr>>()
+        var apps = !it.Range || view.Menu ? new List<KeyValuePair<string, IntPtr>>()
             : view.Example ? new List<KeyValuePair<string, IntPtr>> { new KeyValuePair<string, IntPtr>("ChatGPT", IntPtr.Zero), new KeyValuePair<string, IntPtr>("Claude", IntPtr.Zero) } : AgentWindows.Apps();
         foreach (var a in apps) { var window = a.Value; s.Button("ki-app-" + a.Key, Lang.T("{0} öffnen", a.Key), true, () => view.Open(window)); }
         return Finish(s, stage);
