@@ -131,6 +131,36 @@ jobs:
           path: tests/bilder
           if-no-files-found: ignore
 
+  # KI-Rückfragen und Benachrichtigungen, auch im echten Vollbild mit simulierter Maus
+  ki:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: unsigned
+          path: build
+      - name: Build test
+        shell: pwsh
+        run: dotnet build tests/Ki -o build-ki; if ($LASTEXITCODE) { exit 1 }
+      - name: Test AI and notifications
+        shell: pwsh
+        run: |
+          # auf den Servern von GitHub ist der Zugriff auf Benachrichtigungen aus
+          foreach ($n in 'userNotificationListener', 'userNotificationListener\NonPackaged') {
+            $k = "HKCU:\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\$n"
+            [void](New-Item -Force $k); Set-ItemProperty $k Value Allow
+          }
+          ./build-ki/KiTest.exe build/ScreenMoon.exe tests/bilder
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pictures-Ki
+          path: tests/bilder
+          if-no-files-found: ignore
+
   # Fassung für den Microsoft Store. Eingereicht wird sie von store.yml, das Artefakt ist für den Weg von Hand (siehe docs/store.md)
   store:
     runs-on: windows-latest
@@ -155,7 +185,7 @@ jobs:
 
   draft:
     if: inputs.release
-    needs: [build, windows]
+    needs: [build, windows, ki]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

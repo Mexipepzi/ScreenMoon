@@ -227,8 +227,8 @@ static class Feed
                 s.Button(id + card.Answers.Count + "-" + i, mark + o.Key, true, ready ? () => { Agents.Choose(card, o.Key); if (!question.Many) since = DateTime.UtcNow; } : (Action)null, true);
                 s.EndRow();
                 foreach (var l in Wrap(o.Value, it.SmallFont, room)) if (l.Length > 0) s.Line(l, s.Small, it.SmallFont, true);
+                if (o.Value.Length > 0) s.Gap(0.4f);
             }
-            s.Gap(0.3f);
             if (question.Many) s.Button(id + card.Answers.Count + "-ok", "OK", true, ready && card.Marked.Count > 0 ? () => { Agents.ChooseMarked(card); since = DateTime.UtcNow; } : (Action)null);
         }
         else if (card.Asks)
