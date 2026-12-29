@@ -4588,12 +4588,60 @@ Répondre dans une copie
 Responder en una copia
 Kopyada yanıtla
 Odpowiedz w kopii
-Nächster Chat
-Next chat
-Discussion suivante
-Siguiente chat
-Sonraki sohbet
-Następny czat
+Unterhaltungen
+Conversations
+Conversations
+Conversaciones
+Sohbetler
+Rozmowy
+{0} zeigt seine Chats nur im eigenen Fenster. Dort kannst du lesen und schreiben.
+{0} shows its chats only in its own window. You can read and write there.
+{0} n'affiche ses discussions que dans sa propre fenêtre. Tu peux y lire et écrire.
+{0} solo muestra sus chats en su propia ventana. Ahí puedes leer y escribir.
+{0} sohbetlerini yalnızca kendi penceresinde gösterir. Orada okuyup yazabilirsin.
+{0} pokazuje czaty tylko we własnym oknie. Tam możesz czytać i pisać.
+{0} starten
+Start {0}
+Démarrer {0}
+Iniciar {0}
+{0} başlat
+Uruchom {0}
+Wird gestartet …
+Starting …
+Démarrage …
+Iniciando …
+Başlatılıyor …
+Uruchamianie …
+Claude-App
+Claude app
+App Claude
+App Claude
+Claude uygulaması
+Aplikacja Claude
+Chat
+Chat
+Discussion
+Chat
+Sohbet
+Czat
+Projekt
+Project
+Projet
+Proyecto
+Proje
+Projekt
+Alle
+All
+Tous
+Todos
+Tümü
+Wszystkie
+Fertig
+Done
+Terminé
+Listo
+Tamam
+Gotowe
 Claude Code wurde auf diesem PC nicht gefunden.
 Claude Code was not found on this PC.
 Claude Code est introuvable sur ce PC.
@@ -5005,6 +5053,8 @@ class Settings
                 case "schonerhintergrund2": s.OtherScene = new Scene(); s.OtherScene.ReadGround(val); break;
                 case "schonerelement2": if (s.OtherScene != null) s.OtherScene.Add(SceneItem.Parse(val)); break;
                 case "schonerpasswort": s.ScenePass = val; break;
+                case "kiquelle": Chats.Source = val; break;
+                case "kiprojekt": Chats.Project = val; break;
                 case "farbenan": s.ColorsOn = val == "1"; break;
                 case "startanimationimmer": s.IntroAlways = val == "1"; break;
                 case "animationen": if (int.TryParse(val, out n)) s.Motion = Clamp(n, 0, 2); break;
@@ -5100,6 +5150,8 @@ class Settings
             foreach (var i in OtherScene.Items) sb.Append("SchonerElement2=" + i.Line + "\r\n");
         }
         if (ScenePass.Length > 0) sb.Append("SchonerPasswort=" + ScenePass + "\r\n");
+        if (Chats.Source.Length > 0) sb.Append("KiQuelle=" + Chats.Source + "\r\n");
+        if (Chats.Project.Length > 0) sb.Append("KiProjekt=" + Chats.Project + "\r\n");
         sb.Append("FarbenAn=" + (ColorsOn ? 1 : 0) + "\r\n");
         sb.Append("StartanimationImmer=" + (IntroAlways ? 1 : 0) + "\r\n");
         sb.Append("Animationen=" + Motion + "\r\n");
@@ -6858,7 +6910,7 @@ class BlackScreen
             if (Locked) f.Ask = () => { if (Locked) AskPassword(null); else Leave(false); };
             f.Buttons = () => guest != null || pointer.Enabled || forms.Exists(o => o.HasButtons);
             f.Guard = Guard;
-            if (f.Feed != null) { f.Feed.Private = () => Locked; f.Feed.Open = OpenGuest; f.Feed.Write = (chat, copy) => { f.Activate(); f.ShowEntry(chat, text => Chats.Send(chat, text, copy)); }; f.EntryUsed = PointerMoved; }
+            if (f.Feed != null) { f.Feed.Private = () => Locked; f.Feed.Open = OpenGuest; f.Feed.Launch = Launch; f.Feed.Write = (chat, copy) => { f.Activate(); f.ShowEntry(chat, text => Chats.Send(chat, text, copy)); }; f.EntryUsed = PointerMoved; }
             f.PointerMoved = PointerMoved;
             f.FormClosing += (s, e) => { if (!closed && e.CloseReason != CloseReason.WindowsShutDown) { e.Cancel = true; Leave(false); } };
             forms.Add(f);
@@ -6875,6 +6927,7 @@ class BlackScreen
 
     void Front()
     {
+        WaitForStart();
         var now = Foreground();
         foreach (var f in forms)
         {
@@ -6914,6 +6967,28 @@ class BlackScreen
     {
         if (!Locked) { action(); return; }
         AskPassword(action);
+    }
+
+    // Eine KI, die noch nicht offen ist: starten, und sobald ihr Fenster da ist, liegt es über dem Bildschirmschoner
+    string starting = "";
+    int startedAt;
+    void Launch(string name)
+    {
+        try { AgentWindows.Launch(name); } catch (Exception) { return; }        // kein Browser eingerichtet
+        startedAt = Environment.TickCount;
+        Starting(name);
+    }
+    void Starting(string name)
+    {
+        starting = name;
+        foreach (var f in forms) if (f.Feed != null) f.Feed.Starting = name;
+    }
+    void WaitForStart()
+    {
+        if (starting.Length == 0) return;
+        var window = AgentWindows.Apps().Find(a => a.Key == starting).Value;
+        if (window != IntPtr.Zero && !Locked) { Starting(""); OpenGuest(window); }
+        else if (Locked || unchecked(Environment.TickCount - startedAt) > 30000) Starting("");
     }
 
     void OpenGuest(IntPtr window)
@@ -15984,6 +16059,7 @@ class DimmerContext : ApplicationContext
         }
         var key = settingsForm != null ? settingsForm.S.Keys[6] : settings.Keys[6];
         if (scene != null) RunAgents(scene, others);
+        Chats.Chosen = () => settings.Save();
         black = new BlackScreen(key, explain, scene == null && mode != "overlay", scene, others, auto, pass, () =>
         {
             black = null;

@@ -18,6 +18,9 @@ class FeedView
     public Func<bool> Private = () => false;            // Passwort gesetzt und noch nicht eingegeben
     public Action<IntPtr> Open = h => { };              // Fenster über den Bildschirmschoner holen
     public Action<Chat, bool> Write = (c, copy) => { };  // Nachricht tippen; true = in eine Kopie des Chats
+    public Action<string> Launch = n => { };            // KI starten und ihr Fenster darüber holen
+    public bool Menu;                                   // UNTERHALTUNGEN ist aufgeklappt
+    public string Starting = "";                        // wird gerade gestartet
     public string Writing;                              // in diesem Chat wird gerade getippt
     public string ChatId;                               // gewählter Chat, null = der neueste
     public float Scroll, High;                          // vom Ende aus nach oben, und wie hoch der Verlauf zuletzt war
@@ -46,6 +49,8 @@ static class Feed
         readonly Stack<Frame> open = new Stack<Frame>();
         float left, y, widest;
         public readonly Size Stage;
+        public bool Inside;                         // nie über den Rand des Bildschirms hinaus
+        public bool Left;                           // Knöpfe links, auch bei Chatblasen
         public Sheet(SceneItem item, Size stage, float wide)
         {
             Stage = stage;
@@ -158,7 +163,7 @@ static class Feed
         public void EndRow()
         {
             if (x > 0) y += rowHigh + Small * 0.6f;
-            if (Item.Bubbles) foreach (var p in row) p.X += W - (x - Small * 0.6f);
+            if (Item.Bubbles && !Left) foreach (var p in row) p.X += W - (x - Small * 0.6f);
             row.Clear();
             x = 0;
         }
@@ -168,6 +173,7 @@ static class Feed
             EndRow();
             if (Block.Parts.Count == 0) return Block;
             float pad = Em * 0.2f, dx = (float)(Item.X * stage.Width) - whole / 2, dy = (float)(Item.Y * stage.Height) - y / 2;
+            if (Inside) dy = Math.Max(2 * pad, Math.Min(dy, stage.Height - y - 2 * pad));
             Block.Box = new RectangleF(dx - pad, dy - pad, whole + 2 * pad, y + 2 * pad);
             var key = new System.Text.StringBuilder();
             foreach (var p in Block.Parts)
@@ -394,12 +400,22 @@ static class Feed
     static void ChatBox(Sheet s, FeedView view)
     {
         var it = s.Item;
+        if (view.Menu) { ChatMenu(s, view); return; }
+        string source = view.Example ? "" : Chats.Source;
+        if (source.Length > 0) { Elsewhere(s, view, source); MenuButton(s, view); return; }
         var chats = view.Example ? Chats.Example() : Chats.List();
-        if (chats.Count == 0) { s.Line(Lang.T("Noch kein Chat mit Claude Code auf diesem PC"), s.Small, it.SmallFont, true); return; }
+        if (!view.Example && Chats.Project.Length > 0) chats = chats.FindAll(c => c.Place == Chats.Project);
+        if (chats.Count == 0)
+        {
+            s.Line(Lang.T("Noch kein Chat mit Claude Code auf diesem PC"), s.Small, it.SmallFont, true);
+            s.Gap(0.4f);
+            MenuButton(s, view);
+            return;
+        }
         view.ChatId = Chats.Follow(view.ChatId);
         int at = Math.Max(0, chats.FindIndex(c => c.Id == view.ChatId));
         var chat = chats[at];
-        s.Line("Claude Code" + (chat.Project.Length > 0 ? " · " + chat.Project : ""), s.Small, it.SmallFont, true, Clock(chat.Changed) + (chats.Count > 1 ? "   " + (at + 1) + "/" + chats.Count : ""));
+        s.Line("Claude Code" + (chat.Project.Length > 0 ? " · " + chat.Project : ""), s.Small, it.SmallFont, true, Clock(chat.Changed));
         s.Gap(0.3f);
         var all = Lay(s, chat, s.Stage);
         s.Window(all.Key, all.Parts, all.High, ChatHigh[it.Chat] * s.Em, view);
@@ -425,8 +441,82 @@ static class Feed
             if (window != IntPtr.Zero) s.Button("ki-chat-fenster", Lang.T("Im Fenster antworten"), true, () => view.Open(window), Strong);
             s.Button("ki-chat-kopie", Lang.T("Als Kopie antworten"), true, () => view.Write(chat, true));
         }
-        if (chats.Count > 1 && view.Writing != chat.Id) s.Button("ki-chat-weiter", Lang.T("Nächster Chat"), false, () => { view.ChatId = chats[(at + 1) % chats.Count].Id; view.Scroll = view.High = 0; });
+        if (view.Writing != chat.Id) MenuButton(s, view);
     }
+
+    static void MenuButton(Sheet s, FeedView view) { s.Button("ki-chats", Lang.T("Unterhaltungen"), true, () => view.Menu = true); }
+
+    // Andere Programme zeigen ihre Chats nur selbst. Hier gibt es das Fenster dazu.
+    static void Elsewhere(Sheet s, FeedView view, string name)
+    {
+        var it = s.Item;
+        s.Line(name, s.Em, it.Font, false);
+        s.Gap(0.2f);
+        foreach (var l in Wrap(Lang.T("{0} zeigt seine Chats nur im eigenen Fenster. Dort kannst du lesen und schreiben.", name), it.SmallFont, s.W / s.Small)) s.Line(l, s.Small, it.SmallFont, true);
+        s.Gap(0.4f);
+        var window = AgentWindows.Apps().Find(a => a.Key == name).Value;
+        if (window != IntPtr.Zero) s.Button("ki-chat-fenster", Lang.T("{0} öffnen", name), true, () => view.Open(window), Strong);
+        else if (view.Starting == name) s.Button("ki-chat-fenster", Lang.T("Wird gestartet …"), true, null, Strong);
+        else if (AgentWindows.CanStart(name)) s.Button("ki-chat-fenster", Lang.T("{0} starten", name), true, () => view.Launch(name), Strong);
+    }
+
+    // Welche KI, bei Claude welche Seite davon, welches Projekt, welcher Chat
+    static void ChatMenu(Sheet s, FeedView view)
+    {
+        var it = s.Item;
+        string source = Chats.Source;
+        bool claude = source.Length == 0 || source == "Claude";
+        Action<string> part = text => { s.EndRow(); s.Gap(0.25f); s.Line(text, s.Small, it.SmallFont, true); s.Gap(0.25f); };
+        Action<string, string, bool, Action> pick = (id, text, on, click) => s.Button(id, text, false, click, on ? Strong : Quiet);
+        Action<string, string> choose = (from, project) => { Chats.Choose(from, project); view.ChatId = null; view.Scroll = view.High = 0; };
+        s.Left = true;
+        s.Line(Lang.T("Unterhaltungen"), s.Em, it.Font, false);
+        s.Gap(0.4f);
+        foreach (var n in AgentWindows.Names())
+        {
+            string name = n;
+            pick("ki-quelle-" + name, name, name == "Claude" ? claude : name == source, () => { if (name != "Claude" || !claude) choose(name == "Claude" ? "" : name, Chats.Project); });
+        }
+        if (claude)
+        {
+            s.EndRow();
+            pick("ki-teil-code", "Claude Code", source.Length == 0, () => choose("", Chats.Project));
+            pick("ki-teil-app", Lang.T("Claude-App"), source.Length > 0, () => choose("Claude", Chats.Project));
+        }
+        if (source.Length == 0)
+        {
+            var chats = Chats.List();
+            part(Lang.T("Projekt"));
+            pick("ki-projekt-", Lang.T("Alle"), Chats.Project.Length == 0, () => choose("", ""));
+            var projects = Chats.Newest(chats);
+            foreach (var c in projects)
+            {
+                var project = c;
+                // gleicher Name in zwei Ordnern: den darüber dazu
+                string name = c.Project;
+                if (projects.FindAll(o => o.Project == name).Count > 1) name = Agents.Folder(c.Folder.Substring(0, Math.Max(0, c.Folder.TrimEnd('\\', '/').LastIndexOfAny(new[] { '\\', '/' })))) + "/" + name;
+                pick("ki-projekt-" + c.Place, Cut(name, 24), c.Place == Chats.Project, () => choose("", project.Place));
+            }
+            part(Lang.T("Chat"));
+            var mine = chats.FindAll(c => Chats.Project.Length == 0 || c.Place == Chats.Project);
+            string now = Chats.Follow(view.ChatId) ?? (mine.Count > 0 ? mine[0].Id : "");
+            for (int i = 0; i < mine.Count && i < 5; i++)
+            {
+                var c = mine[i];
+                s.Choice("ki-chat-" + c.Id, Fit(c.Title, it.SmallFont, s.W / s.Small - 4), Clock(c.Changed) + (Chats.Project.Length == 0 && c.Project.Length > 0 ? " · " + c.Project : ""), () => { view.ChatId = c.Id; view.Scroll = view.High = 0; view.Menu = false; }, c.Id == now ? Ticked : Unticked);
+            }
+            if (mine.Count == 0) s.Line(Lang.T("Noch kein Chat mit Claude Code auf diesem PC"), s.Small, it.SmallFont, true);
+        }
+        s.EndRow();
+        s.Gap(0.3f);
+        s.Button("ki-chats-fertig", Lang.T("Fertig"), false, () => view.Menu = false);
+        s.EndRow();
+        s.Left = false;
+        s.Inside = true;
+    }
+
+    static string Cut(string text, int most) { return text.Length > most ? text.Substring(0, most) + " …" : text; }
+    static string Fit(string text, int font, float wide) { var l = Wrap(text, font, wide); return l.Count > 1 ? l[0].TrimEnd() + " …" : text; }
 
     static void Show(Sheet s, AgentCard card, List<AgentCard> cards, FeedView view)
     {

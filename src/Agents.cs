@@ -695,6 +695,27 @@ static class AgentWindows
         return list;
     }
 
+    // KIs, die sich auch starten lassen, wenn sie nicht offen sind
+    static readonly string[] Starts = { "Claude", "https://claude.ai/", "ChatGPT", "https://chatgpt.com/", "Gemini", "https://gemini.google.com/app" };
+    internal static Action<string> Start = s => { using (Process.Start(new ProcessStartInfo(s) { UseShellExecute = true })) { } };       // austauschbar für Tests
+
+    // Auswahl unter UNTERHALTUNGEN: die üblichen und was sonst noch offen ist
+    public static List<string> Names()
+    {
+        var list = new List<string>();
+        for (int i = 0; i < Starts.Length; i += 2) list.Add(Starts[i]);
+        foreach (var a in Apps()) if (!list.Contains(a.Key)) list.Add(a.Key);
+        return list;
+    }
+    public static bool CanStart(string name) { return Array.IndexOf(Starts, name) % 2 == 0; }
+    public static void Launch(string name)
+    {
+        string what = Starts[Array.IndexOf(Starts, name) + 1];
+        // Die Claude-App meldet sich bei Windows für claude:// an, sonst geht es im Browser weiter
+        if (name == "Claude") using (var k = Microsoft.Win32.Registry.ClassesRoot.OpenSubKey("claude")) if (k != null && k.GetValue("URL Protocol") != null) what = "claude://";
+        Start(what);
+    }
+
     // Fenster, in dem diese Rückfrage steht
     public static IntPtr For(AgentCard card) { return For(card.Parents, card.Project); }
     public static IntPtr For(int[] parents, string project)

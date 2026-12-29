@@ -147,6 +147,13 @@ static class KiTest
                     Wait(0.2);
                 }
             }
+        foreach (var source in new[] { "", "ChatGPT" })
+            foreach (bool menu in new[] { false, true })
+            {
+                Chats.Source = source;
+                Feed.Build(new SceneItem { Kind = ItemKind.Agents, Size = 0.03, Chat = 1, Wind = true }, new Size(1600, 900), new FeedView { Menu = menu });
+            }
+        Chats.Source = "";
         Lang.Missing = null;
         Lang.Set("de");
         missing.RemoveAll(s => s == "CLAUDE CODE" || s == "OK" || s == "10" || s.Length == 1);
@@ -317,7 +324,7 @@ static class KiTest
     }
 
     // ---------- Chat
-    const string ChatOne = "11111111-2222-3333-4444-555555555555", ChatTwo = "66666666-2222-3333-4444-555555555555", ChatCopy = "99999999-2222-3333-4444-555555555555";
+    const string ChatOne = "11111111-2222-3333-4444-555555555555", ChatTwo = "66666666-2222-3333-4444-555555555555", ChatCopy = "99999999-2222-3333-4444-555555555555", ChatThree = "77777777-2222-3333-4444-555555555555";
     static string ChatFolder { get { return Directory.CreateDirectory(Path.Combine(ClaudeCode.Folder, "projects", "C--Projekte-Seite")).FullName; } }
     static string ChatFile(string id) { return Path.Combine(ChatFolder, id + ".jsonl"); }
     static int entries;
@@ -349,7 +356,8 @@ static class KiTest
 
     static void Chatting()
     {
-        if (Directory.Exists(ChatFolder)) Directory.Delete(ChatFolder, true);
+        string root0 = Path.Combine(ClaudeCode.Folder, "projects");
+        if (Directory.Exists(root0)) Directory.Delete(root0, true);
         string sessions = Directory.CreateDirectory(Path.Combine(ClaudeCode.Folder, "sessions")).FullName;
         Environment.SetEnvironmentVariable("KI_TEST_ORDNER", ClaudeCode.Folder);
         Chats.Program = () => Application.ExecutablePath;
@@ -424,7 +432,36 @@ static class KiTest
         Press(b, Feed.EntryId); Check(box().Text == "kaputt", "und der Text ist noch da"); SendKeys.SendWait("{ESC}"); Wait(0.3);
 
         // offener Chat: Fenster oder Kopie
-        Press(b, "ki-chat-weiter");
+        Press(b, "ki-chats");
+        Check(Until(() => Button(b, "ki-teil-code") != null, 3) && Button(b, "ki-quelle-ChatGPT") != null && Button(b, "ki-chat-" + ChatTwo) != null, "UNTERHALTUNGEN: KI, Teil und Chats zur Auswahl"); Wait(0.3); Shot("chat-6b-unterhaltungen");
+        // zweites Projekt
+        string other = Directory.CreateDirectory(Path.Combine(ClaudeCode.Folder, "projects", "C--Projekte-Spiel")).FullName;
+        File.WriteAllText(Path.Combine(other, ChatThree + ".jsonl"), "{\"type\":\"ai-title\",\"aiTitle\":\"Sprung  verbessern\"}\n" + Entry(null, "user", "Bitte den Sprung verbessern", "cwd", @"C:\Projekte\Spiel") + Entry("u" + entries, "assistant", Says("Der Sprung ist jetzt weicher."), "cwd", @"C:\Projekte\Spiel\src"));
+        int saved = 0;
+        Chats.Chosen = () => saved++;
+        Check(Until(() => Button(b, "ki-projekt-C--Projekte-Spiel") != null, 6) && Button(b, "ki-projekt-C--Projekte-Spiel").Text == "Spiel" && Button(b, "ki-chat-" + ChatThree).Text == "Sprung verbessern", "Projekt nach seinem Ordner benannt, Titel des Chats");
+        Press(b, "ki-projekt-C--Projekte-Spiel");
+        Check(Until(() => Button(b, "ki-chat-" + ChatTwo) == null, 3) && Button(b, "ki-chat-" + ChatThree) != null && saved == 1, "nur noch Chats dieses Projekts, Auswahl gemerkt"); Wait(0.3); Shot("chat-6c-projekt");
+        Press(b, "ki-chats-fertig");
+        Check(Until(() => field() != null && field().Inside.Exists(q => q.Text == "Der Sprung ist jetzt weicher."), 3) && !over, "Chat des Projekts wird gezeigt"); Wait(0.3); Shot("chat-6d-projektchat");
+        string ini = new Settings().Text();
+        Chats.Project = "";
+        Settings.Parse(ini.Replace("\r", "").Split('\n'));
+        Check(Chats.Project == "C--Projekte-Spiel", "Projekt steht in den Einstellungen");
+        // ChatGPT: starten, das Fenster liegt dann über dem Bildschirmschoner
+        string gpt = Path.Combine(Path.GetTempPath(), "chatgpt.exe"), started = "";
+        File.Copy(Application.ExecutablePath, gpt, true);
+        Process chatgpt = null;
+        AgentWindows.Start = u => { started = u; chatgpt = Process.Start(new ProcessStartInfo(gpt, "-window") { UseShellExecute = false }); };
+        Press(b, "ki-chats"); Press(b, "ki-quelle-ChatGPT"); Press(b, "ki-chats-fertig");
+        Check(Until(() => Button(b, "ki-chat-fenster") != null, 3) && field() == null, "ChatGPT gewählt: Hinweis und Knopf statt Verlauf"); Wait(0.3); Shot("chat-6e-chatgpt");
+        Press(b, "ki-chat-fenster");
+        Check(Until(() => chatgpt != null && OnTop(chatgpt), 15) && started == "https://chatgpt.com/" && !over, "gestartet und über dem Bildschirmschoner"); Wait(0.5); Shot("chat-6f-chatgpt-offen");
+        Click(20, 20); Check(Until(() => !OnTop(chatgpt), 3) && !over, "Klick daneben: zurück");
+        try { chatgpt.Kill(); } catch (Exception) { }
+        Press(b, "ki-chats"); Press(b, "ki-quelle-Claude"); Press(b, "ki-teil-app");
+        Check(Until(() => Button(b, "ki-projekt-") == null, 3) && Chats.Source == "Claude", "Claude-App statt Claude Code"); Wait(0.3); Shot("chat-6g-claude-app");
+        Press(b, "ki-teil-code"); Press(b, "ki-projekt-"); Press(b, "ki-chat-" + ChatTwo);
         Check(Until(() => Button(b, "ki-chat-kopie") != null, 3) && Button(b, Feed.EntryId) == null, "offener Chat: kein direktes Schreiben"); Wait(0.3); Shot("chat-7-offen");
         string before = File.ReadAllText(ChatFile(ChatTwo));
         Press(b, "ki-chat-kopie");

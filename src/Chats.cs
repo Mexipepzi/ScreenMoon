@@ -23,7 +23,8 @@ class ChatLine { public bool Mine; public string Text = ""; }
 
 class Chat
 {
-    public string Id = "", Folder = "", Project = "";
+    public string Id = "", Folder = "", Project = "", Title = "";
+    public string Place = "";               // Ordner unter .claude/projects, eindeutig für ein Projekt
     public DateTime Changed;
     public List<ChatLine> Lines = new List<ChatLine>();
     public string Stamp = "";               // ändert sich mit dem Inhalt
@@ -33,7 +34,7 @@ class Chat
 
 static class Chats
 {
-    const int Most = 6, Tail = 1024 * 1024, MostLines = 60, Every = 1500;
+    const int Most = 6, Projects = 8, Tail = 1024 * 1024, MostLines = 60, Every = 1500;
 
     static readonly object gate = new object();
     static List<Chat> all = new List<Chat>();
@@ -44,7 +45,28 @@ static class Chats
     static int next = Environment.TickCount;
     internal static Func<string> Program = Find;        // austauschbar für Tests
 
-    // die neuesten Chats, der neueste zuerst; lädt still nach
+    // ---------- Was unter UNTERHALTUNGEN gewählt ist. Steht in der Dimmer.ini, nie in einem geteilten Code
+    public static string Source = "";       // "" = Claude Code, sonst der Name der KI, siehe AgentWindows
+    public static string Project = "";      // Place des Projekts, "" = alle
+    public static Action Chosen = () => { };
+    public static void Choose(string source, string project)
+    {
+        if (source == Source && project == Project) return;
+        Source = source;
+        Project = project;
+        lock (gate) next = Environment.TickCount;
+        Chosen();
+    }
+
+    // je Projekt der neueste Chat
+    public static List<Chat> Newest(List<Chat> chats)
+    {
+        var list = new List<Chat>();
+        foreach (var c in chats) if (!list.Exists(o => o.Place == c.Place)) list.Add(c);
+        return list;
+    }
+
+    // die neuesten Chats aller Projekte, der neueste zuerst; lädt still nach
     public static List<Chat> List()
     {
         lock (gate)
@@ -83,9 +105,13 @@ static class Chats
             catch (UnauthorizedAccessException) { }
         files.Sort((a, b) => b.LastWriteTimeUtc.CompareTo(a.LastWriteTimeUtc));
         var running = Running();
+        var count = new Dictionary<string, int>();
         foreach (var f in files)
         {
-            if (list.Count == Most) break;
+            string place = f.Directory.Name;
+            int n;
+            // Das gewählte Projekt ist immer dabei, auch wenn es länger her ist
+            if (count.TryGetValue(place, out n) ? n == Most : count.Count >= Projects && place != Project) continue;
             string stamp = f.Length + "/" + f.LastWriteTimeUtc.Ticks;
             Chat old, c;
             lock (gate) known.TryGetValue(f.FullName, out old);
@@ -100,9 +126,9 @@ static class Chats
             // jedes Mal ein neues Objekt, das alte wird vielleicht gerade gezeichnet
             int id = 0;
             bool open = running == null || running.TryGetValue(c.Id, out id);
-            c = new Chat { Id = c.Id, Folder = c.Folder, Project = c.Project, Lines = c.Lines, Stamp = stamp, Changed = f.LastWriteTime, Open = open, Parents = id == 0 ? new int[0] : AgentHook.Parents(id).ToArray() };
+            c = new Chat { Id = c.Id, Folder = c.Folder, Project = c.Project, Title = c.Title, Place = place, Lines = c.Lines, Stamp = stamp, Changed = f.LastWriteTime, Open = open, Parents = id == 0 ? new int[0] : AgentHook.Parents(id).ToArray() };
             lock (gate) known[f.FullName] = c;
-            if (c.Lines.Count > 0) list.Add(c);
+            if (c.Lines.Count > 0) { list.Add(c); count[place] = n + 1; }
         }
         return list;
     }
@@ -146,9 +172,17 @@ static class Chats
     {
         var chat = new Chat();
         var entries = new Dictionary<string, Dictionary<string, object>>();
-        string last = null;
+        string last = null, place = Path.GetFileName(Path.GetDirectoryName(file)), home = "", title = "";
         foreach (var raw in Text(file, Tail).Split('\n'))
         {
+            if (raw.IndexOf("-title\"", StringComparison.Ordinal) >= 0)
+                try
+                {
+                    var t = AgentJson.Read(raw);
+                    if (AgentJson.Str(t, "type") == "ai-title" && title.Length == 0) title = AgentJson.Str(t, "aiTitle");
+                    if (AgentJson.Str(t, "type") == "custom-title") title = AgentJson.Str(t, "customTitle");
+                }
+                catch (Exception) { }
             if (raw.IndexOf("\"uuid\"", StringComparison.Ordinal) < 0) continue;
             Dictionary<string, object> d;
             try { d = AgentJson.Read(raw); } catch (Exception) { continue; }        // letzte Zeile, die gerade geschrieben wird
@@ -156,9 +190,11 @@ static class Chats
             if (id.Length == 0 || Yes(d, "isSidechain")) continue;
             entries[id] = d;
             if (AgentJson.Str(d, "cwd").Length > 0) chat.Folder = AgentJson.Str(d, "cwd");
+            // Claude Code benennt den Ordner nach dem Startordner des Chats, ein späteres cd ändert daran nichts
+            if (home.Length == 0 && Regex.Replace(chat.Folder, "[^A-Za-z0-9]", "-") == place) home = chat.Folder;
             if (kind == "user" || kind == "assistant") last = id;
         }
-        chat.Project = Agents.Folder(chat.Folder);
+        chat.Project = Agents.Folder(home.Length > 0 ? home : chat.Folder);
         // Nach einem Zurückspulen stehen alte Zweige noch in der Datei. Es gilt der Weg vom Ende nach oben.
         var seen = new HashSet<string>();
         while (last != null && last.Length > 0 && chat.Lines.Count < MostLines && seen.Add(last))
@@ -171,6 +207,9 @@ static class Chats
             if (last.Length == 0) last = AgentJson.Str(d, "logicalParentUuid");
         }
         chat.Lines.Reverse();
+        var first = chat.Lines.Find(l => l.Mine);
+        if (title.Length == 0 && first != null) title = first.Text;
+        chat.Title = Regex.Replace(Agents.Clean(title, false), @"\s+", " ").Trim();
         return chat;
     }
 
