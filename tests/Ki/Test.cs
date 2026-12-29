@@ -538,9 +538,19 @@ static class KiTest
     static bool Press(BlackScreen b, string end)
     {
         if (!Until(() => { var q = Button(b, end); return q != null && q.Click != null; }, 6)) { Console.WriteLine("Knopf fehlt: " + end); return false; }
-        var p = Button(b, end);
-        Click((int)(p.X + p.W / 2), (int)(p.Y + p.H / 2));
-        return true;
+        // Kommt darüber etwas dazu oder fällt etwas weg, verschiebt sich der Knopf. Ein Mensch zielt dann neu.
+        for (int i = 0; i < 6; i++)
+        {
+            var p = Button(b, end);
+            if (p == null) { Wait(0.3); continue; }
+            int x = (int)(p.X + p.W / 2), y = (int)(p.Y + p.H / 2);
+            Move(x - 40, y - 30); Move(x, y);
+            var now = Button(b, end);
+            if (now == null || Math.Abs(now.X - p.X) + Math.Abs(now.Y - p.Y) > 2 || !Field<bool>(Black(b), "pointer")) { Console.WriteLine("zielt neu: " + end + (now == null ? ", weg" : ", Zeiger " + Field<bool>(Black(b), "pointer"))); continue; }
+            Click(x, y);
+            return true;
+        }
+        return false;
     }
     static bool OnTop(Process p) { var r = Screen.PrimaryScreen.Bounds; uint id; GetWindowThreadProcessId(WindowFromPoint(new Point(r.Width / 2, r.Height / 2)), out id); return id == p.Id; }
 
@@ -573,6 +583,14 @@ static class KiTest
         Until(() => Button(b, "-0-1") != null); Wait(0.8); Shot("2-auswahl");
         Press(b, "-0-1"); Until(() => Button(b, "-1-ok") != null); Press(b, "-1-0"); Shot("3-mehrere");
         Check(Press(b, "-1-ok") && Decision(p, out d) == "allow" && AgentJson.Str(AgentJson.Map(AgentJson.Map(d, "updatedInput"), "answers"), "Welche Farbe soll der Knopf haben?") == "Weiß", "Auswahl angeklickt");
+
+        // knapp daneben, aber noch auf dem Element
+        p = Hook(Permission("dotnet test", ""));
+        Until(() => Button(b, "-ja") != null); Wait(0.8);
+        var near = Button(b, "-ja");
+        Click((int)near.X - 4, (int)(near.Y + near.H / 2)); Wait(0.5);
+        Check(!over && Button(b, "-ja") != null, "Klick knapp neben den Knopf beendet nichts");
+        Press(b, "-nein"); Decision(p, out d);
 
         // langer Befehl: ERLAUBEN erst, wenn alles zu sehen war
         var many = new StringBuilder("echo Anfang");

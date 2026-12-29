@@ -6712,6 +6712,8 @@ class BlackForm : Form
         // beim Tippen schließt ein Klick daneben erst nur das Textfeld
         aside = mouse && Typing;
         if (Typing) HideEntry();
+        // Knapp neben einen Knopf geklickt, oder der Zeiger war noch versteckt: das beendet nicht gleich alles
+        if (mouse && stage != null && stage.OnButtons(e.Location)) { aside = true; PointerMoved(); }
     }
     bool aside;
     protected override void OnMouseUp(MouseEventArgs e)
@@ -11884,6 +11886,9 @@ class Stage : Control
         for (int i = blocks.Length - 1; i >= 0; i--) { var b = ItemPainter.ButtonAt(blocks[i], p); if (b != null) return b; }
         return null;
     }
+
+    // auf einem Element mit Knöpfen, egal ob auf einem Knopf
+    public bool OnButtons(Point p) { return Array.Exists(blocks ?? new ItemPainter.Block[0], k => k.Box.Contains(p) && k.Parts.Exists(q => q.Id != null)); }
 
     // Fläche eines Knopfes und das Element, zu dem er gehört
     public ItemPainter.Part Find(string id, out SceneItem item)
