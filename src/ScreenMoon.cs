@@ -11455,7 +11455,13 @@ class Stage : Control
     {
         long now = AtomTime.UtcTicks;
         var music = Music();
-        return scene.Items.ConvertAll(i => i.Agents || i.Notices ? ScreenMoon.Feed.Build(i, ClientSize, Feed) : ItemPainter.Build(i, ClientSize, now, music)).ToArray();
+        return scene.Items.ConvertAll(i => Build(i, now, music)).ToArray();
+    }
+
+    // jede Elementart, auch beim Einrasten in EditStage
+    protected ItemPainter.Block Build(SceneItem i, long now, NowPlaying music)
+    {
+        return i.Agents || i.Notices ? ScreenMoon.Feed.Build(i, ClientSize, Feed) : ItemPainter.Build(i, ClientSize, now, music);
     }
 
     protected NowPlaying Music()
@@ -11862,7 +11868,7 @@ class EditStage : Stage
     // rastet an der Bildschirmmitte und an den Kanten und Mitten der anderen Elemente ein
     void Snap(SceneItem it)
     {
-        var box = ItemPainter.Build(it, ClientSize, AtomTime.UtcTicks, Music()).Box;
+        var box = Build(it, AtomTime.UtcTicks, Music()).Box;
         var xs = new List<float> { Width / 2f };
         var ys = new List<float> { Height / 2f };
         for (int i = 0; i < blocks.Length; i++)
