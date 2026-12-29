@@ -81,7 +81,8 @@ static class KiTest
         try
         {
             if (only == "serve") { Serve(); return 0; }
-            Texts(); Reading(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Editor();
+            if (only == "ziehen") { Drag(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
+            Texts(); Reading(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Editor(); Drag();
         }
         catch (Exception e) { bad++; Console.WriteLine("FAIL " + e); }
         foreach (var p in Process.GetProcessesByName("claude")) try { p.Kill(); } catch (Exception) { }
@@ -367,6 +368,51 @@ static class KiTest
         Check(b.Locked, "danach wieder gesperrt");
         Press(b, "app-Claude"); Check(Black(b).Asking && !OnTop(ai), "auch Claude öffnen fragt nach dem Passwort");
         b.Close();
+    }
+
+    // jede Elementart mit der Maus verschieben und an der Ecke größer ziehen, dabei liegt immer ein anderes Element zum Einrasten daneben
+    static void Drag()
+    {
+        Exception crash = null;
+        System.Threading.ThreadExceptionEventHandler caught = (o, e) => crash = e.Exception;
+        Application.ThreadException += caught;
+        WeatherData.Fetch = url => { throw new IOException("kein Internet im Test"); };
+        foreach (ItemKind kind in Enum.GetValues(typeof(ItemKind)))
+        {
+            crash = null;
+            var s = new Scene();
+            s.Items.Clear();
+            s.Items.Add(new SceneItem { Kind = ItemKind.Clock, X = 0.85, Y = 0.1, Size = 0.05 });
+            bool feed = kind == ItemKind.Agents || kind == ItemKind.Notices;
+            s.Items.Add(new SceneItem { Kind = kind, X = 0.4, Y = 0.4, Size = feed ? 0.015 : 0.06, Font = 1, Precision = 3,
+                Place = kind == ItemKind.Weather ? new Place { Name = "Berlin", Zone = "Europe/Berlin", Lat = 52.52, Lon = 13.41 } : null });
+            using (var f = new SceneForm(s, null, false))
+            {
+                f.TopMost = true;
+                f.Show();
+                var st = Field<EditStage>(f, "stage");
+                st.Pick(1); Wait(0.5);
+                Func<SceneItem> item = () => st.Scene.Items[1];
+                Func<RectangleF> box = () => { Until(() => Field<ItemPainter.Block[]>(st, "blocks") != null, 3); return Field<ItemPainter.Block[]>(st, "blocks")[1].Box; };
+                Action<PointF, int, int> pull = (from, dx, dy) =>
+                {
+                    var at = st.PointToScreen(Point.Round(from));
+                    Move(at.X, at.Y); mouse_event(2, 0, 0, 0, UIntPtr.Zero); Wait(0.05);
+                    for (int i = 1; i <= 8; i++) Move(at.X + dx * i / 8, at.Y + dy * i / 8);
+                    mouse_event(4, 0, 0, 0, UIntPtr.Zero); Wait(0.1);
+                };
+                var b = box();
+                double x = item().X, y = item().Y;
+                pull(new PointF(b.X + b.Width / 2, b.Y + b.Height / 2), 60, 40);
+                Check(crash == null && item().X > x && item().Y > y, kind + " verschieben" + (crash == null ? "" : ": " + crash));
+                crash = null;
+                b = box();
+                double size = item().Size;
+                pull(new PointF(b.Right - 1, b.Bottom - 1), 30, 30);
+                Check(crash == null && item().Size > size, kind + " größer ziehen" + (crash == null ? "" : ": " + crash));
+            }
+        }
+        Application.ThreadException -= caught;
     }
 
     static void Editor()
