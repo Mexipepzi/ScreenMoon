@@ -6721,7 +6721,9 @@ class BlackForm : Form
         base.OnMouseUp(e);
         if (aside) { aside = mouse = false; return; }
         if (mouse) { Back(true); return; }
-        var b = pressed == null ? null : stage.ButtonAt(e.Location);
+        // Der Knopf darf zwischen Drücken und Loslassen verrutschen, etwa wenn darüber eine Meldung dazukommt
+        SceneItem on;
+        var b = pressed == null || !new RectangleF(pressed.X, pressed.Y, pressed.W, pressed.H).Contains(e.Location) ? null : stage.Find(pressed.Id, out on);
         if (b != null && b.Id == pressed.Id && b.Click != null && e.Button == MouseButtons.Left) { if (b.Guarded) Guard(b.Click); else b.Click(); }
         pressed = null;
         PointerMoved();

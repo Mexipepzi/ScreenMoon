@@ -547,7 +547,7 @@ static class KiTest
             Move(x - 40, y - 30); Move(x, y);
             var now = Button(b, end);
             if (now == null || Math.Abs(now.X - p.X) + Math.Abs(now.Y - p.Y) > 2 || !Field<bool>(Black(b), "pointer")) { Console.WriteLine("zielt neu: " + end + (now == null ? ", weg" : ", Zeiger " + Field<bool>(Black(b), "pointer"))); continue; }
-            Click(x, y);
+            mouse_event(2, 0, 0, 0, UIntPtr.Zero); Wait(0.05); mouse_event(4, 0, 0, 0, UIntPtr.Zero); Wait(0.4);
             return true;
         }
         return false;
