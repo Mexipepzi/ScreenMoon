@@ -10592,7 +10592,7 @@ static class ItemPainter
     static readonly Dictionary<int, Font> fonts = new Dictionary<int, Font>();
     internal static readonly StringFormat Tight = MakeFormat();
 
-    public class Part { public char Kind; public string Text; public float X, Y, W, Em; public int Font; public double Value; public string Id; public float H; public Action Click; public bool Guarded; }       // Id = Knopf mit der Fläche W x H, Click = null: gerade gesperrt, Guarded = fragt zuerst nach dem Passwort       // T = Text, D = Ziffern, I = Wettersymbol, bei Musik: M = Text bis zur Breite W, C = Cover, B = Fortschritt, K = Knopf mit Symbol
+    public class Part { public char Kind; public string Text; public float X, Y, W, Em; public int Font; public double Value; public string Id; public float H; public Action Click; public bool Guarded; }       // Id = Knopf mit der Fläche W x H, Click = null: gerade gesperrt, Guarded = fragt zuerst nach dem Passwort       // T = Text, D = Ziffern, I = Wettersymbol, bei Musik: M = Text am Stück, C = Cover, B = Fortschritt, K = Knopf mit Symbol
     public class Block { public readonly List<Part> Parts = new List<Part>(); public RectangleF Box; public string Key = ""; public NowPlaying Music; }
 
     static StringFormat MakeFormat()
@@ -10636,6 +10636,7 @@ static class ItemPainter
             foreach (var f in c.Families)
                 if (f.Name.Length > 0 && f.Name.Length <= 64 && Preset.Printable(f.Name)
                     && !System.Text.RegularExpressions.Regex.IsMatch(f.Name, @"^(Webdings|Wingdings.*|Symbol|Marlett|.*(MDL2|Fluent Icons).*|MS Outlook|MS Reference Specialty|MT Extra|Bookshelf Symbol.*|.*Emoji.*)$")) all.Add(f.Name);
+        all.Sort(StringComparer.CurrentCultureIgnoreCase);
         return all;
     }
 
@@ -10831,13 +10832,47 @@ static class ItemPainter
         return t.TotalHours >= 1 ? (int)t.TotalHours + ":" + t.ToString(@"mm\:ss") : t.ToString(@"m\:ss");
     }
 
+    // Am Stück gemessen und gezeichnet, sonst fehlen Emojis und verbundene Schriften. Zu langer Text endet mit …
+    static readonly Dictionary<string, Part> fitted = new Dictionary<string, Part>();
+    static Part Fit(string s, int font, float em, float most)
+    {
+        string key = font + "|" + em + "|" + most + "|" + s;
+        Part p;
+        if (!fitted.TryGetValue(key, out p))
+        {
+            if (fitted.Count > 60) fitted.Clear();
+            if (measure == null) measure = new Bitmap(1, 1);
+            using (var g = Graphics.FromImage(measure))
+            {
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
+                Func<string, float> wide = t => g.MeasureString(t, Get(font, em), PointF.Empty, Tight).Width;
+                string text = s;
+                if (wide(s) > most)
+                {
+                    int fits = 0, not = s.Length;
+                    while (not - fits > 1) { int half = (fits + not) / 2; if (wide(s.Substring(0, half) + "…") <= most) fits = half; else not = half; }
+                    if (fits > 0 && char.IsHighSurrogate(s[fits - 1])) fits--;
+                    text = s.Substring(0, fits).TrimEnd() + "…";
+                }
+                fitted[key] = p = new Part { Text = text, W = Math.Min(most, wide(text)) };
+            }
+        }
+        return new Part { Kind = 'M', Text = p.Text, W = p.W, Em = em, Font = font };
+    }
+
     static void BuildMusic(Block block, SceneItem it, Size stage, NowPlaying m)
     {
         float em = (float)(it.Size * Math.Min(stage.Height, stage.Width / 1.6)), w = em * 11;      // feste Breite, lange Titel werden gekürzt
         int other = it.SmallFont;
         var rows = new List<Part[]>();
-        rows.Add(new[] { new Part { Kind = 'M', Text = m.Title, Em = em, W = w, Font = it.Font } });
-        if (it.Words && m.Artist.Length > 0) rows.Add(new[] { new Part { Kind = 'M', Text = m.Artist, Em = em * 0.72f, W = w, Font = other } });
+        Action<string, float, int> text = (s, size, font) =>
+        {
+            var p = Fit(s, font, size, w);
+            if (!it.Icon) p.X = (w - p.W) / 2;
+            rows.Add(new[] { p });
+        };
+        text(m.Title, em, it.Font);
+        if (it.Words && m.Artist.Length > 0) text(m.Artist, em * 0.72f, other);
         if (it.Range && m.Length > 0)
         {
             double now = m.Position;
@@ -10861,10 +10896,10 @@ static class ItemPainter
         }
         Func<Part[], float> high = row => row[0].Kind == 'K' ? row[0].Em : row[0].Em * LineHeight(row[0].Font);
         Func<Part[], float> above = row => row[0].Kind == 'D' ? em * 0.25f : row[0].Kind == 'K' ? em * 0.2f : 0;
-        float text = 0;
-        foreach (var row in rows) text += above(row) + high(row);
-        float side = it.Icon ? Math.Max(text, em * 2.6f) : 0, all = Math.Max(text, side), wide = w + (it.Icon ? side + em * 0.7f : 0), pad = em * (it.Back.A > 0 ? 0.4f : 0.1f);
-        float left = (float)(it.X * stage.Width) - wide / 2, top = (float)(it.Y * stage.Height) - all / 2, y = top + (all - text) / 2;
+        float sum = 0;
+        foreach (var row in rows) sum += above(row) + high(row);
+        float side = it.Icon ? Math.Max(sum, em * 2.6f) : 0, all = Math.Max(sum, side), wide = w + (it.Icon ? side + em * 0.7f : 0), pad = em * (it.Back.A > 0 ? 0.4f : 0.1f);
+        float left = (float)(it.X * stage.Width) - wide / 2, top = (float)(it.Y * stage.Height) - all / 2, y = top + (all - sum) / 2;
         block.Box = new RectangleF(left - pad, top - pad, wide + 2 * pad, all + 2 * pad);
         block.Music = m;
         if (it.Icon) block.Parts.Add(new Part { Kind = 'C', Text = m.Cover == null ? "" : m.Cover.Id.ToString(), X = left, Y = top, W = side, Em = em });
@@ -10887,9 +10922,7 @@ static class ItemPainter
     {
         if (p.Kind == 'M')
         {
-            var font = Get(p.Font, p.Em);
-            using (var f = new StringFormat(Tight) { Trimming = StringTrimming.EllipsisCharacter, Alignment = it.Icon ? StringAlignment.Near : StringAlignment.Center })
-                g.DrawString(p.Text, font, brush, new RectangleF(p.X, p.Y + Lift(p.Font) * p.Em, p.W, font.GetHeight(g) * 1.1f), f);
+            g.DrawString(p.Text, Get(p.Font, p.Em), brush, p.X, p.Y + Lift(p.Font) * p.Em, Tight);
             return;
         }
         if (p.Kind == 'B')
@@ -12784,9 +12817,9 @@ class FontForm : TermForm
         Chosen = font;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
-        Controls.Add(Theme.MakeLabel("SUCHEN", Theme.Fg, 24, 54));
+        Controls.Add(Theme.MakeLabel("SUCHE", Theme.Fg, 24, 54));
         search = new TermField("", 104, 48, 512, 28);
-        search.Box.AccessibleName = Lang.T("SUCHEN");
+        search.Box.AccessibleName = Lang.T("SUCHE");
         search.Box.MaxLength = 60;
         Controls.Add(search);
         list = new TermList(24, 88, 592, 266) { Checks = false, EmptyText = "NICHTS GEFUNDEN" };

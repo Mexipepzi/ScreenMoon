@@ -23,7 +23,9 @@ All features listed here are included in the [latest version](../../releases/lat
 ### Screensaver
 
 - Clocks and weather for as many places as you like, each with its own settings: 12 or 24 hours, from hours only down to nanoseconds, date, font, size, text and background color, °C or °F
-- Design it with the mouse: drag clocks and weather anywhere in the preview, pull a corner to resize, everything snaps into place, undo with Ctrl + Z
+- Now playing: title, artist, cover and progress of whatever plays in Spotify, your browser or another app, with previous, pause and next buttons. Move the mouse to get the pointer, click next to the buttons to leave. Needs Windows 10 1809 or newer
+- Every font installed in Windows, and a second one for the date and the smaller texts. With the DIGITAL font, a date made of numbers looks like the clock
+- Design it with the mouse: drag everything anywhere in the preview, pull a corner to resize, everything snaps into place, undo with Ctrl + Z
 - Windows notifications, if you want: the latest one to six, with their text or only the name of the app
 - AI, if you want: read what Claude Code asks and answer it right there (allow, deny or pick an option), read its finished answers, and bring the window of Claude, ChatGPT and others on top of the screensaver with one click
 - With a screensaver password, notifications and AI stay hidden until you enter it, unless you choose to show them. Answering and opening windows always needs the password
