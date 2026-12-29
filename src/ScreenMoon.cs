@@ -5062,12 +5062,12 @@ FLUIDE
 SUAVE
 AKICI
 PŁYNNE
-FRÜHER / SPÄTER
-EARLIER / LATER
-PLUS TÔT / TARD
-ANTES / DESPUÉS
-ERKEN / GEÇ
-WCZEŚNIEJ / PÓŹNIEJ
+VERSATZ
+OFFSET
+DÉCALAGE
+DESFASE
+KAYDIRMA
+PRZESUNIĘCIE
 ANDERE ZEILEN
 OTHER LINES
 AUTRES LIGNES
@@ -5106,7 +5106,7 @@ EL TÍTULO Y EL ARTISTA ACTUALES SE ENVÍAN ENTONCES A LRCLIB.NET.
 TYTUŁ I WYKONAWCA PIOSENKI SĄ WTEDY WYSYŁANE DO LRCLIB.NET.
 DIE TEXTE TRAGEN NUTZER EIN. DIE RECHTE DARAN LIEGEN BEI DEN URHEBERN.
 USERS ADD THE LYRICS. THE RIGHTS BELONG TO THEIR AUTHORS.
-LES PAROLES SONT AJOUTÉES PAR DES UTILISATEURS. LES DROITS RESTENT AUX AUTEURS.
+PAROLES AJOUTÉES PAR DES UTILISATEURS. LES DROITS SONT AUX AUTEURS.
 LAS LETRAS LAS AÑADEN USUARIOS. LOS DERECHOS SON DE SUS AUTORES.
 SÖZLERİ KULLANICILAR EKLER. HAKLARI SAHİPLERİNE AİTTİR.
 TEKSTY DODAJĄ UŻYTKOWNICY. PRAWA NALEŻĄ DO ICH AUTORÓW.
@@ -5176,6 +5176,12 @@ Pas de connexion à LRCLIB
 Sin conexión con LRCLIB
 LRCLIB'e bağlanılamıyor
 Brak połączenia z LRCLIB
+ENTFERNEN
+REMOVE
+RETIRER
+QUITAR
+KALDIR
+USUŃ
 Kein Songtext gefunden
 No lyrics found
 Aucune parole trouvée
@@ -13212,7 +13218,7 @@ class Part
     static string Count(Scene s)
     {
         int weather = s.Items.FindAll(i => i.Weather).Count, music = s.Items.FindAll(i => i.Music).Count;
-        return Lang.T("UHREN: {0}, WETTER: {1}", s.Items.Count - weather - music, weather) + (music > 0 ? ", " + Lang.T("MUSIK") + ": " + music : "");
+        return Lang.T("UHREN: {0}, WETTER: {1}", s.Items.FindAll(i => i.Clock).Count, weather) + (music > 0 ? ", " + Lang.T("MUSIK") + ": " + music : "");
     }
 
     static void CopyEntries(Settings a, Settings b)
@@ -14013,7 +14019,7 @@ class SceneForm : TermForm
         Choice(p, l, "AUSRICHTUNG", new[] { "LINKS", "MITTE", "RECHTS" }, 71, i => i.Align, (i, v) => i.Align = v);
         Choice(p, l, "AKTUELLE ZEILE", new[] { "GRÖSSER", "HELLER", "WIE ALLE" }, 95, i => i.Form, (i, v) => i.Form = v);
         Choice(p, l, "WECHSEL", new[] { "SPRINGEND", "GLEITEND" }, 119, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
-        var shift = new TermValue("FRÜHER / SPÄTER", null, 0, 0, 143, Side, 46);
+        var shift = new TermValue("VERSATZ", null, 0, 0, 143, Side, 46);
         shift.SetRange(-50, 50, 0);
         shift.Format = v => (v > 0 ? "+" : "") + (v / 10.0).ToString("0.0", Lang.Culture) + " s";
         shift.ValueChanged += (s, e) => Change("versatz", i => i.Shift = -shift.Value);

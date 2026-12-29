@@ -320,7 +320,7 @@ static class LyricsPainter
 {
     public static readonly int[] Counts = { 1, 3, 5, 7, 9 };
     public const int Bigger = 0, Brighter = 1, Same = 2;       // SceneItem.Form
-    const float Wide = 18, Gap = 0.35f, Small = 0.72f;         // Breite und Abstand in Teilen der Schriftgröße
+    const float Wide = 22, Gap = 0.35f, Small = 0.72f;         // Breite und Abstand in Teilen der Schriftgröße
 
     // eigene Beispielzeilen, für die Vorschau
     static readonly string[] Example = { "So sieht dein Songtext aus", "Jede Zeile kommt im richtigen Moment", "Schrift, Farbe und Größe wählst du", "Links, rechts oder in der Mitte", "Und nach dem letzten Ton ist Ruhe" };
@@ -431,7 +431,7 @@ static class LyricsPainter
 // Woher die Songtexte kommen
 class LyricsForm : TermForm
 {
-    public LyricsForm() : base("Quelle für Songtexte", 640, LyricsData.CanAsk ? 326 : 226)
+    public LyricsForm() : base("Quelle für Songtexte", 640, LyricsData.CanAsk ? 292 : 192)
     {
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
