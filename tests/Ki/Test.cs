@@ -139,6 +139,11 @@ static class KiTest
     {
         foreach (var i in new[] { new SceneItem { Kind = ItemKind.Agents, Words = false, Range = true, Wind = true, Back = Color.Black }, new SceneItem { Kind = ItemKind.Notices, Precision = 5, Words = true, Range = false } })
             Check(SceneItem.Parse(i.Line).Line == i.Line && SceneItem.Parse(i.Line).Kind == i.Kind, "gespeichert und gelesen: " + i.Line);
+        var plain = SceneItem.Parse(new SceneItem { Kind = ItemKind.Agents, Bubbles = true, Clear = 35 }.Line);
+        Check(plain.Bubbles && plain.Clear == 35 && !SceneItem.Parse(new SceneItem { Kind = ItemKind.Notices, Clear = 100 }.Line).Bubbles, "Stil und Durchsichtigkeit gespeichert");
+        foreach (bool bubbles in new[] { false, true })
+            foreach (bool button in new[] { false, true })
+                Check(Feed.Build(new SceneItem { Kind = ItemKind.Agents, Size = 0.03, Bubbles = bubbles, Range = button }, new Size(1600, 900), new FeedView { Example = true }).Parts.Exists(q => q.Id != null && q.Id.StartsWith("ki-app-")) == button, "Knopf zum Öffnen " + (button ? "an" : "aus") + (bubbles ? ", Chatblasen" : ", Karte"));
         string text = "Ein Satz mit C:\\sehr\\langer\\Pfad\\ohne\\Leerzeichen\\darin.txt und mehr\n\n  eingerückt";
         var lines = Feed.Wrap(text, 1, 9);
         Check(string.Join("", lines.ToArray()) == text.Replace("\n", "") && lines.Count > 4, "Umbruch lässt nichts weg (" + lines.Count + " Zeilen)");
@@ -303,8 +308,8 @@ static class KiTest
     {
         var s = Scene.Preset(2);
         s.Items[0].Y = 0.2; s.Items[0].Size = 0.16;
-        s.Items.Add(new SceneItem { Kind = ItemKind.Agents, X = 0.32, Y = 0.68, Size = 0.026, Font = 1, Back = Color.Black, Wind = openly });
-        s.Items.Add(new SceneItem { Kind = ItemKind.Notices, X = 0.76, Y = 0.68, Size = 0.026, Font = 1, Precision = 3, Back = Color.Black, Wind = openly });
+        s.Items.Add(new SceneItem { Kind = ItemKind.Agents, X = 0.32, Y = 0.68, Size = 0.026, Font = 1, Back = Color.FromArgb(48, 52, 66), Clear = 30, Bubbles = true, Wind = openly });
+        s.Items.Add(new SceneItem { Kind = ItemKind.Notices, X = 0.76, Y = 0.68, Size = 0.026, Font = 1, Precision = 3, Back = Color.FromArgb(48, 52, 66), Clear = 30, Wind = openly });
         return s;
     }
 
@@ -428,6 +433,8 @@ static class KiTest
                 st.Pick(1); Wait(0.5); Shot("gestalten-ki-" + l);
                 st.Pick(2); Wait(0.3); Shot("gestalten-meldungen-" + l);
                 if (l != "de") continue;
+                foreach (var i in st.Scene.Items) { i.Bubbles = !i.Bubbles; i.Range = false; }
+                st.Changed(); st.Pick(1); Wait(0.3); Shot("gestalten-stil");
                 foreach (Control c in f.Controls) if (c is TermButton && c.Text.StartsWith("+")) { ((TermButton)c).PerformClick(); Wait(0.4); Shot("gestalten-menue"); break; }
             }
         }

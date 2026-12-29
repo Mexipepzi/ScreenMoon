@@ -4444,12 +4444,42 @@ RÉPONSES FINIES
 RESPUESTAS LISTAS
 BİTEN YANITLAR
 GOTOWE ODPOWIEDZI
-OFFENE KI-APPS
-OPEN AI APPS
-APPS IA OUVERTES
-APPS DE IA ABIERTAS
-AÇIK YZ UYGULAMALARI
-OTWARTE APLIKACJE AI
+KNOPF KI ÖFFNEN
+OPEN AI BUTTON
+BOUTON OUVRIR IA
+BOTÓN ABRIR IA
+YZ AÇMA DÜĞMESİ
+PRZYCISK OTWÓRZ
+STIL
+STYLE
+STYLE
+ESTILO
+STİL
+STYL
+KARTE
+CARD
+CARTE
+TARJETA
+KART
+KARTA
+CHATBLASEN
+CHAT BUBBLES
+BULLES
+BURBUJAS
+BALONLAR
+DYMKI
+DURCHSICHTIG
+TRANSPARENT
+TRANSPARENT
+TRANSPARENTE
+SAYDAM
+PRZEZROCZYSTE
+{0} öffnen
+Open {0}
+Ouvrir {0}
+Abrir {0}
+{0} aç
+Otwórz {0}
 VERBINDEN
 CONNECT
 CONNECTER
@@ -4486,12 +4516,12 @@ MONTRE LES DERNIÈRES NOTIFICATIONS DE WINDOWS. ELLES RESTENT SUR CE PC.
 MUESTRA LAS ÚLTIMAS NOTIFICACIONES DE WINDOWS. SE QUEDAN EN ESTE PC.
 WINDOWS'UN SON BİLDİRİMLERİNİ GÖSTERİR. BU BİLGİSAYARDA KALIRLAR.
 POKAZUJE NAJNOWSZE POWIADOMIENIA WINDOWS. ZOSTAJĄ NA TYM KOMPUTERZE.
-CLAUDE CODE FRAGT HIER NACH. CLAUDE, CHATGPT UND ANDERE ÖFFNEST DU PER KNOPF.
-CLAUDE CODE ASKS HERE. OPEN CLAUDE, CHATGPT AND OTHERS WITH A BUTTON.
-CLAUDE CODE DEMANDE ICI. OUVRE CLAUDE, CHATGPT ET D'AUTRES AVEC UN BOUTON.
-CLAUDE CODE PREGUNTA AQUÍ. ABRE CLAUDE, CHATGPT Y OTROS CON UN BOTÓN.
-CLAUDE CODE BURADA SORAR. CLAUDE, CHATGPT VE DİĞERLERİNİ DÜĞMEYLE AÇ.
-CLAUDE CODE PYTA TUTAJ. CLAUDE, CHATGPT I INNE OTWORZYSZ PRZYCISKIEM.
+CLAUDE CODE FRAGT HIER NACH. AUF WUNSCH MIT KNOPF FÜR CLAUDE, CHATGPT UND ANDERE.
+CLAUDE CODE ASKS HERE. OPTIONAL BUTTON FOR CLAUDE, CHATGPT AND OTHERS.
+CLAUDE CODE DEMANDE ICI. BOUTON FACULTATIF POUR CLAUDE, CHATGPT ET D'AUTRES.
+CLAUDE CODE PREGUNTA AQUÍ. BOTÓN OPCIONAL PARA CLAUDE, CHATGPT Y OTROS.
+CLAUDE CODE BURADA SORAR. İSTERSEN CLAUDE, CHATGPT VE DİĞERLERİ İÇİN DÜĞME.
+CLAUDE CODE PYTA TUTAJ. OPCJONALNY PRZYCISK DLA CLAUDE, CHATGPT I INNYCH.
 VERBUNDEN. GILT FÜR CLAUDE CODE AUF DIESEM PC, AUCH IN DER CLAUDE-APP.
 CONNECTED. APPLIES TO CLAUDE CODE ON THIS PC, ALSO IN THE CLAUDE APP.
 CONNECTÉ. VAUT POUR CLAUDE CODE SUR CE PC, AUSSI DANS L'APP CLAUDE.
@@ -10180,6 +10210,9 @@ class SceneItem
     public int Date;                        // 0 = keins, 1 = kurz, 2 = lang
     public bool Fahrenheit, Icon = true, Words = true, Range = true, Wind;        // Wetter; bei Musik: -, Cover, Interpret, Fortschritt, Knöpfe; bei KI: -, -, fertige Antworten, offene Apps, trotz Passwort zeigen; bei Meldungen: -, -, Text, -, trotz Passwort zeigen (Anzahl in Precision)
 
+    public bool Bubbles;                    // KI und Meldungen: Chatblasen statt Karte
+    public int Clear;                       // dort: wie durchsichtig der Hintergrund ist, 0 bis 100 Prozent
+
     public const double MinSize = 0.015, MaxSize = 0.6;
 
     public string Line
@@ -10190,7 +10223,7 @@ class SceneItem
             var f = new List<string>
             {
                 Names[(int)Kind], Whole(X), Whole(Y), Whole(Size), ItemPainter.FontKey(Font) + (Font2 < 0 ? "" : ";" + ItemPainter.FontKey(Font2)), Scene.Hex(Fore), Scene.Hex(Back), b(ShowPlace),
-                b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : b(Icon), Clock ? Date.ToString() : b(Words), b(Range), b(Wind)
+                Agents || Notices ? ((Bubbles ? 1000 : 0) + Clear).ToString() : b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : b(Icon), Clock ? Date.ToString() : b(Words), b(Range), b(Wind)
             };
             if (Place != null) f.AddRange(new[] { Uri.EscapeDataString(Place.Name), Place.Num(Place.Lat), Place.Num(Place.Lon), Uri.EscapeDataString(Place.Zone) });
             return string.Join("|", f.ToArray());
@@ -10216,6 +10249,8 @@ class SceneItem
         i.ShowPlace = f[7] == "1";
         if (!i.Clock) { i.Fahrenheit = f[8] == "1"; i.Icon = a == 1; i.Words = b == 1; if (i.Notices) i.Precision = (int)Within(a, 1, 6); }
         else { i.H12 = f[8] == "1"; i.Precision = (int)Within(a, 0, 6); i.Date = (int)Within(b, 0, 2); }
+        int look;
+        if ((i.Agents || i.Notices) && int.TryParse(f[8], out look)) { i.Bubbles = look >= 1000; i.Clear = (int)Within(look % 1000, 0, 100); }
         i.Range = f[11] == "1";
         i.Wind = f[12] == "1";
         if (f.Length == 17)
@@ -10592,7 +10627,7 @@ static class ItemPainter
     static readonly Dictionary<int, Font> fonts = new Dictionary<int, Font>();
     internal static readonly StringFormat Tight = MakeFormat();
 
-    public class Part { public char Kind; public string Text; public float X, Y, W, Em; public int Font; public double Value; public string Id; public float H; public Action Click; public bool Guarded; }       // Id = Knopf mit der Fläche W x H, Click = null: gerade gesperrt, Guarded = fragt zuerst nach dem Passwort       // T = Text, D = Ziffern, I = Wettersymbol, bei Musik: M = Text am Stück, C = Cover, B = Fortschritt, K = Knopf mit Symbol
+    public class Part { public char Kind; public string Text; public float X, Y, W, Em; public int Font; public double Value; public string Id; public float H; public Action Click; public bool Guarded; public string Note = ""; }       // Id = Knopf mit der Fläche W x H, Click = null: gerade gesperrt, Guarded = fragt zuerst nach dem Passwort       // T = Text, D = Ziffern, I = Wettersymbol, bei Musik: M = Text am Stück, C = Cover, B = Fortschritt, K = Knopf mit Symbol
     public class Block { public readonly List<Part> Parts = new List<Part>(); public RectangleF Box; public string Key = ""; public NowPlaying Music; }
 
     static StringFormat MakeFormat()
@@ -10980,7 +11015,7 @@ static class ItemPainter
         g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
         g.SmoothingMode = SmoothingMode.AntiAlias;
         g.PixelOffsetMode = PixelOffsetMode.Half;
-        if (it.Back.A > 0) using (var b = new SolidBrush(it.Back)) g.FillRectangle(b, block.Box);
+        if (it.Back.A > 0 && !it.Agents && !it.Notices) using (var b = new SolidBrush(it.Back)) g.FillRectangle(b, block.Box);
         using (var brush = new SolidBrush(it.Fore))
             foreach (var p in block.Parts)
             {
@@ -12948,10 +12983,10 @@ class SceneForm : TermForm
         entry("MUSIK", () => Add(new SceneItem { Kind = ItemKind.Music, X = 0.5, Y = FreeY(), Size = 0.045, Wind = true }));
         entry("BENACHRICHTIGUNGEN", () =>
         {
-            Add(new SceneItem { Kind = ItemKind.Notices, X = 0.5, Y = FreeY(), Size = 0.026, Font = 1, Precision = 3, Back = Color.Black });
+            Add(new SceneItem { Kind = ItemKind.Notices, X = 0.5, Y = FreeY(), Size = 0.026, Font = 1, Precision = 3, Back = Glass, Clear = 30 });
             AskNotices();
         });
-        entry("KI", () => Add(new SceneItem { Kind = ItemKind.Agents, X = 0.5, Y = FreeY(), Size = 0.026, Font = 1, Back = Color.Black }));
+        entry("KI", () => Add(new SceneItem { Kind = ItemKind.Agents, X = 0.5, Y = FreeY(), Size = 0.026, Font = 1, Back = Glass, Clear = 30, Bubbles = true, Range = false }));
         menu.Style();
         add.Click += (s, e) => menu.Show(add, new Point(0, -menu.PreferredSize.Height));
         Disposed += delegate { menu.Dispose(); };
@@ -13130,6 +13165,19 @@ class SceneForm : TermForm
         LookRows(p, l, "SCHRIFT TEXT", 132);
     }
 
+    static readonly Color Glass = Color.FromArgb(48, 52, 66);
+    static readonly string[] LookNames = { "KARTE", "CHATBLASEN" };
+
+    // 46 hoch, unter LookRows
+    void ClearRow(Panel p, List<Action<SceneItem>> load, int y)
+    {
+        var v = new TermValue("DURCHSICHTIG", null, 0, 0, y, Side, 46);
+        v.SetRange(0, 100, 30);
+        v.ValueChanged += (s, e) => Change("durchsichtig", i => i.Clear = v.Value);
+        load.Add(i => v.Value = i.Clear);
+        p.Controls.Add(v);
+    }
+
     static readonly string[] LockNames = { "VERBERGEN", "ZEIGEN" };
 
     void BuildNotices()
@@ -13143,7 +13191,9 @@ class SceneForm : TermForm
         var access = new TermButton("ZUGRIFF IN WINDOWS …", 0, 104, Side, 24);
         access.Click += (s, e) => { if (Notices.State == Notices.Access.Unknown) AskNotices(); else Notices.OpenSettings(); };
         p.Controls.Add(access);
-        LookRows(p, l, "SCHRIFT TEXT", 134);
+        Choice(p, l, "STIL", LookNames, 134, i => i.Bubbles ? 1 : 0, (i, v) => i.Bubbles = v == 1);
+        LookRows(p, l, "SCHRIFT TEXT", 162);
+        ClearRow(p, l, 362);
     }
 
     // Windows zeigt dabei höchstens beim ersten Mal eine Frage
@@ -13174,9 +13224,11 @@ class SceneForm : TermForm
         l.Add(i => link.Enabled = ClaudeCode.Installed);
         p.Controls.Add(link);
         Choice(p, l, "FERTIGE ANTWORTEN", OffOn, 50, i => i.Words ? 1 : 0, (i, v) => i.Words = v == 1);
-        Choice(p, l, "OFFENE KI-APPS", OffOn, 76, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
+        Choice(p, l, "KNOPF KI ÖFFNEN", OffOn, 76, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
         Choice(p, l, "MIT PASSWORT", LockNames, 102, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
-        LookRows(p, l, "SCHRIFT TEXT", 132);
+        Choice(p, l, "STIL", LookNames, 128, i => i.Bubbles ? 1 : 0, (i, v) => i.Bubbles = v == 1);
+        LookRows(p, l, "SCHRIFT TEXT", 158);
+        ClearRow(p, l, 358);
     }
 
     void BuildWeather()
@@ -13290,7 +13342,7 @@ class SceneForm : TermForm
             : it.Notices ? (Notices.State == Notices.Access.Denied ? "WINDOWS LÄSST SCREENMOON DIE BENACHRICHTIGUNGEN NICHT LESEN. KLICKE RECHTS AUF ZUGRIFF."
                 : Notices.State == Notices.Access.Missing ? "DIESES WINDOWS GIBT BENACHRICHTIGUNGEN NICHT WEITER."
                 : "ZEIGT DIE NEUESTEN BENACHRICHTIGUNGEN VON WINDOWS. SIE BLEIBEN AUF DIESEM PC.")
-            : it.Agents ? "CLAUDE CODE FRAGT HIER NACH. CLAUDE, CHATGPT UND ANDERE ÖFFNEST DU PER KNOPF."
+            : it.Agents ? "CLAUDE CODE FRAGT HIER NACH. AUF WUNSCH MIT KNOPF FÜR CLAUDE, CHATGPT UND ANDERE."
             : it.Precision == 6 ? "NACH ATOMUHR GESTELLT. WINDOWS MISST IN 100 NS, DIE LETZTEN 2 STELLEN SIND GESCHÄTZT."
             : "ZIEHEN = VERSCHIEBEN, ECKE ODER MAUSRAD = GRÖSSE, ALT = NICHT EINRASTEN, ENTF = LÖSCHEN");
     }
