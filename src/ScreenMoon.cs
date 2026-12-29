@@ -556,12 +556,6 @@ PERSONNALISER …
 DISEÑAR …
 TASARLA …
 ZAPROJEKTUJ …
-UHREN UND WETTER FÜR MEHRERE ORTE,
-CLOCKS AND WEATHER FOR SEVERAL PLACES,
-HEURE ET MÉTÉO DE PLUSIEURS LIEUX,
-RELOJES Y TIEMPO DE VARIOS LUGARES,
-BİRDEN ÇOK YER İÇİN SAAT VE HAVA,
-ZEGARY I POGODA DLA WIELU MIEJSC,
 FARBE, BILD ODER VIDEO DAHINTER.
 COLOR, PICTURE OR VIDEO BEHIND THEM.
 COULEUR, IMAGE OU VIDÉO DERRIÈRE.
@@ -994,12 +988,6 @@ IMPOSSIBLE DE CHARGER CETTE IMAGE.
 NO SE PUDO CARGAR ESTA IMAGEN.
 BU RESİM YÜKLENEMEDİ.
 NIE UDAŁO SIĘ WCZYTAĆ OBRAZU.
-KLICKE AUF EINE UHR ODER EIN WETTER, UM ES ZU ÄNDERN.
-CLICK A CLOCK OR WEATHER TO CHANGE IT.
-CLIQUE SUR UNE HORLOGE OU UNE MÉTÉO POUR LA MODIFIER.
-HAZ CLIC EN UN RELOJ O TIEMPO PARA CAMBIARLO.
-DEĞİŞTİRMEK İÇİN BİR SAATE VEYA HAVA DURUMUNA TIKLA.
-KLIKNIJ ZEGAR LUB POGODĘ, ABY JE ZMIENIĆ.
 WETTERDATEN: OPEN-METEO.COM (CC BY 4.0). DORTHIN GEHEN NUR DIE KOORDINATEN DES ORTES.
 WEATHER DATA: OPEN-METEO.COM (CC BY 4.0). ONLY THE COORDINATES OF THE PLACE ARE SENT.
 DONNÉES : OPEN-METEO.COM (CC BY 4.0). SEULES LES COORDONNÉES DU LIEU SONT ENVOYÉES.
@@ -4293,7 +4281,103 @@ This resolution cannot be set right now. Please check RESOLUTION in the settings
 Impossible d'appliquer cette résolution pour le moment. Vérifie RÉSOLUTION dans les réglages.
 Ahora no se puede aplicar esta resolución. Compruébalo en los ajustes, en RESOLUCIÓN.
 Bu çözünürlük şu anda ayarlanamıyor. Ayarlarda ÇÖZÜNÜRLÜK bölümüne bak.
-Nie można teraz ustawić tej rozdzielczości. Sprawdź ustawienia w zakładce ROZDZIELCZOŚĆ.";
+Nie można teraz ustawić tej rozdzielczości. Sprawdź ustawienia w zakładce ROZDZIELCZOŚĆ.
++ MUSIK
++ MUSIC
++ MUSIQUE
++ MÚSICA
++ MÜZİK
++ MUZYKA
+> MUSIK
+> MUSIC
+> MUSIQUE
+> MÚSICA
+> MÜZİK
+> MUZYKA
+MUSIK
+MUSIC
+MUSIQUE
+MÚSICA
+MÜZİK
+MUZYKA
+COVER
+COVER
+POCHETTE
+CARÁTULA
+KAPAK
+OKŁADKA
+INTERPRET
+ARTIST
+ARTISTE
+ARTISTA
+SANATÇI
+WYKONAWCA
+FORTSCHRITT
+PROGRESS
+PROGRESSION
+PROGRESO
+İLERLEME
+POSTĘP
+KNÖPFE
+BUTTONS
+BOUTONS
+BOTONES
+DÜĞMELER
+PRZYCISKI
+SCHRIFT DATUM
+DATE FONT
+POLICE DATE
+LETRA FECHA
+TARİH YAZISI
+CZCIONKA DATY
+SCHRIFT TEXT
+TEXT FONT
+POLICE TEXTE
+LETRA TEXTO
+METİN YAZISI
+CZCIONKA TEKSTU
+WIE OBEN
+SAME AS ABOVE
+COMME CI-DESSUS
+COMO ARRIBA
+ÜSTTEKİ GİBİ
+JAK WYŻEJ
+Schrift wählen
+Choose font
+Choisir la police
+Elegir letra
+Yazı tipi seç
+Wybierz czcionkę
+Songtitel
+Song title
+Titre du morceau
+Título de la canción
+Şarkı adı
+Tytuł utworu
+Interpret
+Artist
+Artiste
+Artista
+Sanatçı
+Wykonawca
+KLICKE AUF EIN ELEMENT, UM ES ZU ÄNDERN.
+CLICK AN ELEMENT TO CHANGE IT.
+CLIQUE SUR UN ÉLÉMENT POUR LE MODIFIER.
+HAZ CLIC EN UN ELEMENTO PARA CAMBIARLO.
+DEĞİŞTİRMEK İÇİN BİR ÖGEYE TIKLA.
+KLIKNIJ ELEMENT, ABY GO ZMIENIĆ.
+ZEIGT, WAS IN WINDOWS LÄUFT, SONST NICHTS. KLICK NEBEN DIE KNÖPFE BEENDET.
+SHOWS WHAT IS PLAYING IN WINDOWS, ELSE NOTHING. A CLICK NEXT TO THE BUTTONS ENDS IT.
+MONTRE CE QUE WINDOWS JOUE, SINON RIEN. UN CLIC À CÔTÉ DES BOUTONS QUITTE.
+MUESTRA LO QUE SUENA EN WINDOWS, SI NO, NADA. UN CLIC FUERA DE LOS BOTONES SALE.
+WINDOWS'TA ÇALANI GÖSTERİR, YOKSA GİZLENİR. DÜĞMELERİN DIŞINA TIKLAMAK KAPATIR.
+POKAZUJE, CO GRA W WINDOWS, INACZEJ NIC. KLIKNIĘCIE OBOK PRZYCISKÓW KOŃCZY.
+UHREN, WETTER UND DEINE MUSIK,
+CLOCKS, WEATHER AND YOUR MUSIC,
+HORLOGES, MÉTÉO ET TA MUSIQUE,
+RELOJES, TIEMPO Y TU MÚSICA,
+SAATLER, HAVA DURUMU VE MÜZİĞİN,
+ZEGARY, POGODA I TWOJA MUZYKA,";
 }
 
 // ================================================================ Einstellungen
@@ -5907,6 +5991,20 @@ class BlackForm : Form
     Rectangle desktop;                  // alle Bildschirme zusammen, als first gemerkt wurde
     bool escape, mouse;
 
+    // Knöpfe in Elementen (Musik): Solange welche zu sehen sind, zeigt eine Mausbewegung den Zeiger, statt den Bildschirmschoner zu beenden
+    public Func<bool> Buttons = () => false;
+    public bool HasButtons { get { return stage != null && stage.HasButtons; } }
+    public Action PointerMoved;
+    bool pointer;                       // Zeiger ist zu sehen
+    ItemPainter.Part pressed;
+
+    public void ShowPointer(bool on)
+    {
+        pointer = on;
+        if (stage != null) stage.Hover(on && ClientRectangle.Contains(PointToClient(Cursor.Position)) ? PointToClient(Cursor.Position) : (Point?)null);
+        if (!on) ForgetMouse();
+    }
+
     // mit Passwort: Taste, Klick oder Mausbewegung fragt erst danach
     public Action Ask, PanelUsed;
     LockPanel panel;
@@ -5975,12 +6073,17 @@ class BlackForm : Form
     protected override void OnMouseMove(MouseEventArgs e)
     {
         base.OnMouseMove(e);
-        if (!MoveEnds) return;
+        if (pointer && stage != null) stage.Hover(e.Location);
+        bool buttons = Buttons();
+        if (!MoveEnds && !buttons) return;
         // Beim An- und Abstecken eines Monitors versetzt Windows Fenster und Zeiger: Das ist keine Mausbewegung.
         var now = PointToScreen(e.Location);
         var desk = SystemInformation.VirtualScreen;
         if (!first.HasValue || desk != desktop) { first = now; desktop = desk; }
-        if (Math.Abs(now.X - first.Value.X) + Math.Abs(now.Y - first.Value.Y) > 12) Back(true);
+        if (Math.Abs(now.X - first.Value.X) + Math.Abs(now.Y - first.Value.Y) <= 12) return;
+        if (!buttons) { Back(true); return; }
+        first = now;
+        PointerMoved();
     }
 
     protected override CreateParams CreateParams
@@ -5991,6 +6094,8 @@ class BlackForm : Form
     // Kein Tastendruck kommt weiter. Zurück geht es erst beim Loslassen, sonst bekäme das Programm dahinter den Rest ab.
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
+        // Lautstärke und Musiktasten der Tastatur wirken wie sonst
+        if ((keyData & Keys.KeyCode) >= Keys.VolumeMute && (keyData & Keys.KeyCode) <= Keys.MediaPlayPause) return base.ProcessCmdKey(ref msg, keyData);
         if (Ask != null)
         {
             if (Asking && keyData == Keys.Escape) { HidePanel(); return true; }
@@ -6010,8 +6115,21 @@ class BlackForm : Form
         base.OnKeyUp(e);
         if (escape && (MoveEnds || e.KeyCode == Keys.Escape)) Back(false);
     }
-    protected override void OnMouseDown(MouseEventArgs e) { base.OnMouseDown(e); mouse = true; }
-    protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); if (mouse) Back(true); }
+    protected override void OnMouseDown(MouseEventArgs e)
+    {
+        base.OnMouseDown(e);
+        pressed = pointer && stage != null ? stage.ButtonAt(e.Location) : null;
+        mouse = pressed == null;
+    }
+    protected override void OnMouseUp(MouseEventArgs e)
+    {
+        base.OnMouseUp(e);
+        if (mouse) { Back(true); return; }
+        var b = pressed == null ? null : stage.ButtonAt(e.Location);
+        if (b != null && b.Id == pressed.Id && b.Click != null && e.Button == MouseButtons.Left) b.Click();
+        pressed = null;
+        PointerMoved();
+    }
 
     protected override void OnPaint(PaintEventArgs e)
     {
@@ -6149,6 +6267,7 @@ class BlackScreen
     readonly Action ended;
     readonly string pass;               // Prüfwert des Passworts, leer = ohne
     readonly System.Windows.Forms.Timer idle = new System.Windows.Forms.Timer();        // blendet die Passwortfrage wieder aus
+    readonly System.Windows.Forms.Timer pointer = new System.Windows.Forms.Timer();     // blendet den Mauszeiger wieder aus
     int lastInput;
     bool leaving, closed, unlocked, cursor;
 
@@ -6192,6 +6311,8 @@ class BlackScreen
             if (forms[0].Asking && unchecked(Environment.TickCount - lastInput) > 20000) forms[0].HidePanel();
             if (!forms[0].Asking) { idle.Stop(); ShowCursor(false); foreach (var f in forms) f.ForgetMouse(); }
         };
+        pointer.Interval = 3000;
+        pointer.Tick += delegate { pointer.Stop(); if (!forms[0].Asking) ShowCursor(false); foreach (var f in forms) f.ShowPointer(false); };
         guard.Interval = Locked ? 100 : 300;       // Meldungen und andere Fenster nicht darüber lassen
         guard.Tick += delegate { Front(); };
         guard.Start();
@@ -6212,6 +6333,8 @@ class BlackScreen
             f.Key = key;
             f.Back = Leave;
             if (Locked) f.Ask = AskPassword;
+            f.Buttons = () => forms.Exists(o => o.HasButtons);
+            f.PointerMoved = PointerMoved;
             f.FormClosing += (s, e) => { if (!closed && e.CloseReason != CloseReason.WindowsShutDown) { e.Cancel = true; Leave(false); } };
             forms.Add(f);
             f.Show();
@@ -6248,6 +6371,15 @@ class BlackScreen
         last.Start();
     }
 
+    void PointerMoved()
+    {
+        if (leaving) return;
+        ShowCursor(true);
+        foreach (var f in forms) f.ShowPointer(true);
+        pointer.Stop();
+        pointer.Start();
+    }
+
     void AskPassword()
     {
         if (leaving) return;
@@ -6272,7 +6404,7 @@ class BlackScreen
     {
         if (closed) return;
         leaving = closed = true;
-        guard.Dispose(); hint.Dispose(); last.Dispose(); idle.Dispose();
+        guard.Dispose(); hint.Dispose(); last.Dispose(); idle.Dispose(); pointer.Dispose();
         if (light) Hardware.Dark(false);
         if (!auto) KeepAwake(false);
         ShowCursor(true);
@@ -6918,6 +7050,7 @@ class TermList : TermControl
     public Action<int> Toggled;
     public Predicate<int> Detail = i => false;        // Zeile ohne Haken, gehört zur Zeile darüber
     public string EmptyText = "KEINE EINTRÄGE";
+    public Action<Graphics, int, Rectangle, Color> Extra;       // zeichnet die rechte Hälfte der Zeile
     int selected = -1, top;
     DateTime lastDown;
 
@@ -6960,7 +7093,9 @@ class TermList : TermControl
             if (sel) using (var b = new SolidBrush(Focused ? Theme.Fg : Theme.Off)) g.FillRectangle(b, r);
             var c = sel && Focused ? Theme.Bg : (Items[i].On ? Theme.Fg : Theme.Muted);
             if (Checks && !Detail(i)) Theme.Write(g, Items[i].On ? "[X]" : "[ ]", Font, new Rectangle(r.X + pad, r.Y, box, r.Height), c, TextFormatFlags.Left);
-            Theme.Write(g, Items[i].Text, Font, new Rectangle(r.X + pad + box, r.Y, r.Width - 2 * pad - box, r.Height), c, TextFormatFlags.EndEllipsis);
+            int half = Extra == null ? 0 : r.Width / 2;
+            Theme.Write(g, Items[i].Text, Font, new Rectangle(r.X + pad + box, r.Y, r.Width - 2 * pad - box - half, r.Height), c, TextFormatFlags.EndEllipsis);
+            if (Extra != null) Extra(g, i, new Rectangle(r.Right - pad - half, r.Y, half, r.Height), c);
         }
         if (scroll)
             using (var b = new SolidBrush(Theme.Muted))
@@ -9728,19 +9863,26 @@ class Place
 }
 
 // Eine Uhr oder ein Wetter-Feld. Lage und Größe sind Anteile des Bildschirms, damit es auf jedem gleich aussieht.
+enum ItemKind { Clock, Weather, Music }
+
 class SceneItem
 {
-    public bool Weather;
+    static readonly string[] Names = { "uhr", "wetter", "musik" };      // so stehen sie in der ScreenMoon.ini, Reihenfolge wie ItemKind
+    public ItemKind Kind;
+    public bool Clock { get { return Kind == ItemKind.Clock; } }
+    public bool Weather { get { return Kind == ItemKind.Weather; } }
+    public bool Music { get { return Kind == ItemKind.Music; } }
     public double X = 0.5, Y = 0.5;         // Mitte
     public double Size = 0.12;              // Höhe der großen Schrift
-    public int Font;
+    public int Font, Font2 = -1;            // Font2 für Datum, Ort und die kleineren Texte, -1 = wie Font
+    public int SmallFont { get { return Font2 < 0 ? Font : Font2; } }
     public Color Fore = Color.White, Back = Color.Empty;       // Back leer = durchsichtig
     public Place Place;
     public bool ShowPlace;
     public bool H12;                        // Uhr
     public int Precision = 2;               // 0 = nur Stunden ... 6 = Nanosekunden
     public int Date;                        // 0 = keins, 1 = kurz, 2 = lang
-    public bool Fahrenheit, Icon = true, Words = true, Range = true, Wind;        // Wetter
+    public bool Fahrenheit, Icon = true, Words = true, Range = true, Wind;        // Wetter; bei Musik: -, Cover, Interpret, Fortschritt, Knöpfe
 
     public const double MinSize = 0.015, MaxSize = 0.6;
 
@@ -9751,8 +9893,8 @@ class SceneItem
             Func<bool, string> b = v => v ? "1" : "0";
             var f = new List<string>
             {
-                Weather ? "wetter" : "uhr", Whole(X), Whole(Y), Whole(Size), Font.ToString(), Scene.Hex(Fore), Scene.Hex(Back), b(ShowPlace),
-                b(Weather ? Fahrenheit : H12), Weather ? b(Icon) : Precision.ToString(), Weather ? b(Words) : Date.ToString(), b(Range), b(Wind)
+                Names[(int)Kind], Whole(X), Whole(Y), Whole(Size), ItemPainter.FontKey(Font) + (Font2 < 0 ? "" : ";" + ItemPainter.FontKey(Font2)), Scene.Hex(Fore), Scene.Hex(Back), b(ShowPlace),
+                b(Weather ? Fahrenheit : H12), Clock ? Precision.ToString() : b(Icon), Clock ? Date.ToString() : b(Words), b(Range), b(Wind)
             };
             if (Place != null) f.AddRange(new[] { Uri.EscapeDataString(Place.Name), Place.Num(Place.Lat), Place.Num(Place.Lon), Uri.EscapeDataString(Place.Zone) });
             return string.Join("|", f.ToArray());
@@ -9765,16 +9907,18 @@ class SceneItem
     public static SceneItem Parse(string line)
     {
         var f = line.Split('|');
-        if ((f.Length != 13 && f.Length != 17) || (f[0] != "uhr" && f[0] != "wetter")) return null;
-        int x, y, size, font, a, b;
-        if (!int.TryParse(f[1], out x) || !int.TryParse(f[2], out y) || !int.TryParse(f[3], out size) || !int.TryParse(f[4], out font)
+        if ((f.Length != 13 && f.Length != 17) || Array.IndexOf(Names, f[0]) < 0) return null;
+        int x, y, size, a, b;
+        if (!int.TryParse(f[1], out x) || !int.TryParse(f[2], out y) || !int.TryParse(f[3], out size)
             || !int.TryParse(f[9], out a) || !int.TryParse(f[10], out b)) return null;
-        var i = new SceneItem { Weather = f[0] == "wetter", X = Within(x / 10000.0, 0, 1), Y = Within(y / 10000.0, 0, 1), Size = Within(size / 10000.0, MinSize, MaxSize) };
-        i.Font = (int)Within(font, 0, ItemPainter.FontNames.Length - 1);
+        var i = new SceneItem { Kind = (ItemKind)Array.IndexOf(Names, f[0]), X = Within(x / 10000.0, 0, 1), Y = Within(y / 10000.0, 0, 1), Size = Within(size / 10000.0, MinSize, MaxSize) };
+        var fonts = f[4].Split(';');
+        i.Font = Math.Max(0, ItemPainter.ReadFont(fonts[0]));
+        if (fonts.Length > 1) i.Font2 = ItemPainter.ReadFont(fonts[1]);
         i.Fore = Scene.ReadHex(f[5], Color.White);
         i.Back = Scene.ReadHex(f[6], Color.Empty);
         i.ShowPlace = f[7] == "1";
-        if (i.Weather) { i.Fahrenheit = f[8] == "1"; i.Icon = a == 1; i.Words = b == 1; }
+        if (!i.Clock) { i.Fahrenheit = f[8] == "1"; i.Icon = a == 1; i.Words = b == 1; }
         else { i.H12 = f[8] == "1"; i.Precision = (int)Within(a, 0, 6); i.Date = (int)Within(b, 0, 2); }
         i.Range = f[11] == "1";
         i.Wind = f[12] == "1";
@@ -9873,7 +10017,7 @@ class Scene
             {
                 double x = 0.2 + 0.3 * i;
                 s.Items.Add(new SceneItem { X = x, Y = 0.63, Size = 0.085, Precision = 1, Place = places[i], ShowPlace = true });
-                s.Items.Add(new SceneItem { Weather = true, X = x, Y = 0.83, Size = 0.055, Place = places[i], Range = false });
+                s.Items.Add(new SceneItem { Kind = ItemKind.Weather, X = x, Y = 0.83, Size = 0.055, Place = places[i], Range = false });
             }
         }
         else if (n == 2)
@@ -10145,13 +10289,15 @@ static class ItemPainter
         new[] { "Cascadia Mono", "Consolas", "Courier New" }, new[] { "Segoe UI Light", "Segoe UI" }, new[] { "Segoe UI Black", "Arial Black", "Arial" },
         new[] { "Bahnschrift", "Arial" }, new[] { "Cambria", "Times New Roman" }, new[] { "Cascadia Mono", "Consolas", "Courier New" }
     };
-    static readonly FontFamily[] families = new FontFamily[6];
+    // Schriften von Windows: Nummern ab FontNames.Length, in der Reihenfolge, in der sie gebraucht werden
+    static readonly List<string> named = new List<string>();
+    static readonly Dictionary<int, FontFamily> families = new Dictionary<int, FontFamily>();
     static readonly Dictionary<int, float> widths = new Dictionary<int, float>();
     static readonly Dictionary<int, Font> fonts = new Dictionary<int, Font>();
     static readonly StringFormat Tight = MakeFormat();
 
-    public class Part { public char Kind; public string Text; public float X, Y, W, Em; }       // T = Text, D = Ziffern, I = Wettersymbol
-    public class Block { public readonly List<Part> Parts = new List<Part>(); public RectangleF Box; public string Key = ""; }
+    public class Part { public char Kind; public string Text; public float X, Y, W, Em; public int Font; public double Value; public string Id; public float H; public Action Click; }       // Id = Knopf mit der Fläche W x H, Click = null: gerade gesperrt       // T = Text, D = Ziffern, I = Wettersymbol, bei Musik: M = Text bis zur Breite W, C = Cover, B = Fortschritt, K = Knopf mit Symbol
+    public class Block { public readonly List<Part> Parts = new List<Part>(); public RectangleF Box; public string Key = ""; public NowPlaying Music; }
 
     static StringFormat MakeFormat()
     {
@@ -10160,11 +10306,58 @@ static class ItemPainter
         return f;
     }
 
+    public static int Number(string name)
+    {
+        int i = named.FindIndex(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase));
+        if (i < 0) { i = named.Count; named.Add(name); }
+        return FontNames.Length + i;
+    }
+
+    // fürs Fenster; Namen von Windows-Schriften bleiben, wie sie sind
+    public static string FontLabel(int font) { return font < FontNames.Length ? Lang.T(FontNames[font]) : named[font - FontNames.Length]; }
+    // fürs Speichern: Nummer oder =Name
+    public static string FontKey(int font) { return font < FontNames.Length ? font.ToString() : "=" + Uri.EscapeDataString(named[font - FontNames.Length]); }
+
+    // -1 = unlesbar
+    public static int ReadFont(string key)
+    {
+        int n;
+        if (int.TryParse(key, out n)) return (int)SceneItem.Within(n, 0, FontNames.Length - 1);
+        if (!key.StartsWith("=")) return -1;
+        try
+        {
+            string name = Uri.UnescapeDataString(key.Substring(1)).Trim();
+            return name.Length == 0 || name.Length > 64 || !Preset.Printable(name) ? -1 : Number(name);
+        }
+        catch (UriFormatException) { return -1; }
+    }
+
+    // Alle Schriften von Windows, ohne die reinen Symbolschriften
+    public static List<string> Installed()
+    {
+        var all = new List<string>();
+        using (var c = new System.Drawing.Text.InstalledFontCollection())
+            foreach (var f in c.Families)
+                if (f.Name.Length > 0 && f.Name.Length <= 64 && Preset.Printable(f.Name)
+                    && !System.Text.RegularExpressions.Regex.IsMatch(f.Name, @"^(Webdings|Wingdings.*|Symbol|Marlett|.*(MDL2|Fluent Icons).*|MS Outlook|MS Reference Specialty|MT Extra|Bookshelf Symbol.*|.*Emoji.*)$")) all.Add(f.Name);
+        return all;
+    }
+
+    // Fehlt eine Schrift auf diesem PC, kommt die moderne
     static FontFamily Family(int font)
     {
-        if (families[font] != null) return families[font];
-        foreach (var n in Families[font]) try { return families[font] = new FontFamily(n); } catch (ArgumentException) { }
+        FontFamily f;
+        if (families.TryGetValue(font, out f)) return f;
+        foreach (var n in font < FontNames.Length ? Families[font] : new[] { named[font - FontNames.Length], "Segoe UI" })
+            try { return families[font] = new FontFamily(n); } catch (ArgumentException) { }
         return families[font] = FontFamily.GenericSansSerif;
+    }
+
+    // manche Schriften gibt es nur fett oder nur kursiv
+    static FontStyle Style(FontFamily f)
+    {
+        foreach (var s in new[] { FontStyle.Regular, FontStyle.Bold, FontStyle.Italic }) if (f.IsStyleAvailable(s)) return s;
+        return FontStyle.Bold | FontStyle.Italic;
     }
 
     static Font Get(int font, float px)
@@ -10178,8 +10371,7 @@ static class ItemPainter
             fonts.Clear();
         }
         var family = Family(font);
-        var style = family.IsStyleAvailable(FontStyle.Regular) ? FontStyle.Regular : FontStyle.Bold;
-        return fonts[key] = new Font(family, size / 4f, style, GraphicsUnit.Pixel);
+        return fonts[key] = new Font(family, size / 4f, Style(family), GraphicsUnit.Pixel);
     }
 
     static Bitmap measure;
@@ -10212,14 +10404,24 @@ static class ItemPainter
         if (char.IsDigit(c)) return DigitWidth(font);
         if (c == ' ') return 0.2f;
         if (font == Digital && (c == ':' || c == '.')) return 0.28f;
+        if (font == Digital && (c == '-' || c == '/')) return 0.66f;
         return CharWidth(font, c);
     }
     static float DigitsWidth(int font, string s) { float w = 0; foreach (char c in s) w += Cell(font, c); return w; }
 
-    static float LineHeight(int font)
+    const float MaxLine = 1.45f;
+    static float Spacing(int font)
     {
         var f = Family(font);
-        return Math.Min(1.45f, f.GetLineSpacing(FontStyle.Regular) / (float)f.GetEmHeight(FontStyle.Regular));
+        var s = Style(f);
+        return f.GetLineSpacing(s) / (float)f.GetEmHeight(s);
+    }
+    static float LineHeight(int font) { return Math.Min(MaxLine, Spacing(font)); }
+
+    // Bei der Digitaluhr werden auch Datum und Temperatur aus Balken gezeichnet, solange es nur Zahlen sind
+    static bool AsDigits(int font, string s)
+    {
+        return font == Digital && System.Text.RegularExpressions.Regex.IsMatch(s, @"\A[0-9.:/ -]*[0-9][0-9.:/ -]*\z");
     }
 
     // ---------- Uhrzeit als Text
@@ -10239,23 +10441,25 @@ static class ItemPainter
         return s;
     }
 
-    public static Block Build(SceneItem it, Size stage, long utc)
+    // music = was gerade läuft, null = nichts
+    public static Block Build(SceneItem it, Size stage, long utc, NowPlaying music)
     {
         var block = new Block();
+        if (it.Music) { if (music != null) BuildMusic(block, it, stage, music); return block; }
         // schmaler als 16:10, zum Beispiel hochkant: alles kleiner, sonst ragt es links und rechts hinaus
         float em = (float)(it.Size * Math.Min(stage.Height, stage.Width / 1.6)), small = em * (it.Weather ? 0.36f : 0.3f);
-        int plain = it.Font;
+        int plain = it.Font, other = it.SmallFont;
         var lines = new List<Part[]>();
-        Action<string, float> text = (s, size) => { if (s.Length > 0) lines.Add(new[] { new Part { Kind = 'T', Text = s, Em = size } }); };
+        Action<string, float> text = (s, size) => { if (s.Length > 0) lines.Add(new[] { new Part { Kind = AsDigits(other, s) ? 'D' : 'T', Text = s, Em = size, Font = other } }); };
         if (it.ShowPlace) text(it.Place == null ? Lang.T("Hier") : it.Place.Name, small);
 
-        if (!it.Weather)
+        if (it.Clock)
         {
             var t = AtomTime.At(it.Place, utc);
             string digits = t.HasValue ? Digits(t.Value, it.H12, it.Precision, (int)(((ulong)utc * 2654435761UL >> 9) % 100)) : "--:--";
             string after = !t.HasValue ? "" : it.H12 ? t.Value.Hour < 12 ? " AM" : " PM" : it.Precision == 0 ? " h" : "";
-            var row = new List<Part> { new Part { Kind = 'D', Text = digits, Em = em } };
-            if (after.Length > 0) row.Add(new Part { Kind = 'T', Text = after, Em = em * 0.4f });
+            var row = new List<Part> { new Part { Kind = 'D', Text = digits, Em = em, Font = plain } };
+            if (after.Length > 0) row.Add(new Part { Kind = 'T', Text = after, Em = em * 0.4f, Font = plain });
             lines.Add(row.ToArray());
             if (it.Date > 0 && t.HasValue) text(t.Value.ToString(it.Date == 1 ? "d" : "D", Lang.Culture), small);
         }
@@ -10264,8 +10468,14 @@ static class ItemPainter
             var w = WeatherData.Get(it.Place);
             Func<double, string> degrees = c => (int)Math.Round(it.Fahrenheit ? c * 9 / 5 + 32 : c) + "°";
             var row = new List<Part>();
-            if (it.Icon && w != null) row.Add(new Part { Kind = 'I', Text = WeatherData.Group(w.Code) + (w.Day ? "d" : "n"), Em = em });
-            row.Add(new Part { Kind = 'T', Text = (row.Count > 0 ? " " : "") + (w == null ? "--°" : degrees(w.Temp)) + (it.Fahrenheit ? "F" : "C"), Em = em });
+            if (it.Icon && w != null) row.Add(new Part { Kind = 'I', Text = WeatherData.Group(w.Code) + (w.Day ? "d" : "n"), Em = em, Font = plain });
+            string gap = row.Count > 0 ? " " : "", temp = w == null ? "--°" : degrees(w.Temp), unit = it.Fahrenheit ? "F" : "C";
+            if (plain == Digital)
+            {
+                row.Add(new Part { Kind = 'D', Text = gap + temp.TrimEnd('°'), Em = em, Font = plain });
+                row.Add(new Part { Kind = 'T', Text = "°" + unit, Em = em * 0.6f, Font = plain });
+            }
+            else row.Add(new Part { Kind = 'T', Text = gap + temp + unit, Em = em, Font = plain });
             lines.Add(row.ToArray());
             if (it.Words) text(w == null ? Lang.T("Wetter wird geladen") : WeatherData.Describe(w.Code), small);
             if (it.Range && w != null) text(Lang.T("Max. {0}   Min. {1}", degrees(w.Max), degrees(w.Min)), small);
@@ -10273,15 +10483,15 @@ static class ItemPainter
         }
 
         // untereinander, jede Zeile mittig
-        float line = LineHeight(plain), width = 0, height = 0;
+        float width = 0, height = 0;
         foreach (var row in lines)
         {
             float w = 0, h = 0;
             foreach (var p in row)
             {
-                p.W = p.Kind == 'I' ? p.Em * 1.1f : p.Em * (p.Kind == 'D' ? DigitsWidth(plain, p.Text) : TextWidth(plain, p.Text));
+                p.W = p.Kind == 'I' ? p.Em * 1.1f : p.Em * (p.Kind == 'D' ? DigitsWidth(p.Font, p.Text) : TextWidth(p.Font, p.Text));
                 w += p.W;
-                h = Math.Max(h, p.Em * line);
+                h = Math.Max(h, p.Em * LineHeight(p.Font));
             }
             width = Math.Max(width, w);
             height += h;
@@ -10291,9 +10501,9 @@ static class ItemPainter
         foreach (var row in lines)
         {
             float w = 0, h = 0;
+            float line = LineHeight(row[0].Font), ascent = Ascent(row[0].Font);
             foreach (var p in row) { w += p.W; h = Math.Max(h, p.Em * line); }
             float x = cx - w / 2;
-            float ascent = Ascent(plain);
             foreach (var p in row)
             {
                 p.X = x;
@@ -10310,10 +10520,133 @@ static class ItemPainter
     static float Ascent(int font)
     {
         var f = Family(font);
-        return f.GetCellAscent(FontStyle.Regular) / (float)f.GetEmHeight(FontStyle.Regular);
+        var s = Style(f);
+        return f.GetCellAscent(s) / (float)f.GetEmHeight(s) + Lift(font);
+    }
+    // Schriften mit sehr viel Luft über und unter den Zeichen rutschen sonst aus ihrer Zeile
+    static float Lift(int font) { return Math.Min(0, MaxLine - Spacing(font)) / 2; }
+
+    // ---------- Musik: links das Cover, daneben Titel, Interpret, Fortschritt und Knöpfe
+    public const string Previous = "zurück", Toggle = "pause", Next = "weiter";
+
+    static string Minutes(double seconds)
+    {
+        var t = TimeSpan.FromSeconds((int)Math.Max(0, seconds));
+        return t.TotalHours >= 1 ? (int)t.TotalHours + ":" + t.ToString(@"mm\:ss") : t.ToString(@"m\:ss");
     }
 
-    public static void Draw(Graphics g, SceneItem it, Block block)
+    static void BuildMusic(Block block, SceneItem it, Size stage, NowPlaying m)
+    {
+        float em = (float)(it.Size * Math.Min(stage.Height, stage.Width / 1.6)), w = em * 11;      // feste Breite, lange Titel werden gekürzt
+        int other = it.SmallFont;
+        var rows = new List<Part[]>();
+        rows.Add(new[] { new Part { Kind = 'M', Text = m.Title, Em = em, W = w, Font = it.Font } });
+        if (it.Words && m.Artist.Length > 0) rows.Add(new[] { new Part { Kind = 'M', Text = m.Artist, Em = em * 0.72f, W = w, Font = other } });
+        if (it.Range && m.Length > 0)
+        {
+            double now = m.Position;
+            float small = em * 0.5f;
+            string a = Minutes(now), b = Minutes(m.Length);
+            float field = small * DigitsWidth(other, b) + em * 0.4f;     // links und rechts gleich viel Platz, damit der Balken steht
+            var part = new Part { Kind = 'B', Text = "", Em = small, X = field, W = w - 2 * field, Font = other };
+            part.Value = Math.Round(now / m.Length * part.W) / part.W;      // in ganzen Punkten, sonst wird ständig neu gezeichnet
+            part.Text = ((int)(part.Value * part.W)).ToString();
+            rows.Add(new[] { new Part { Kind = 'D', Text = a, Em = small, Font = other }, part, new Part { Kind = 'D', Text = b, Em = small, X = w - small * DigitsWidth(other, b), Font = other } });
+        }
+        if (it.Wind)
+        {
+            float key = em * 1.5f, gap = em * 0.7f, x0 = (w - 3 * key - 2 * gap) / 2;
+            rows.Add(new[]
+            {
+                new Part { Kind = 'K', Text = Previous, Id = Previous, Click = m.CanPrevious ? () => Media.Press(Previous) : (Action)null, H = key, Em = key, X = x0, W = key },
+                new Part { Kind = 'K', Text = Toggle, Id = Toggle, Click = m.CanToggle ? () => Media.Press(Toggle) : (Action)null, H = key, Em = key, X = x0 + key + gap, W = key, Value = m.Playing ? 1 : 0 },
+                new Part { Kind = 'K', Text = Next, Id = Next, Click = m.CanNext ? () => Media.Press(Next) : (Action)null, H = key, Em = key, X = x0 + 2 * (key + gap), W = key }
+            });
+        }
+        Func<Part[], float> high = row => row[0].Kind == 'K' ? row[0].Em : row[0].Em * LineHeight(row[0].Font);
+        Func<Part[], float> above = row => row[0].Kind == 'D' ? em * 0.25f : row[0].Kind == 'K' ? em * 0.2f : 0;
+        float text = 0;
+        foreach (var row in rows) text += above(row) + high(row);
+        float side = it.Icon ? Math.Max(text, em * 2.6f) : 0, all = Math.Max(text, side), wide = w + (it.Icon ? side + em * 0.7f : 0), pad = em * (it.Back.A > 0 ? 0.4f : 0.1f);
+        float left = (float)(it.X * stage.Width) - wide / 2, top = (float)(it.Y * stage.Height) - all / 2, y = top + (all - text) / 2;
+        block.Box = new RectangleF(left - pad, top - pad, wide + 2 * pad, all + 2 * pad);
+        block.Music = m;
+        if (it.Icon) block.Parts.Add(new Part { Kind = 'C', Text = m.Cover == null ? "" : m.Cover.Id.ToString(), X = left, Y = top, W = side, Em = em });
+        foreach (var row in rows)
+        {
+            y += above(row);
+            foreach (var p in row) { p.X += left + wide - w; p.Y = y; block.Parts.Add(p); }
+            y += high(row);
+        }
+        foreach (var p in block.Parts) block.Key += p.Kind + p.Text + p.Value + (p.Click == null) + "\n";
+    }
+
+    // Knopf unter dem Punkt, null = keiner
+    public static Part ButtonAt(Block block, Point at)
+    {
+        return block.Parts.Find(p => p.Id != null && new RectangleF(p.X, p.Y, p.W, p.H).Contains(at));
+    }
+
+    static void DrawMusic(Graphics g, SceneItem it, Block block, Part p, Brush brush, string hot)
+    {
+        if (p.Kind == 'M')
+        {
+            var font = Get(p.Font, p.Em);
+            using (var f = new StringFormat(Tight) { Trimming = StringTrimming.EllipsisCharacter, Alignment = it.Icon ? StringAlignment.Near : StringAlignment.Center })
+                g.DrawString(p.Text, font, brush, new RectangleF(p.X, p.Y + Lift(p.Font) * p.Em, p.W, font.GetHeight(g) * 1.1f), f);
+            return;
+        }
+        if (p.Kind == 'B')
+        {
+            float thick = Math.Max(2, p.Em * 0.22f), y = p.Y + p.Em * LineHeight(p.Font) / 2 - thick / 2;
+            using (var rest = new SolidBrush(Color.FromArgb(70, it.Fore))) g.FillRectangle(rest, p.X, y, p.W, thick);
+            g.FillRectangle(brush, p.X, y, (float)(p.W * p.Value), thick);
+            return;
+        }
+        if (p.Kind == 'C')
+        {
+            int side = (int)Math.Round(p.W);
+            if (side < 1) return;
+            if (block.Music.Cover != null) { g.DrawImage(block.Music.Cover.Sized(side), (int)Math.Round(p.X), (int)Math.Round(p.Y), side, side); return; }
+            // ohne Cover: Rahmen mit Note
+            using (var pen = new Pen(it.Fore, Math.Max(1, p.W * 0.012f))) g.DrawRectangle(pen, p.X, p.Y, p.W, p.W);
+            float u = p.W / 10;
+            g.FillEllipse(brush, p.X + 2.7f * u, p.Y + 6.1f * u, 1.7f * u, 1.3f * u);
+            g.FillEllipse(brush, p.X + 5.7f * u, p.Y + 5.5f * u, 1.7f * u, 1.3f * u);
+            g.FillRectangle(brush, p.X + 4.05f * u, p.Y + 3.1f * u, 0.35f * u, 3.7f * u);
+            g.FillRectangle(brush, p.X + 7.05f * u, p.Y + 2.5f * u, 0.35f * u, 3.7f * u);
+            g.FillPolygon(brush, new[] { new PointF(p.X + 4.05f * u, p.Y + 3.1f * u), new PointF(p.X + 7.4f * u, p.Y + 2.4f * u), new PointF(p.X + 7.4f * u, p.Y + 3.4f * u), new PointF(p.X + 4.05f * u, p.Y + 4.1f * u) });
+            return;
+        }
+        // Knopf
+        if (p.Id == hot && p.Click != null) using (var light = new SolidBrush(Color.FromArgb(60, it.Fore))) g.FillEllipse(light, p.X, p.Y, p.W, p.W);
+        using (var b = new SolidBrush(Color.FromArgb(p.Click == null ? 80 : 255, it.Fore)))
+        {
+            float u = p.W / 10, x = p.X, y = p.Y;
+            if (p.Text == Toggle && p.Value > 0) { g.FillRectangle(b, x + 3.1f * u, y + 2.6f * u, 1.3f * u, 4.8f * u); g.FillRectangle(b, x + 5.6f * u, y + 2.6f * u, 1.3f * u, 4.8f * u); }
+            else if (p.Text == Toggle) g.FillPolygon(b, new[] { new PointF(x + 3.4f * u, y + 2.4f * u), new PointF(x + 7.6f * u, y + 5 * u), new PointF(x + 3.4f * u, y + 7.6f * u) });
+            else
+            {
+                bool back = p.Text == Previous;
+                Func<float, float, PointF> at = (px, py) => new PointF(x + (back ? 10 - px : px) * u, y + py * u);
+                g.FillPolygon(b, new[] { at(3, 3), at(6.2f, 5), at(3, 7) });
+                g.FillRectangle(b, x + (back ? 3 : 6.2f) * u, y + 3 * u, 0.8f * u, 4 * u);
+            }
+        }
+    }
+
+    // Schriftprobe für die Auswahl
+    public static void Sample(Graphics g, int font, string text, Rectangle r, Color color)
+    {
+        float em = r.Height * 0.62f, line = LineHeight(font) * em;
+        var it = new SceneItem { Font = font, Fore = color };
+        var block = new Block { Box = r };
+        block.Parts.Add(new Part { Kind = 'D', Text = text, Em = em, Font = font, X = r.Right - DigitsWidth(font, text) * em, Y = r.Y + (r.Height - line) / 2 });
+        Draw(g, it, block, null);
+    }
+
+    // hot = Knopf unter der Maus
+    public static void Draw(Graphics g, SceneItem it, Block block, string hot)
     {
         g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
         g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -10322,15 +10655,16 @@ static class ItemPainter
         using (var brush = new SolidBrush(it.Fore))
             foreach (var p in block.Parts)
             {
-                if (p.Kind == 'I') { WeatherIcon(g, p.Text[0] - '0', p.Text[1] == 'd', new RectangleF(p.X, p.Y + p.Em * (Ascent(it.Font) - 0.97f), p.Em * 1.1f, p.Em * 1.1f), it.Fore); continue; }
-                var font = Get(it.Font, p.Em);
-                if (p.Kind == 'T') { g.DrawString(p.Text, font, brush, p.X, p.Y, Tight); continue; }
-                float x = p.X;
+                if (p.Kind == 'I') { WeatherIcon(g, p.Text[0] - '0', p.Text[1] == 'd', new RectangleF(p.X, p.Y + p.Em * (Ascent(p.Font) - 0.97f), p.Em * 1.1f, p.Em * 1.1f), it.Fore); continue; }
+                if (p.Kind != 'T' && p.Kind != 'D') { DrawMusic(g, it, block, p, brush, hot); continue; }
+                var font = Get(p.Font, p.Em);
+                float x = p.X, y = p.Y + Lift(p.Font) * p.Em;
+                if (p.Kind == 'T') { g.DrawString(p.Text, font, brush, x, y, Tight); continue; }
                 foreach (char c in p.Text)
                 {
-                    float w = Cell(it.Font, c) * p.Em;
-                    if (it.Font == Digital && c != ' ') Segments(g, c, x, p.Y + p.Em * (Ascent(it.Font) - 0.78f), p.Em * 0.78f, it.Fore, brush);
-                    else if (c != ' ') g.DrawString(c.ToString(), font, brush, x + (w - CharWidth(it.Font, c) * p.Em) / 2, p.Y, Tight);
+                    float w = Cell(p.Font, c) * p.Em;
+                    if (p.Font == Digital && c != ' ') Segments(g, c, x, p.Y + p.Em * (Ascent(p.Font) - 0.78f), p.Em * 0.78f, it.Fore, brush);
+                    else if (c != ' ') g.DrawString(c.ToString(), font, brush, x + (w - CharWidth(p.Font, c) * p.Em) / 2, y, Tight);
                     x += w;
                 }
             }
@@ -10350,6 +10684,11 @@ static class ItemPainter
             float dot = t * 1.15f, middle = x + h * 0.18f - dot / 2;
             if (c == ':') { g.FillRectangle(on, middle, y + h * 0.28f, dot, dot); g.FillRectangle(on, middle, y + h * 0.62f, dot, dot); }
             else g.FillRectangle(on, middle, y + h - dot, dot, dot);
+            return;
+        }
+        if (c == '/')
+        {
+            g.FillPolygon(on, new[] { new PointF(left + w - t, y), new PointF(left + w, y), new PointF(left + t, y + h), new PointF(left, y + h) });
             return;
         }
         int lit = char.IsDigit(c) ? Lit[c - '0'] : 0x40;        // sonst ein Strich
@@ -10442,6 +10781,220 @@ static class ItemPainter
     }
 }
 
+// Was gerade läuft, so wie es Spotify, Browser und andere Programme an Windows melden. Ändert sich nach dem Lesen nicht mehr.
+class NowPlaying
+{
+    public string Title = "", Artist = "";
+    public bool Playing, CanPrevious, CanToggle, CanNext;
+    public double Length, Start, Rate;          // Sekunden; Start = Stelle beim Lesen, Rate = 0: steht
+    public Cover Cover;
+    readonly Stopwatch since = Stopwatch.StartNew();
+
+    public double Position { get { return SceneItem.Within(Start + since.Elapsed.TotalSeconds * Rate, 0, Length); } }
+
+    // für die Vorschau, wenn nichts läuft
+    public static NowPlaying Example()
+    {
+        return new NowPlaying { Title = Lang.T("Songtitel"), Artist = Lang.T("Interpret"), Playing = true, CanPrevious = true, CanToggle = true, CanNext = true, Length = 215, Start = 83 };
+    }
+}
+
+// Albumbild, quadratisch zugeschnitten
+class Cover
+{
+    static int count;
+    public readonly int Id = Interlocked.Increment(ref count);
+    readonly Bitmap image;
+    Bitmap sized;
+
+    public Cover(Image source)
+    {
+        int side = Math.Min(source.Width, source.Height);
+        image = Scale(source, new Rectangle((source.Width - side) / 2, (source.Height - side) / 2, side, side), Math.Min(side, 1000));
+    }
+
+    static Bitmap Scale(Image source, Rectangle part, int side)
+    {
+        var b = new Bitmap(side, side, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+        b.SetResolution(96, 96);
+        using (var g = Graphics.FromImage(b))
+        using (var edge = new System.Drawing.Imaging.ImageAttributes())
+        {
+            edge.SetWrapMode(WrapMode.TileFlipXY);
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            g.PixelOffsetMode = PixelOffsetMode.Half;
+            g.DrawImage(source, new Rectangle(0, 0, side, side), part.X, part.Y, part.Width, part.Height, GraphicsUnit.Pixel, edge);
+        }
+        return b;
+    }
+
+    // merkt sich die letzte Größe; nur vom Fenster aus aufrufen
+    public Bitmap Sized(int side)
+    {
+        if (sized != null && sized.Width == side) return sized;
+        if (sized != null) sized.Dispose();
+        return sized = Scale(image, new Rectangle(0, 0, image.Width, image.Height), side);
+    }
+}
+
+// Fragt Windows im Hintergrund, solange jemand danach fragt. Nichts davon verlässt den PC.
+static class Media
+{
+    internal static Func<NowPlaying> Read = () => WindowsMedia.Read();      // austauschbar für Tests
+    internal static Action<string> Send = what => WindowsMedia.Send(what);
+    static readonly object gate = new object();
+    static NowPlaying now;
+    static bool busy;
+    static int next = Environment.TickCount, asked = Environment.TickCount, failed;
+
+    public static NowPlaying Get()
+    {
+        lock (gate)
+        {
+            int t = Environment.TickCount;
+            if (unchecked(t - asked) > 5000) now = null;        // war lange nicht gefragt: nicht kurz das alte Lied zeigen
+            asked = t;
+            if (!busy && unchecked(t - next) >= 0) { busy = true; ThreadPool.QueueUserWorkItem(delegate { Load(); }); }
+            return now;
+        }
+    }
+
+    static void Load()
+    {
+        NowPlaying found = null;
+        bool ok = false;
+        try { found = Read(); ok = true; } catch (Exception) { }        // vor Windows 10 1809 gibt es das nicht
+        lock (gate)
+        {
+            failed = ok ? 0 : failed + 1;
+            if (ok || failed > 3) now = found;
+            next = unchecked(Environment.TickCount + (failed > 3 ? 30000 : 1000));
+            busy = false;
+        }
+    }
+
+    public static void Press(string what)
+    {
+        ThreadPool.QueueUserWorkItem(delegate
+        {
+            try { Send(what); } catch (Exception) { }
+            Thread.Sleep(150);          // das Programm meldet den neuen Stand etwas später
+            lock (gate) next = Environment.TickCount;
+        });
+    }
+}
+
+// Eigene Klasse, damit die Windows-Funktionen erst hier geladen werden und Fehler abgefangen sind
+static class WindowsMedia
+{
+    static readonly object work = new object();
+    static Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager manager;
+    static Windows.Media.Control.GlobalSystemMediaTransportControlsSession shown;      // darauf wirken die Knöpfe
+    static string song = "";
+    static int looks;                   // so oft wurde bei diesem Lied schon nach dem Bild gesehen
+    static byte[] bytes;
+    static Cover cover;
+
+    static T Wait<T>(Windows.Foundation.IAsyncOperation<T> operation)
+    {
+        var task = WindowsRuntimeSystemExtensions.AsTask(operation);
+        if (!task.Wait(3000)) throw new TimeoutException();
+        return task.Result;
+    }
+
+    static bool Plays(Windows.Media.Control.GlobalSystemMediaTransportControlsSession s)
+    {
+        return s.GetPlaybackInfo().PlaybackStatus == Windows.Media.Control.GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
+    }
+
+    // was spielt, sonst was Windows selbst zuoberst zeigt
+    static Windows.Media.Control.GlobalSystemMediaTransportControlsSession Find()
+    {
+        if (manager == null) manager = Wait(Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager.RequestAsync());
+        var first = manager.GetCurrentSession();
+        if (first != null && Plays(first)) return first;
+        foreach (var s in manager.GetSessions()) if (Plays(s)) return s;
+        return first;
+    }
+
+    public static NowPlaying Read()
+    {
+        lock (work)
+        {
+            try
+            {
+                shown = Find();
+                return shown == null ? null : Read(shown);
+            }
+            catch (Exception) { manager = null; shown = null; throw; }      // beim nächsten Mal neu verbinden
+        }
+    }
+
+    static NowPlaying Read(Windows.Media.Control.GlobalSystemMediaTransportControlsSession s)
+    {
+        var info = s.GetPlaybackInfo();
+        var what = Wait(s.TryGetMediaPropertiesAsync());
+        if (what == null || string.IsNullOrEmpty(what.Title)) return null;
+        var m = new NowPlaying { Title = OneLine(what.Title), Artist = OneLine(what.Artist) };
+        m.Playing = info.PlaybackStatus == Windows.Media.Control.GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
+        var keys = info.Controls;
+        m.CanPrevious = keys.IsPreviousEnabled;
+        m.CanNext = keys.IsNextEnabled;
+        m.CanToggle = keys.IsPlayPauseToggleEnabled || (m.Playing ? keys.IsPauseEnabled : keys.IsPlayEnabled);
+
+        // Programme melden die Stelle nur ab und zu, dazwischen wird weitergerechnet. Ohne Länge (Livestream) kein Balken.
+        var line = s.GetTimelineProperties();
+        m.Length = (line.EndTime - line.StartTime).TotalSeconds;
+        m.Rate = m.Playing ? info.PlaybackRate ?? 1 : 0;
+        double old = (DateTimeOffset.UtcNow - line.LastUpdatedTime).TotalSeconds * m.Rate;
+        m.Start = (line.Position - line.StartTime).TotalSeconds + (old > 0 && old < m.Length ? old : 0);
+
+        // Das Bild kommt oft erst kurz nach dem Titel
+        string name = s.SourceAppUserModelId + "\n" + what.Title + "\n" + what.Artist + "\n" + what.AlbumTitle;
+        if (name != song) { song = name; looks = 0; }
+        if (looks < 6) { looks++; LoadCover(what.Thumbnail); }
+        m.Cover = cover;
+        return m;
+    }
+
+    static string OneLine(string s) { return (s ?? "").Replace('\r', ' ').Replace('\n', ' ').Trim(); }
+
+    static void LoadCover(Windows.Storage.Streams.IRandomAccessStreamReference picture)
+    {
+        byte[] found = null;
+        try
+        {
+            if (picture != null)
+                using (var source = Wait(picture.OpenReadAsync()))
+                using (var stream = WindowsRuntimeStreamExtensions.AsStreamForRead(source))
+                using (var copy = new MemoryStream())
+                {
+                    if (source.Size < 20000000) stream.CopyTo(copy);
+                    if (copy.Length > 0) found = copy.ToArray();
+                }
+            if (found != null && bytes != null && Convert.ToBase64String(found) == Convert.ToBase64String(bytes)) return;
+            Cover made = null;
+            if (found != null) using (var ms = new MemoryStream(found)) using (var image = Image.FromStream(ms)) made = new Cover(image);
+            cover = made;
+        }
+        catch (Exception) { found = null; cover = null; }       // unlesbares Bild
+        bytes = found;
+    }
+
+    public static void Send(string what)
+    {
+        lock (work)
+        {
+            if (shown == null) return;
+            if (what == ItemPainter.Previous) Wait(shown.TrySkipPreviousAsync());
+            else if (what == ItemPainter.Next) Wait(shown.TrySkipNextAsync());
+            else if (shown.GetPlaybackInfo().Controls.IsPlayPauseToggleEnabled) Wait(shown.TryTogglePlayPauseAsync());
+            else if (Plays(shown)) Wait(shown.TryPauseAsync());
+            else Wait(shown.TryPlayAsync());
+        }
+    }
+}
+
 // Video hinter den Uhren. Nur hier wird WPF gebraucht, und es wird erst geladen, wenn wirklich ein Video läuft.
 class VideoLayer : IDisposable
 {
@@ -10528,6 +11081,7 @@ class Stage : Control
     bool atomic;                // zeigt Sekunden oder feiner
     readonly bool still;        // kleines Vorschaubild ohne Bewegung
     public bool Framed;
+    protected virtual bool Example { get { return still; } }       // Musik zeigen, auch wenn keine läuft
 
     public Stage(Scene scene, bool still)
     {
@@ -10557,7 +11111,7 @@ class Stage : Control
     {
         if (still) return;
         int finest = 0;
-        foreach (var i in scene.Items) if (!i.Weather) finest = Math.Max(finest, i.Precision);
+        foreach (var i in scene.Items) if (i.Clock) finest = Math.Max(finest, i.Precision);
         timer.Interval = finest >= 4 ? 15 : finest == 3 || Moving ? 40 : 100;
         timer.Enabled = Visible && IsHandleCreated;
         atomic = finest >= 2;
@@ -10571,7 +11125,35 @@ class Stage : Control
     ItemPainter.Block[] BuildAll()
     {
         long now = AtomTime.UtcTicks;
-        return scene.Items.ConvertAll(i => ItemPainter.Build(i, ClientSize, now)).ToArray();
+        var music = Music();
+        return scene.Items.ConvertAll(i => ItemPainter.Build(i, ClientSize, now, music)).ToArray();
+    }
+
+    protected NowPlaying Music()
+    {
+        if (!scene.Items.Exists(i => i.Music)) return null;
+        return (still ? null : Media.Get()) ?? (Example ? NowPlaying.Example() : null);
+    }
+
+    // ---------- Knöpfe in Elementen. Maus und Tasten bekommt das Fenster dahinter und reicht sie weiter.
+    string hot;
+    public bool HasButtons { get { return blocks != null && Array.Exists(blocks, b => b.Parts.Exists(p => p.Id != null)); } }
+
+    // Knopf unter dem Punkt, null = keiner
+    public ItemPainter.Part ButtonAt(Point p)
+    {
+        if (blocks == null) return null;
+        for (int i = blocks.Length - 1; i >= 0; i--) { var b = ItemPainter.ButtonAt(blocks[i], p); if (b != null) return b; }
+        return null;
+    }
+
+    public void Hover(Point? p)
+    {
+        var b = p.HasValue ? ButtonAt(p.Value) : null;
+        string now = b == null ? null : b.Id;
+        if (now == hot) return;
+        hot = now;
+        foreach (var k in blocks ?? new ItemPainter.Block[0]) if (k.Parts.Exists(q => q.Id != null)) Redraw(Rectangle.Inflate(Rectangle.Ceiling(k.Box), 3, 3));
     }
 
     protected void NeedBlocks() { if (blocks == null || blocks.Length != scene.Items.Count) blocks = BuildAll(); }
@@ -10664,7 +11246,7 @@ class Stage : Control
 
     void Front(Graphics g, Rectangle clip)
     {
-        for (int i = 0; i < blocks.Length; i++) if (blocks[i].Box.IntersectsWith(clip)) ItemPainter.Draw(g, scene.Items[i], blocks[i]);
+        for (int i = 0; i < blocks.Length; i++) if (blocks[i].Box.IntersectsWith(clip)) ItemPainter.Draw(g, scene.Items[i], blocks[i], hot);
         Decorate(g);
         var lines = hint ?? (problem == null || still ? null : new[] { Lang.T(problem) });
         if (lines == null) return;
@@ -10833,6 +11415,7 @@ class EditStage : Stage
         AccessibleName = Lang.T("Vorschau");
     }
 
+    protected override bool Example { get { return true; } }
     SceneItem Current { get { return Selected >= 0 && Selected < scene.Items.Count ? scene.Items[Selected] : null; } }
     int Grip { get { return Theme.Px(5); } }
 
@@ -10948,7 +11531,7 @@ class EditStage : Stage
     // rastet an der Bildschirmmitte und an den Kanten und Mitten der anderen Elemente ein
     void Snap(SceneItem it)
     {
-        var box = ItemPainter.Build(it, ClientSize, AtomTime.UtcTicks).Box;
+        var box = ItemPainter.Build(it, ClientSize, AtomTime.UtcTicks, Music()).Box;
         var xs = new List<float> { Width / 2f };
         var ys = new List<float> { Height / 2f };
         for (int i = 0; i < blocks.Length; i++)
@@ -11429,8 +12012,8 @@ class Part
 
     static string Count(Scene s)
     {
-        int weather = s.Items.FindAll(i => i.Weather).Count;
-        return Lang.T("UHREN: {0}, WETTER: {1}", s.Items.Count - weather, weather);
+        int weather = s.Items.FindAll(i => i.Weather).Count, music = s.Items.FindAll(i => i.Music).Count;
+        return Lang.T("UHREN: {0}, WETTER: {1}", s.Items.Count - weather - music, weather) + (music > 0 ? ", " + Lang.T("MUSIK") + ": " + music : "");
     }
 
     static void CopyEntries(Settings a, Settings b)
@@ -11887,6 +12470,84 @@ class SceneCodeForm : TermForm
     }
 }
 
+// Schrift wählen: die eigenen Stile von ScreenMoon, danach alle Schriften von Windows, jede mit einer Probe
+class FontForm : TermForm
+{
+    public int Chosen;                  // -1 = wie die obere Schrift
+    readonly TermField search;
+    readonly TermList list;
+    readonly bool second;
+    readonly List<string> installed = ItemPainter.Installed();
+    readonly List<int> shown = new List<int>();
+
+    public FontForm(int font, bool second) : base("Schrift wählen", 640, 430)
+    {
+        this.second = second;
+        Chosen = font;
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        Controls.Add(Theme.MakeLabel("SUCHEN", Theme.Fg, 24, 54));
+        search = new TermField("", 104, 48, 512, 28);
+        search.Box.AccessibleName = Lang.T("SUCHEN");
+        search.Box.MaxLength = 60;
+        Controls.Add(search);
+        list = new TermList(24, 88, 592, 266) { Checks = false, EmptyText = "NICHTS GEFUNDEN" };
+        list.AccessibleName = Lang.T("Schrift wählen");
+        list.EditRequested += (s, e) => Accept();
+        string probe = "12:34  " + new DateTime(2026, 12, 24).ToString("d", Lang.Culture);
+        list.Extra = (g, i, r, c) => { if (shown[i] >= 0) ItemPainter.Sample(g, shown[i], probe, r, c); };
+        Controls.Add(list);
+        var cancel = new TermButton("ABBRECHEN", 368, 378, 120, 28);
+        cancel.DialogResult = DialogResult.Cancel;
+        var ok = new TermButton("OK", 496, 378, 120, 28);
+        ok.Primary = true;
+        ok.Click += (s, e) => Accept();
+        Controls.Add(cancel);
+        Controls.Add(ok);
+        AcceptButton = ok;
+        CancelButton = cancel;
+        search.Box.TextChanged += (s, e) => Fill();
+        ActiveControl = search.Box;
+        Fill();
+        Finish();
+        list.Selected = Math.Max(0, shown.IndexOf(font));
+    }
+
+    void Fill()
+    {
+        string wanted = search.Box.Text.Trim();
+        list.Items.Clear();
+        shown.Clear();
+        Action<int> add = n =>
+        {
+            string name = n < 0 ? Lang.T("WIE OBEN") : ItemPainter.FontLabel(n);
+            if (shown.Contains(n) || name.IndexOf(wanted, StringComparison.CurrentCultureIgnoreCase) < 0) return;
+            shown.Add(n);
+            list.Items.Add(new Entry(true, name));
+        };
+        if (second) add(-1);
+        for (int i = 0; i < ItemPainter.FontNames.Length; i++) add(i);
+        if (Chosen >= ItemPainter.FontNames.Length) add(Chosen);       // auch wenn sie auf diesem PC fehlt
+        foreach (var name in installed) add(ItemPainter.Number(name));
+        list.Selected = list.Items.Count > 0 ? 0 : -1;
+        list.Invalidate();
+    }
+
+    void Accept()
+    {
+        if (list.Selected < 0) { search.Box.Focus(); return; }
+        Chosen = shown[list.Selected];
+        DialogResult = DialogResult.OK;
+    }
+
+    // im Suchfeld wandern die Pfeiltasten durch die Liste
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (search.Box.Focused && (keyData == Keys.Up || keyData == Keys.Down)) { list.MoveBy(keyData == Keys.Down ? 1 : -1); return true; }
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+}
+
 // Bildschirmschoner gestalten: links die Vorschau zum Anfassen, rechts die Werte des Gewählten
 class SceneForm : TermForm
 {
@@ -11898,10 +12559,10 @@ class SceneForm : TermForm
     public Action<Scene> Test;
     readonly EditStage stage;
     readonly string before;
-    readonly Panel clock, weather, ground;
+    readonly Panel clock, weather, music, ground;
     readonly Label hint;
     readonly TermButton copy, delete, undo;
-    readonly List<Action<SceneItem>> loadClock = new List<Action<SceneItem>>(), loadWeather = new List<Action<SceneItem>>();
+    readonly List<Action<SceneItem>> loadClock = new List<Action<SceneItem>>(), loadWeather = new List<Action<SceneItem>>(), loadMusic = new List<Action<SceneItem>>();
     TermValue groundKind, whole, shade;
     TermColors groundColor;
     TermButton file;
@@ -11944,13 +12605,15 @@ class SceneForm : TermForm
         addWeather.Click += (s, e) =>
         {
             using (var f = new PlaceForm(false))
-                if (f.ShowDialog(this) == DialogResult.OK) Add(new SceneItem { Weather = true, X = 0.5, Y = FreeY(), Size = 0.1, Place = f.Chosen, ShowPlace = true });
+                if (f.ShowDialog(this) == DialogResult.OK) Add(new SceneItem { Kind = ItemKind.Weather, X = 0.5, Y = FreeY(), Size = 0.1, Place = f.Chosen, ShowPlace = true });
         };
-        copy = SmallButton("DUPLIZIEREN", 2, y, left);
+        var addMusic = SmallButton("+ MUSIK", 2, y, left);
+        addMusic.Click += (s, e) => Add(new SceneItem { Kind = ItemKind.Music, X = 0.5, Y = FreeY(), Size = 0.045, Wind = true });
+        copy = SmallButton("DUPLIZIEREN", 3, y, left);
         copy.Click += (s, e) => Duplicate();
-        delete = SmallButton("LÖSCHEN", 3, y, left);
+        delete = SmallButton("LÖSCHEN", 4, y, left);
         delete.Click += (s, e) => Delete();
-        undo = SmallButton("RÜCKGÄNGIG", 4, y, left);
+        undo = SmallButton("RÜCKGÄNGIG", 5, y, left);
         undo.Click += (s, e) => Undo();
 
         hint = Theme.MakeLabel("", Theme.Muted, 24, y + 38);
@@ -11960,6 +12623,8 @@ class SceneForm : TermForm
         BuildClock();
         weather = SidePanel(left, high);
         BuildWeather();
+        music = SidePanel(left, high);
+        BuildMusic();
         ground = SidePanel(left, high);
         BuildGround();
 
@@ -11995,17 +12660,21 @@ class SceneForm : TermForm
         Finish();
     }
 
+    static readonly string[] Small = { "+ UHR", "+ WETTER", "+ MUSIK", "DUPLIZIEREN", "LÖSCHEN", "RÜCKGÄNGIG" };
     TermButton SmallButton(string text, int i, int y, int left)
     {
-        int w = (left - 4 * 8) / 5;
-        var b = new TermButton(text, 24 + i * (w + 8), y, w, 28);
+        // Breite nach der Länge des Textes, sonst passen sechs nicht nebeneinander
+        int sum = 0, before = 0;
+        for (int k = 0; k < Small.Length; k++) { int n = Lang.T(Small[k]).Length + 3; sum += n; if (k < i) before += n; }
+        int room = left - (Small.Length - 1) * 8, x = room * before / sum;
+        var b = new TermButton(text, 24 + i * 8 + x, y, room * (before + Lang.T(text).Length + 3) / sum - x, 28);
         Controls.Add(b);
         return b;
     }
 
     Panel SidePanel(int left, int high)
     {
-        var p = new Panel { Location = new Point(24 + left + 24, 46), Size = new Size(Side, high + 38), BackColor = Theme.Bg, Visible = false };
+        var p = new Panel { Location = new Point(24 + left + 24, 46), Size = new Size(Side, high + 46), BackColor = Theme.Bg, Visible = false };
         Controls.Add(p);
         return p;
     }
@@ -12044,20 +12713,43 @@ class SceneForm : TermForm
         p.Controls.Add(b);
     }
 
-    void LookRows(Panel p, List<Action<SceneItem>> load, int y)
+    void FontRow(Panel p, List<Action<SceneItem>> load, string label, bool second, int y)
     {
-        Choice(p, load, "SCHRIFT", ItemPainter.FontNames, y, i => i.Font, (i, v) => i.Font = v);
+        p.Controls.Add(new TermLeader(label, 0, y, 144, 24));
+        var b = new TermButton("", 150, y, Side - 150, 24);
+        b.Click += (s, e) =>
+        {
+            var it = Current;
+            if (it == null) return;
+            using (var f = new FontForm(second ? it.Font2 : it.Font, second))
+                if (f.ShowDialog(this) == DialogResult.OK) { Change("schrift" + second + marks.Count, i => { if (second) i.Font2 = f.Chosen; else i.Font = f.Chosen; }); LoadValues(); }
+        };
+        load.Add(i =>
+        {
+            int font = second ? i.Font2 : i.Font;
+            string name = font < 0 ? Lang.T("WIE OBEN") : ItemPainter.FontLabel(font);
+            b.Text = name.Length > 22 ? name.Substring(0, 21) + "…" : name;
+        });
+        p.Controls.Add(b);
+    }
+
+    // 186 hoch
+    void LookRows(Panel p, List<Action<SceneItem>> load, string second, int y)
+    {
+        FontRow(p, load, "SCHRIFT", false, y);
+        FontRow(p, load, second, true, y + 27);
+        y += 26;
         var size = new TermValue("GRÖSSE", null, 0, 0, y + 26, Side, 46);
         size.SetRange(15, 600, 120);
         size.Format = v => (v / 10.0).ToString("0.0", Lang.Culture) + " %";
         size.ValueChanged += (s, e) => Change("größe", i => i.Size = size.Value / 1000.0);
         load.Add(i => size.Value = (int)Math.Round(i.Size * 1000));
         p.Controls.Add(size);
-        var fore = new TermColors("SCHRIFTFARBE", false, 0, y + 76, Side);
+        var fore = new TermColors("SCHRIFTFARBE", false, 0, y + 74, Side);
         fore.ValueChanged += (s, e) => Change("farbe", i => i.Fore = fore.Value);
         load.Add(i => fore.Value = i.Fore);
         p.Controls.Add(fore);
-        var back = new TermColors("HINTERGRUND", true, 0, y + 124, Side);
+        var back = new TermColors("HINTERGRUND", true, 0, y + 122, Side);
         back.ValueChanged += (s, e) => Change("grund", i => i.Back = back.Value);
         load.Add(i => back.Value = i.Back);
         p.Controls.Add(back);
@@ -12073,7 +12765,19 @@ class SceneForm : TermForm
         Choice(p, l, "GENAUIGKEIT", PrecisionNames, 80, i => i.Precision, (i, v) => { i.Precision = v; ShowHint(); });
         Choice(p, l, "DATUM", new[] { "AUS", "KURZ", "LANG" }, 106, i => i.Date, (i, v) => i.Date = v);
         Choice(p, l, "ORTSNAME", OffOn, 132, i => i.ShowPlace ? 1 : 0, (i, v) => i.ShowPlace = v == 1);
-        LookRows(p, l, 158);
+        LookRows(p, l, "SCHRIFT DATUM", 158);
+    }
+
+    void BuildMusic()
+    {
+        var p = music;
+        var l = loadMusic;
+        p.Controls.Add(Theme.MakeLabel("> MUSIK", Theme.Fg, 0, 0));
+        Choice(p, l, "COVER", OffOn, 24, i => i.Icon ? 1 : 0, (i, v) => i.Icon = v == 1);
+        Choice(p, l, "INTERPRET", OffOn, 50, i => i.Words ? 1 : 0, (i, v) => i.Words = v == 1);
+        Choice(p, l, "FORTSCHRITT", OffOn, 76, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
+        Choice(p, l, "KNÖPFE", OffOn, 102, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
+        LookRows(p, l, "SCHRIFT TEXT", 132);
     }
 
     void BuildWeather()
@@ -12081,14 +12785,14 @@ class SceneForm : TermForm
         var p = weather;
         var l = loadWeather;
         p.Controls.Add(Theme.MakeLabel("> WETTER", Theme.Fg, 0, 0));
-        PlaceRow(p, l, false, 24);
-        Choice(p, l, "EINHEIT", new[] { "°C, KM/H", "°F, MPH" }, 54, i => i.Fahrenheit ? 1 : 0, (i, v) => i.Fahrenheit = v == 1);
-        Choice(p, l, "ORTSNAME", OffOn, 78, i => i.ShowPlace ? 1 : 0, (i, v) => i.ShowPlace = v == 1);
-        Choice(p, l, "SYMBOL", OffOn, 102, i => i.Icon ? 1 : 0, (i, v) => i.Icon = v == 1);
-        Choice(p, l, "BESCHREIBUNG", OffOn, 126, i => i.Words ? 1 : 0, (i, v) => i.Words = v == 1);
-        Choice(p, l, "MAX. / MIN.", OffOn, 150, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
-        Choice(p, l, "WIND", OffOn, 174, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
-        LookRows(p, l, 198);
+        PlaceRow(p, l, false, 22);
+        Choice(p, l, "EINHEIT", new[] { "°C, KM/H", "°F, MPH" }, 50, i => i.Fahrenheit ? 1 : 0, (i, v) => i.Fahrenheit = v == 1);
+        Choice(p, l, "ORTSNAME", OffOn, 74, i => i.ShowPlace ? 1 : 0, (i, v) => i.ShowPlace = v == 1);
+        Choice(p, l, "SYMBOL", OffOn, 98, i => i.Icon ? 1 : 0, (i, v) => i.Icon = v == 1);
+        Choice(p, l, "BESCHREIBUNG", OffOn, 122, i => i.Words ? 1 : 0, (i, v) => i.Words = v == 1);
+        Choice(p, l, "MAX. / MIN.", OffOn, 146, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
+        Choice(p, l, "WIND", OffOn, 170, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
+        LookRows(p, l, "SCHRIFT TEXT", 195);
     }
 
     void BuildGround()
@@ -12159,7 +12863,7 @@ class SceneForm : TermForm
             whole.Value = g.Whole ? 1 : 0;
             ShowGroundRows();
         }
-        else foreach (var load in it.Weather ? loadWeather : loadClock) load(it);
+        else foreach (var load in it.Weather ? loadWeather : it.Music ? loadMusic : loadClock) load(it);
         loading = false;
         undo.Enabled = marks.Count > 0;
     }
@@ -12168,8 +12872,9 @@ class SceneForm : TermForm
     {
         var it = Current;
         LoadValues();
-        clock.Visible = it != null && !it.Weather;
+        clock.Visible = it != null && it.Clock;
         weather.Visible = it != null && it.Weather;
+        music.Visible = it != null && it.Music;
         ground.Visible = it == null;
         copy.Enabled = delete.Enabled = it != null;
         ShowHint();
@@ -12178,8 +12883,9 @@ class SceneForm : TermForm
     void ShowHint()
     {
         var it = Current;
-        hint.Text = Lang.T(it == null ? "KLICKE AUF EINE UHR ODER EIN WETTER, UM ES ZU ÄNDERN."
+        hint.Text = Lang.T(it == null ? "KLICKE AUF EIN ELEMENT, UM ES ZU ÄNDERN."
             : it.Weather ? "WETTERDATEN: OPEN-METEO.COM (CC BY 4.0). DORTHIN GEHEN NUR DIE KOORDINATEN DES ORTES."
+            : it.Music ? "ZEIGT, WAS IN WINDOWS LÄUFT, SONST NICHTS. KLICK NEBEN DIE KNÖPFE BEENDET."
             : it.Precision == 6 ? "NACH ATOMUHR GESTELLT. WINDOWS MISST IN 100 NS, DIE LETZTEN 2 STELLEN SIND GESCHÄTZT."
             : "ZIEHEN = VERSCHIEBEN, ECKE ODER MAUSRAD = GRÖSSE, ALT = NICHT EINRASTEN, ENTF = LÖSCHEN");
     }
@@ -13085,7 +13791,7 @@ class SettingsForm : TermForm
         Action split = () => { bool own = sceneOthers.Value == 3; editMain.Visible = editOthers.Visible = own; edit.Visible = !own; };
         sceneOthers.ValueChanged += (s, e) => split();
         split();
-        string[] lines = { "UHREN UND WETTER FÜR MEHRERE ORTE,", "FARBE, BILD ODER VIDEO DAHINTER." };
+        string[] lines = { "UHREN, WETTER UND DEINE MUSIK,", "FARBE, BILD ODER VIDEO DAHINTER." };
         for (int i = 0; i < lines.Length; i++) p.Controls.Add(Theme.MakeLabel(lines[i], Theme.Muted, X, 172 + i * 16));
         sceneAfter = Choice(p, "VON SELBST NACH", IdleNames, Math.Max(0, Array.IndexOf(IdleMinutes, S.SceneMinutes)), X, 233, CW);
         p.Controls.Add(Theme.MakeLabel("ENDET, SOBALD DU DIE MAUS BEWEGST.", Theme.Muted, X, 255));
