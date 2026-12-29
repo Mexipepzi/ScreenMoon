@@ -220,7 +220,15 @@ static class KiTest
     }
     static string Decision(Process p, out Dictionary<string, object> decision)
     {
-        Until(() => p.HasExited);
+        decision = null;
+        if (!Until(() => p.HasExited))
+        {
+            // sonst hängt der ganze Lauf
+            Console.WriteLine("Keine Entscheidung, Karten: " + Count + ", Zeiger: " + Cursor.Position + ", Fenster: " + Application.OpenForms.Count);
+            Shot("haengt-" + p.Id);
+            p.Kill();
+            return "";
+        }
         string all = p.StandardOutput.ReadToEnd();
         decision = all.Length == 0 ? null : AgentJson.Map(AgentJson.Map(AgentJson.Read(all), "hookSpecificOutput"), "decision");
         return AgentJson.Str(decision, "behavior");
