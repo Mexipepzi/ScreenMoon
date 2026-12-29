@@ -39,7 +39,7 @@ static class Chats
     static List<Chat> all = new List<Chat>();
     static readonly Dictionary<string, Chat> known = new Dictionary<string, Chat>();        // nach Datei, damit nur Neues gelesen wird
     static readonly HashSet<string> working = new HashSet<string>();
-    static readonly Dictionary<string, string> problems = new Dictionary<string, string>(), copies = new Dictionary<string, string>();
+    static readonly Dictionary<string, string> problems = new Dictionary<string, string>(), copies = new Dictionary<string, string>(), drafts = new Dictionary<string, string>();
     static bool busy;
     static int next = Environment.TickCount;
     internal static Func<string> Program = Find;        // austauschbar für Tests
@@ -65,6 +65,8 @@ static class Chats
 
     public static bool Working(Chat c) { lock (gate) return working.Contains(c.Id); }
     public static string Problem(Chat c) { lock (gate) { string s; return problems.TryGetValue(c.Id, out s) ? s : ""; } }
+    // Was nicht hinausging, steht beim nächsten Mal wieder im Feld
+    public static string Draft(Chat c) { lock (gate) { string s; if (!drafts.TryGetValue(c.Id, out s)) return ""; drafts.Remove(c.Id); return s; } }
     // Nach "Als Kopie antworten" geht es in der Kopie weiter
     public static string Follow(string id) { lock (gate) { string s; return id != null && copies.TryGetValue(id, out s) ? s : id; } }
 
@@ -238,7 +240,7 @@ static class Chats
             lock (gate)
             {
                 working.Remove(chat.Id);
-                if (problem != null) problems[Follow(chat.Id)] = Agents.Clean(problem, false);
+                if (problem != null) { problems[Follow(chat.Id)] = Agents.Clean(problem, false); drafts[Follow(chat.Id)] = text; }
                 next = Environment.TickCount;
             }
         }) { IsBackground = true }.Start();

@@ -82,6 +82,7 @@ static class KiTest
         try
         {
             if (only == "serve") { Serve(); return 0; }
+            if (only == "chat") { RealChat(); return bad; }
             if (only == "ziehen") { Drag(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
             Texts(); Reading(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Chatting(); Editor(); Drag();
         }
@@ -110,6 +111,22 @@ static class KiTest
             }
             return false;
         }, 60);
+    }
+
+    // mit dem echten Claude Code: dem neuesten Chat antworten, einmal direkt und einmal als Kopie
+    static void RealChat()
+    {
+        Console.WriteLine("Programm: " + Chats.Program());
+        foreach (bool copy in new[] { false, true })
+        {
+            var c = Chats.Look()[0];
+            int before = c.Lines.Count;
+            Chats.Send(c, "Größer, \"bitte\" & %PATH% <b>\nzweite Zeile 😀", copy);
+            Until(() => !Chats.Working(c), 60);
+            var now = Chats.Look();
+            foreach (var l in now[0].Lines) Console.WriteLine((l.Mine ? "ich: " : "KI:  ") + l.Text.Replace("\n", " / "));
+            Check(Chats.Problem(c) == "" && now[0].Lines.Count == before + 2 && now[0].Lines[before].Mine && now[0].Lines[before].Text == "Größer, \"bitte\" & %PATH% <b>\nzweite Zeile 😀" && (now[0].Id != c.Id) == copy, (copy ? "Kopie" : "direkt") + ", offen: " + c.Open + ", " + Chats.Problem(c));
+        }
     }
 
     static void Texts()
@@ -404,6 +421,7 @@ static class KiTest
         Check(Until(() => last("Angekommen: -p --resume " + ChatOne + " --output-format json") && Button(b, Feed.EntryId).Click != null, 10) && !over, "Antwort steht im Verlauf"); Wait(0.3); Shot("chat-5-antwort");
         Press(b, Feed.EntryId); SendKeys.SendWait("kaputt{ENTER}");
         Check(Until(() => Chats.Problem(Chats.List()[0]).Contains("Not logged in"), 10), "Fehler wird gezeigt"); Wait(0.5); Shot("chat-6-fehler");
+        Press(b, Feed.EntryId); Check(box().Text == "kaputt", "und der Text ist noch da"); SendKeys.SendWait("{ESC}"); Wait(0.3);
 
         // offener Chat: Fenster oder Kopie
         Press(b, "ki-chat-weiter");

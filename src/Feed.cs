@@ -334,7 +334,7 @@ static class Feed
         if (it.Chat > 0 && !hidden)
         {
             ChatBox(s, view);
-            if (cards.Count > 0) s.Gap(0.7f);
+            if (cards.Count > 0) { s.EndRow(); s.Gap(0.7f); }
         }
         if (it.Chat > 0 && hidden && cards.Count == 0)
         {
@@ -426,7 +426,6 @@ static class Feed
             s.Button("ki-chat-kopie", Lang.T("Als Kopie antworten"), true, () => view.Write(chat, true));
         }
         if (chats.Count > 1 && view.Writing != chat.Id) s.Button("ki-chat-weiter", Lang.T("Nächster Chat"), false, () => { view.ChatId = chats[(at + 1) % chats.Count].Id; view.Scroll = view.High = 0; });
-        s.EndRow();
     }
 
     static void Show(Sheet s, AgentCard card, List<AgentCard> cards, FeedView view)
@@ -582,7 +581,7 @@ static class Feed
         using (var b = new SolidBrush(Faint(110, it.Fore))) g.FillRectangle(b, p.X + p.W + p.Em * 0.25f, y, w, h);
     }
 
-    // Textfeld über dem gezeichneten Feld: Farbe des Feldes ohne Durchsichtigkeit, denn die kann ein Textfeld nicht
+    // Beim Tippen ist das Feld undurchsichtig wie das Textfeld darüber, denn Durchsichtigkeit kann ein Textfeld nicht
     public static Color EntryColor(SceneItem it)
     {
         var under = it.Back.A > 0 ? it.Back : Color.Black;
@@ -613,7 +612,7 @@ static class Feed
             }
             int look = (int)p.Value;
             bool on = p.Click != null, light = on && p.Id == hot, strong = look == Strong, choice = look >= Option && look != Entry;
-            Shape(g, it, p.Em, p.X, p.Y, p.W, p.H, choice ? p.Em * 0.8f : p.H / 2, false, Faint(strong ? !on ? 70 : light ? 255 : 230 : !on ? 16 : light ? 75 : look == Ticked ? 60 : 36, it.Fore), Color.Empty, 0);
+            Shape(g, it, p.Em, p.X, p.Y, p.W, p.H, choice ? p.Em * 0.8f : p.H / 2, false, look == Entry && p.Text.Length == 0 ? EntryColor(it) : Faint(strong ? !on ? 70 : light ? 255 : 230 : !on ? 16 : light ? 75 : look == Ticked ? 60 : 36, it.Fore), Color.Empty, 0);
             var ink = strong && on ? it.Fore.GetBrightness() > 0.5f ? Color.FromArgb(18, 18, 22) : Color.White : Faint(on ? 255 : 110, it.Fore);
             using (var b = new SolidBrush(ink))
             {

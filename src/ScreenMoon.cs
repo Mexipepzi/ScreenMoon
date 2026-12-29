@@ -6488,6 +6488,7 @@ class BlackForm : Form
         // Ein Entwurf gehört zu seinem Chat
         if (entry.Tag as string != chat.Id) entry.Text = "";
         entry.Tag = chat.Id;
+        if (entry.Text.Length == 0) entry.Text = Chats.Draft(chat);
         entry.Visible = true;
         if (!PlaceEntry()) return;
         entry.BringToFront();
