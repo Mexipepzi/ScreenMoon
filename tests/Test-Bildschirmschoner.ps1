@@ -45,6 +45,30 @@ foreach($case in @('bild',"$tmp\bild.png"),@('video',"$here\video-test.mp4"),@('
   "$($case[0]) : Videoebene $($null -ne (T 'Stage').GetField('video',$f).GetValue($st)), Meldung '$((T 'Stage').GetField('problem',$f).GetValue($st))', geänderte Punkte $diff von 2040, $([math]::Round(($me.TotalProcessorTime.TotalMilliseconds-$c)/15)) % eines Kerns"
   $a.Dispose();$b.Dispose();$form.Dispose()}
 
+# Musik: ein Player von Windows spielt das Testvideo unter einem Titel, ScreenMoon muss ihn finden und steuern
+Add-Type -AssemblyName System.Runtime.WindowsRuntime
+[void][Windows.Media.Playback.MediaPlayer,Windows.Media,ContentType=WindowsRuntime];[void][Windows.Media.Core.MediaSource,Windows.Media,ContentType=WindowsRuntime];[void][Windows.Storage.StorageFile,Windows.Storage,ContentType=WindowsRuntime];[void][Windows.Storage.Streams.RandomAccessStreamReference,Windows.Storage.Streams,ContentType=WindowsRuntime]
+function Await($op,$type){$m=[WindowsRuntimeSystemExtensions].GetMethods()|?{$_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1'}|Select-Object -First 1;$t=$m.MakeGenericMethod($type).Invoke($null,@($op));[void]$t.Wait(10000);$t.Result}
+function Playing{$n=$null;foreach($k in 1..($args[1]*5)){$n=(T 'Media').GetMethod('Get',$f).Invoke($null,@());if(& $args[0] $n){break};Wait 200};$n}
+$file=Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync((Resolve-Path "$here\video-test.mp4").Path)) ([Windows.Storage.StorageFile])
+$art=Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync("$tmp\bild.png")) ([Windows.Storage.StorageFile])
+$item=[Windows.Media.Playback.MediaPlaybackItem]::new([Windows.Media.Core.MediaSource]::CreateFromStorageFile($file))
+$props=$item.GetDisplayProperties();$props.Type='Music';$props.MusicProperties.Title='Testlied mit Umlaut ä';$props.MusicProperties.Artist='Testband';$props.Thumbnail=[Windows.Storage.Streams.RandomAccessStreamReference]::CreateFromFile($art);$item.ApplyDisplayProperties($props)
+$player=[Windows.Media.Playback.MediaPlayer]::new();$player.IsLoopingEnabled=$true;$player.Source=$item;$player.Play()
+$n=Playing {param($x)$x -and $x.Playing -and $x.Cover} 15
+"Musik : Titel '$($n.Title)', Interpret '$($n.Artist)', spielt $($n.Playing), Länge $($n.Length) s, Stelle $([math]::Round($n.Position,1)) s, Cover $($null -ne $n.Cover), Pause möglich $($n.CanToggle)"
+if(-not $n.Playing -or $n.Title -ne 'Testlied mit Umlaut ä' -or -not $n.Cover){throw 'Musik wird nicht erkannt'}
+$s=$preset.Invoke($null,@(0));$s.Items[0].Precision=2;$s.Items[0].Date=1;$s.Items[0].Size=0.25;$s.Items[0].Y=0.35
+$s.Items.Add([ScreenMoon.Program].Assembly.GetType('ScreenMoon.SceneItem').GetMethod('Parse',$f).Invoke($null,@('musik|5000|7800|600|=Georgia;=Comic%20Sans%20MS|FFFFFF|-|0|0|1|1|1|1')))
+$form=Show $s 960 540;Wait 1500;Shot $form.Controls[0] 'musik';$form.Dispose()
+(T 'Media').GetMethod('Press',$f).Invoke($null,@('pause'));$n=Playing {param($x)$x -and -not $x.Playing} 8
+"Musik nach Pause : spielt $($n.Playing), Player $($player.PlaybackSession.PlaybackState)"
+if($n.Playing -or "$($player.PlaybackSession.PlaybackState)" -ne 'Paused'){throw 'Pause wirkt nicht'}
+(T 'Media').GetMethod('Press',$f).Invoke($null,@('pause'));$n=Playing {param($x)$x -and $x.Playing} 8
+"Musik nach Weiter : spielt $($n.Playing)";if(-not $n.Playing){throw 'Weiter wirkt nicht'}
+$player.Dispose();$n=Playing {param($x)$null -eq $x} 10;"Player zu : $(if($n){'noch da: '+$n.Title}else{'nichts mehr zu sehen'})"
+"Schriften : $((T 'ItemPainter').GetMethod('Installed',$f).Invoke($null,@()).Count)"
+
 # Export und Import: hin und zurück, Passwort und Dateipfad bleiben draußen, Verändertes wird abgelehnt
 $write=(T 'Package').GetMethod('Write',$f);$read=(T 'Package').GetMethod('Read',$f);$all=(T 'Part').GetField('All',$f).GetValue($null);$design=(T 'Part').GetProperty('Design',$f).GetValue($null,$null)
 $only=[Activator]::CreateInstance($all.GetType());[void]$only.Add($design)
@@ -76,7 +100,7 @@ foreach($l in 'de','en','fr'){
   [void](T 'Lang').GetMethod('Set',$f).Invoke($null,@($l))
   $e=(T 'SceneForm').GetConstructors($f)|?{$_.GetParameters()[2].ParameterType -eq [bool]}|%{$_.Invoke(@($preset.Invoke($null,@(1)),$null,$false))}
   $e.Show();Wait 800;Shot $e "gestalten-$l";"Gestalten $l : $($e.Size)"
-  $st=(T 'SceneForm').GetField('stage',$f).GetValue($e);$st.Pick(4);Wait 200;Shot $e "gestalten-wetter-$l";$st.Pick(-1);Wait 200;Shot $e "gestalten-hintergrund-$l";$e.Dispose()
+  $st=(T 'SceneForm').GetField('stage',$f).GetValue($e);$st.Pick(4);Wait 200;Shot $e "gestalten-wetter-$l";$st.Scene.Items.Add($s.Items[1]);$st.Changed();$st.Pick($st.Scene.Items.Count-1);Wait 200;Shot $e "gestalten-musik-$l";$st.Pick(-1);Wait 200;Shot $e "gestalten-hintergrund-$l";$e.Dispose()
   $sf=New 'SettingsForm' @([Activator]::CreateInstance((T 'Settings')),$null);$sf.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($sf).Selected=5;Wait 900;Shot $sf "reiter-$l"
   (T 'SettingsForm').GetField('tabs',$f).GetValue($sf).Selected=6;Wait 900;Shot $sf "system-$l";(T 'SettingsForm').GetField('Quiet',$f).SetValue($sf,$true);$sf.Dispose()
   $v=New 'PasswordForm' @($true);$v.Show();Wait 300;Shot $v "passwort-$l";$v.Dispose()
@@ -84,6 +108,7 @@ foreach($l in 'de','en','fr'){
   $sf=New 'SettingsForm' @([Activator]::CreateInstance((T 'Settings')),$null);$list=[Delegate]::CreateDelegate((T 'ImportForm').GetConstructors($f)[0].GetParameters()[2].ParameterType,$sf,(T 'SettingsForm').GetMethod('Changes',$f))
   $v=New 'ImportForm' @($code,[Activator]::CreateInstance((T 'Settings')),$list);$v.Show();Wait 600;Shot $v "import-$l";$v.Dispose();$sf.Dispose()
   $v=New 'SceneCodeForm' @((Write-Package 'Test' $full $only));$v.Show();Wait 400;Shot $v "code-$l";$v.Dispose()
+  $v=New 'FontForm' @(5,$true);$v.Show();Wait 500;Shot $v "schrift-$l";$v.Dispose()
   $v=New 'GalleryForm' @();$v.Show();Wait 300;Shot $v "vorlagen-$l";$v.Dispose()
 }
 'FERTIG'
