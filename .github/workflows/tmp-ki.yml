@@ -1,0 +1,25 @@
+name: tmp-ki
+on: { push: { branches: [claude/project-thread-om48xx] } }
+permissions: { contents: read }
+jobs:
+  ki:
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3] } }
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - shell: pwsh
+        run: |
+          dotnet build src -c Release -o build; if ($LASTEXITCODE) { exit 1 }
+          dotnet build tests/Ki -o build-ki; if ($LASTEXITCODE) { exit 1 }
+      - shell: pwsh
+        run: |
+          foreach ($r in 'HKCU:','HKLM:') { foreach ($n in 'userNotificationListener','userNotificationListener\NonPackaged') { $k = "$r\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\$n"; "$k = $((Get-ItemProperty $k -ErrorAction SilentlyContinue).Value)"; [void](New-Item -Force $k); Set-ItemProperty $k Value Allow } }
+          ./build-ki/KiTest.exe build/ScreenMoon.exe bilder
+      - shell: powershell
+        if: always()
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $c = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | ? MimeType -eq 'image/jpeg'; $q = New-Object Drawing.Imaging.EncoderParameters 1; $q.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), 80L
+          foreach ($f in Get-ChildItem bilder/*.png) { $i = [Drawing.Image]::FromFile($f.FullName); $m = New-Object IO.MemoryStream; $i.Save($m, $c, $q); $b = [Convert]::ToBase64String($m.ToArray()); "BILD $($f.BaseName) $($i.Width)x$($i.Height)"; for ($k = 0; $k -lt $b.Length; $k += 8000) { 'B64 ' + $b.Substring($k, [Math]::Min(8000, $b.Length - $k)) } }
+

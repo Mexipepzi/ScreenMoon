@@ -60,6 +60,28 @@ static class Chats
         Chosen();
     }
 
+    // Projekte und Chats bei Claude selbst, von Hand eingetragen: ScreenMoon kann sie nicht lesen, aber öffnen
+    public class Link
+    {
+        public string Name = "", Path = "";     // Path = alles hinter claude.ai/
+        public string Line { get { return Path + "|" + Name; } }
+        public static Link Parse(string name, string address)
+        {
+            var m = Regex.Match(address.Trim(), @"\A(?:(?:https?|claude)://)?(?:www\.)?claude\.ai/((?:code/project|project|chat|code)/[A-Za-z0-9_-]{6,100})/?(?:[?#].*)?\z", RegexOptions.IgnoreCase);
+            name = Flat(name);
+            return !m.Success || name.Length == 0 ? null : new Link { Name = name.Length > 40 ? name.Substring(0, 40) : name, Path = m.Groups[1].Value };
+        }
+    }
+    public const int MostLinks = 6;
+    public static List<Link> Links = new List<Link>();
+    // eine Zeile aus der Dimmer.ini
+    public static void AddLink(string line)
+    {
+        int at = line.IndexOf('|');
+        var l = at < 0 ? null : Link.Parse(line.Substring(at + 1), "https://claude.ai/" + line.Substring(0, at));
+        if (l != null && Links.Count < MostLinks && !Links.Exists(o => o.Path == l.Path)) Links.Add(l);
+    }
+
     // je Projekt der neueste Chat
     public static List<Chat> Newest(List<Chat> chats)
     {

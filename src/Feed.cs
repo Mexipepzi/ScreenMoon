@@ -18,7 +18,7 @@ class FeedView
     public Func<bool> Private = () => false;            // Passwort gesetzt und noch nicht eingegeben
     public Action<IntPtr> Open = h => { };              // Fenster über den Bildschirmschoner holen
     public Action<Chat, bool> Write = (c, copy) => { };  // Nachricht tippen; true = in eine Kopie des Chats
-    public Action<string> Launch = n => { };            // KI starten und ihr Fenster darüber holen
+    public Action<string, string> Launch = (n, path) => { };            // KI starten und ihr Fenster darüber holen
     public int From;                                    // erster Chat in der Liste, sie lässt sich blättern
     public bool Menu;                                   // UNTERHALTUNGEN ist aufgeklappt
     public string Starting = "";                        // wird gerade gestartet
@@ -460,7 +460,7 @@ static class Feed
         var window = AgentWindows.Apps().Find(a => a.Key == name).Value;
         if (window != IntPtr.Zero) s.Button("ki-chat-fenster", Lang.T("{0} öffnen", name), true, () => view.Open(window), Strong);
         else if (view.Starting == name) s.Button("ki-chat-fenster", Lang.T("Wird gestartet …"), true, null, Strong);
-        else if (AgentWindows.CanStart(name)) s.Button("ki-chat-fenster", Lang.T("{0} starten", name), true, () => view.Launch(name), Strong);
+        else if (AgentWindows.CanStart(name)) s.Button("ki-chat-fenster", Lang.T("{0} starten", name), true, () => view.Launch(name, ""), Strong);
     }
 
     // Welche KI, bei Claude welche Seite davon, welches Projekt, welcher Chat
@@ -487,10 +487,17 @@ static class Feed
             pick("ki-teil-code", "Claude Code", source.Length == 0, () => choose("", Chats.Project));
             pick("ki-teil-app", Lang.T("Claude-App"), source.Length > 0, () => choose("Claude", Chats.Project));
         }
+        if (claude)
+        {
+            // Diese Projekte liegen bei Claude. Hier gibt es nur den Weg in ihr Fenster.
+            part(Lang.T("Claude-Projekte (öffnen in der App)"));
+            foreach (var l in Chats.Links) { var link = l; s.Button("ki-link-" + l.Path, Cut(l.Name, 24), true, view.Starting.Length > 0 ? (Action)null : () => view.Launch("Claude", link.Path)); }
+            if (Chats.Links.Count == 0) foreach (var l in Wrap(Lang.T("Trägst du beim Gestalten unter CLAUDE-PROJEKTE ein."), it.SmallFont, s.W / s.Small)) s.Line(l, s.Small, it.SmallFont, true);
+        }
         if (source.Length == 0)
         {
             var chats = Chats.List();
-            part(Lang.T("Projekt"));
+            part(Lang.T("Ordner auf diesem PC"));
             pick("ki-projekt-", Lang.T("Alle"), Chats.Project.Length == 0, () => choose("", ""));
             var projects = Chats.Newest(chats);
             foreach (var c in projects)

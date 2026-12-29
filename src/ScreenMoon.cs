@@ -4648,12 +4648,66 @@ Discussion
 Chat
 Sohbet
 Czat
-Projekt
-Project
-Projet
-Proyecto
-Proje
-Projekt
+Ordner auf diesem PC
+Folders on this PC
+Dossiers sur ce PC
+Carpetas en este PC
+Bu bilgisayardaki klasörler
+Foldery na tym komputerze
+Claude-Projekte (öffnen in der App)
+Claude projects (open in the app)
+Projets Claude (s'ouvrent dans l'app)
+Proyectos de Claude (se abren en la app)
+Claude projeleri (uygulamada açılır)
+Projekty Claude (otwierają się w aplikacji)
+Trägst du beim Gestalten unter CLAUDE-PROJEKTE ein.
+Add them in the designer under CLAUDE PROJECTS.
+À ajouter dans l'éditeur sous PROJETS CLAUDE.
+Se añaden en el editor, en PROYECTOS CLAUDE.
+Düzenleyicide CLAUDE PROJELERİ altında eklersin.
+Dodasz je w edytorze pod PROJEKTY CLAUDE.
+CLAUDE-PROJEKTE
+CLAUDE PROJECTS
+PROJETS CLAUDE
+PROYECTOS CLAUDE
+CLAUDE PROJELERİ
+PROJEKTY CLAUDE
+LINK
+LINK
+LIEN
+ENLACE
+BAĞLANTI
+LINK
+Claude-Projekte
+Claude projects
+Projets Claude
+Proyectos de Claude
+Claude projeleri
+Projekty Claude
+EINTRAGEN …
+ADD …
+AJOUTER …
+AÑADIR …
+EKLE …
+DODAJ …
+{0} BEARBEITEN …
+EDIT {0} …
+MODIFIER {0} …
+EDITAR {0} …
+{0} DÜZENLE …
+EDYTUJ {0} …
+PROJEKT AUF CLAUDE.AI ÖFFNEN UND DIE ADRESSE AUS DEM BROWSER HIER EINFÜGEN.
+OPEN THE PROJECT ON CLAUDE.AI AND PASTE THE ADDRESS FROM THE BROWSER HERE.
+OUVRE LE PROJET SUR CLAUDE.AI ET COLLE ICI L'ADRESSE DU NAVIGATEUR.
+ABRE EL PROYECTO EN CLAUDE.AI Y PEGA AQUÍ LA DIRECCIÓN DEL NAVEGADOR.
+PROJEYİ CLAUDE.AI'DE AÇ VE TARAYICIDAKİ ADRESİ BURAYA YAPIŞTIR.
+OTWÓRZ PROJEKT NA CLAUDE.AI I WKLEJ TU ADRES Z PRZEGLĄDARKI.
+DAS IST KEIN LINK ZU EINEM PROJEKT ODER CHAT AUF CLAUDE.AI.
+THIS IS NOT A LINK TO A PROJECT OR CHAT ON CLAUDE.AI.
+CE N'EST PAS UN LIEN VERS UN PROJET OU UNE DISCUSSION SUR CLAUDE.AI.
+ESTO NO ES UN ENLACE A UN PROYECTO O CHAT EN CLAUDE.AI.
+BU, CLAUDE.AI'DEKİ BİR PROJE VEYA SOHBET BAĞLANTISI DEĞİL.
+TO NIE JEST LINK DO PROJEKTU ANI CZATU NA CLAUDE.AI.
 Alle
 All
 Tous
@@ -5079,6 +5133,7 @@ class Settings
                 case "schonerpasswort": s.ScenePass = val; break;
                 case "kiquelle": Chats.Source = val; break;
                 case "kiprojekt": Chats.Project = val; break;
+                case "kilink": Chats.AddLink(val); break;
                 case "farbenan": s.ColorsOn = val == "1"; break;
                 case "startanimationimmer": s.IntroAlways = val == "1"; break;
                 case "animationen": if (int.TryParse(val, out n)) s.Motion = Clamp(n, 0, 2); break;
@@ -5176,6 +5231,7 @@ class Settings
         if (ScenePass.Length > 0) sb.Append("SchonerPasswort=" + ScenePass + "\r\n");
         if (Chats.Source.Length > 0) sb.Append("KiQuelle=" + Chats.Source + "\r\n");
         if (Chats.Project.Length > 0) sb.Append("KiProjekt=" + Chats.Project + "\r\n");
+        foreach (var l in Chats.Links) sb.Append("KiLink=" + l.Line + "\r\n");
         sb.Append("FarbenAn=" + (ColorsOn ? 1 : 0) + "\r\n");
         sb.Append("StartanimationImmer=" + (IntroAlways ? 1 : 0) + "\r\n");
         sb.Append("Animationen=" + Motion + "\r\n");
@@ -7000,9 +7056,9 @@ class BlackScreen
     // Eine KI, die noch nicht offen ist: starten, und sobald ihr Fenster da ist, liegt es über dem Bildschirmschoner
     string starting = "";
     int startedAt;
-    void Launch(string name)
+    void Launch(string name, string path)
     {
-        try { AgentWindows.Launch(name); } catch (Exception) { return; }        // kein Browser eingerichtet
+        try { AgentWindows.Launch(name, path); } catch (Exception) { return; }        // kein Browser eingerichtet
         startedAt = Environment.TickCount;
         Starting(name);
     }
@@ -12611,6 +12667,64 @@ class PlaceForm : TermForm
 }
 
 // Passwort für den Bildschirmschoner festlegen
+// Projekte bei Claude, die unter UNTERHALTUNGEN stehen sollen
+class LinksForm : TermForm
+{
+    public LinksForm() : base("Claude-Projekte", 640, 378)
+    {
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        Controls.Add(Theme.MakeLabel("NAME", Theme.Fg, 24, 48));
+        Controls.Add(Theme.MakeLabel("LINK", Theme.Fg, 212, 48));
+        var names = new TermField[Chats.MostLinks];
+        var paths = new TermField[Chats.MostLinks];
+        for (int i = 0; i < Chats.MostLinks; i++)
+        {
+            var old = i < Chats.Links.Count ? Chats.Links[i] : null;
+            names[i] = new TermField(old == null ? "" : old.Name, 24, 70 + i * 34, 180, 28);
+            paths[i] = new TermField(old == null ? "" : "https://claude.ai/" + old.Path, 212, 70 + i * 34, 404, 28);
+            names[i].Box.MaxLength = 40;
+            names[i].Box.AccessibleName = Lang.T("NAME") + " " + (i + 1);
+            paths[i].Box.AccessibleName = Lang.T("LINK") + " " + (i + 1);
+            Controls.Add(names[i]);
+            Controls.Add(paths[i]);
+        }
+        var hint = Theme.MakeLabel("PROJEKT AUF CLAUDE.AI ÖFFNEN UND DIE ADRESSE AUS DEM BROWSER HIER EINFÜGEN.", Theme.Muted, 24, 284);
+        Controls.Add(hint);
+        var cancel = new TermButton("ABBRECHEN", 368, 328, 120, 28);
+        cancel.DialogResult = DialogResult.Cancel;
+        var ok = new TermButton("OK", 496, 328, 120, 28);
+        ok.Primary = true;
+        ok.Click += (s, e) =>
+        {
+            var list = new List<Chats.Link>();
+            for (int i = 0; i < Chats.MostLinks; i++)
+            {
+                if (names[i].Box.Text.Trim().Length + paths[i].Box.Text.Trim().Length == 0) continue;
+                var link = Chats.Link.Parse(names[i].Box.Text, paths[i].Box.Text);
+                if (link == null)
+                {
+                    bool name = names[i].Box.Text.Trim().Length == 0;
+                    hint.ForeColor = Theme.Fg;
+                    hint.Text = Lang.T(name ? "BITTE EINEN NAMEN EINGEBEN." : "DAS IST KEIN LINK ZU EINEM PROJEKT ODER CHAT AUF CLAUDE.AI.");
+                    (name ? names : paths)[i].Box.Focus();
+                    return;
+                }
+                if (!list.Exists(o => o.Path == link.Path)) list.Add(link);
+            }
+            Chats.Links = list;
+            Chats.Chosen();
+            DialogResult = DialogResult.OK;
+        };
+        Controls.Add(cancel);
+        Controls.Add(ok);
+        AcceptButton = ok;
+        CancelButton = cancel;
+        ActiveControl = names[Math.Min(Chats.Links.Count, Chats.MostLinks - 1)].Box;
+        Finish();
+    }
+}
+
 class PasswordForm : TermForm
 {
     public string Stored = "";          // neuer Prüfwert, leer = ausgeschaltet
@@ -12877,7 +12991,7 @@ class Package
         return s;
     }
 
-    static Part PartOf(string line)
+    internal static Part PartOf(string line)
     {
         int eq = line.IndexOf('=');
         string key = eq < 0 ? "" : line.Substring(0, eq).Trim();
@@ -13577,13 +13691,13 @@ class SceneForm : TermForm
     void ShapeRows(Panel p, List<Action<SceneItem>> load, int y)
     {
         Choice(p, load, "STIL", LookNames, y, i => i.Bubbles ? 1 : 0, (i, v) => i.Bubbles = v == 1);
-        Choice(p, load, "FORM", FormNames, y + 26, i => i.Form, (i, v) => { i.Form = v; LoadValues(); });
-        Choice(p, load, "RUNDUNG", Grains, y + 52, i => i.Grain - 1, (i, v) => i.Grain = v + 1);
+        Choice(p, load, "FORM", FormNames, y + 25, i => i.Form, (i, v) => { i.Form = v; LoadValues(); });
+        Choice(p, load, "RUNDUNG", Grains, y + 50, i => i.Grain - 1, (i, v) => i.Grain = v + 1);
         var round = p.Controls[p.Controls.Count - 1];
-        Choice(p, load, "PIXELGRÖSSE", Grains, y + 52, i => i.Grain - 1, (i, v) => i.Grain = v + 1);
+        Choice(p, load, "PIXELGRÖSSE", Grains, y + 50, i => i.Grain - 1, (i, v) => i.Grain = v + 1);
         var pixel = p.Controls[p.Controls.Count - 1];
         load.Add(i => { bool on = i.Form == SceneItem.Pixels; pixel.Visible = on; round.Visible = !on; round.Enabled = i.Form == SceneItem.Rounded; });
-        Choice(p, load, "RAHMEN", FrameNames, y + 78, i => i.Frame, (i, v) => i.Frame = v);
+        Choice(p, load, "RAHMEN", FrameNames, y + 75, i => i.Frame, (i, v) => i.Frame = v);
     }
 
     // 46 hoch, unter LookRows
@@ -13641,13 +13755,18 @@ class SceneForm : TermForm
         l.Add(i => link.Text = Lang.T(ClaudeCode.Connected ? "TRENNEN" : ClaudeCode.Installed ? "VERBINDEN" : "NICHT GEFUNDEN"));
         l.Add(i => link.Enabled = ClaudeCode.Installed);
         p.Controls.Add(link);
-        Choice(p, l, "FERTIGE ANTWORTEN", OffOn, 50, i => i.Words ? 1 : 0, (i, v) => i.Words = v == 1);
-        Choice(p, l, "KNOPF KI ÖFFNEN", OffOn, 76, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
-        Choice(p, l, "MIT PASSWORT", LockNames, 102, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
-        Choice(p, l, "CHATVERLAUF", new[] { "AUS", "KLEIN", "MITTEL", "GROSS" }, 128, i => i.Chat, (i, v) => i.Chat = v);
-        ShapeRows(p, l, 154);
-        LookRows(p, l, "SCHRIFT TEXT", 262);
-        ClearRow(p, l, 462);
+        Choice(p, l, "FERTIGE ANTWORTEN", OffOn, 48, i => i.Words ? 1 : 0, (i, v) => i.Words = v == 1);
+        Choice(p, l, "KNOPF KI ÖFFNEN", OffOn, 72, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
+        Choice(p, l, "MIT PASSWORT", LockNames, 96, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
+        Choice(p, l, "CHATVERLAUF", new[] { "AUS", "KLEIN", "MITTEL", "GROSS" }, 120, i => i.Chat, (i, v) => i.Chat = v);
+        p.Controls.Add(new TermLeader("CLAUDE-PROJEKTE", 0, 145, 144, 24));
+        var links = new TermButton("", 150, 145, Side - 150, 24);
+        links.Click += (s, e) => { using (var f = new LinksForm()) if (f.ShowDialog(this) == DialogResult.OK) LoadValues(); };
+        l.Add(i => links.Text = Chats.Links.Count == 0 ? Lang.T("EINTRAGEN …") : Lang.T("{0} BEARBEITEN …", Chats.Links.Count));
+        p.Controls.Add(links);
+        ShapeRows(p, l, 171);
+        LookRows(p, l, "SCHRIFT TEXT", 273);
+        ClearRow(p, l, 472);
         p.Height += Theme.Px(24);
     }
 
@@ -15692,6 +15811,7 @@ class DimmerContext : ApplicationContext
     public DimmerContext()
     {
         settings = Settings.Load();
+        Chats.Chosen = () => settings.Save();
         Lang.Set(settings.Language);
         Theme.Motion = settings.Motion;
         Theme.IntroAlways = settings.IntroAlways;
@@ -16095,7 +16215,6 @@ class DimmerContext : ApplicationContext
         }
         var key = settingsForm != null ? settingsForm.S.Keys[6] : settings.Keys[6];
         if (scene != null) RunAgents(scene, others);
-        Chats.Chosen = () => settings.Save();
         black = new BlackScreen(key, explain, scene == null && mode != "overlay", scene, others, auto, pass, () =>
         {
             black = null;

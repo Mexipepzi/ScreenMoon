@@ -708,12 +708,17 @@ static class AgentWindows
         return list;
     }
     public static bool CanStart(string name) { return Array.IndexOf(Starts, name) % 2 == 0; }
-    public static void Launch(string name)
+    // Die Claude-App meldet sich bei Windows für claude:// an, sonst geht es im Browser weiter
+    static bool HasApp()
     {
-        string what = Starts[Array.IndexOf(Starts, name) + 1];
-        // Die Claude-App meldet sich bei Windows für claude:// an, sonst geht es im Browser weiter
-        if (name == "Claude") using (var k = Microsoft.Win32.Registry.ClassesRoot.OpenSubKey("claude")) if (k != null && k.GetValue("URL Protocol") != null) what = "claude://";
-        Start(what);
+        using (var k = Microsoft.Win32.Registry.ClassesRoot.OpenSubKey("claude")) return k != null && k.GetValue("URL Protocol") != null;
+    }
+    internal static Func<bool> App = HasApp;            // austauschbar für Tests
+    // path = bestimmtes Projekt oder Chat bei Claude
+    public static void Launch(string name, string path = "")
+    {
+        if (name == "Claude" && path.Length > 0) Start((App() ? "claude://claude.ai/" : "https://claude.ai/") + path);
+        else Start(name == "Claude" && App() ? "claude://" : Starts[Array.IndexOf(Starts, name) + 1]);
     }
 
     // Fenster, in dem diese Rückfrage steht

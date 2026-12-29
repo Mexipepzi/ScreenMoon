@@ -154,6 +154,7 @@ static class KiTest
                 Feed.Build(new SceneItem { Kind = ItemKind.Agents, Size = 0.03, Chat = 1, Wind = true }, new Size(1600, 900), new FeedView { Menu = menu });
             }
         Chats.Source = "";
+        using (var f = new LinksForm()) { f.Show(); Wait(0.2); }
         Lang.Missing = null;
         Lang.Set("de");
         missing.RemoveAll(s => s == "CLAUDE CODE" || s == "OK" || s == "10" || s.Length == 1);
@@ -488,6 +489,22 @@ static class KiTest
         Chats.Project = "";
         Settings.Parse(ini.Replace("\r", "").Split('\n'));
         Check(Chats.Project == "C--Projekte-Spiel", "Projekt steht in den Einstellungen");
+        // Claude-Projekte: nur echte Adressen, und nichts davon in einem geteilten Code
+        Check(Chats.Link.Parse("A", "https://claude.ai/code/project/chan_01ABC?thread=x").Path == "code/project/chan_01ABC" && Chats.Link.Parse("A", "claude.ai/chat/0f0f0f0f-1111").Path == "chat/0f0f0f0f-1111"
+            && Chats.Link.Parse("A", "https://claude.ai.boese.de/code/project/chan_01ABC") == null && Chats.Link.Parse("A", "https://claude.ai/code/project/chan_01ABC&calc") == null && Chats.Link.Parse("", "https://claude.ai/project/abcdefg") == null, "Adressen geprüft");
+        Chats.Links.Add(Chats.Link.Parse("Mein Projekt", "https://claude.ai/code/project/chan_01ABC"));
+        string withLink = new Settings().Text();
+        Chats.Links = new List<Chats.Link>();
+        Settings.Parse(withLink.Replace("\r", "").Split('\n'));
+        Check(Chats.Links.Count == 1 && Chats.Links[0].Name == "Mein Projekt", "Claude-Projekt gespeichert und gelesen");
+        Check(Package.PartOf("KiLink=x|y") == null && Package.PartOf("KiProjekt=x") == null, "nicht im geteilten Code");
+        string went = "";
+        AgentWindows.App = () => true;
+        AgentWindows.Start = u => went = u;
+        Press(b, "ki-chats"); Wait(0.3); Shot("chat-6d2-claude-projekte");
+        Check(Press(b, "ki-link-code/project/chan_01ABC") && went == "claude://claude.ai/code/project/chan_01ABC" && Until(() => OnTop(ai), 8) && !over, "Claude-Projekt öffnet in der App über dem Bildschirmschoner"); Wait(0.5);
+        Click(20, 20); Check(Until(() => !OnTop(ai), 3) && !over, "und zurück");
+        Press(b, "ki-chats-fertig");
         // ChatGPT: starten, das Fenster liegt dann über dem Bildschirmschoner
         string gpt = Path.Combine(Path.GetTempPath(), "chatgpt.exe"), started = "";
         File.Copy(Application.ExecutablePath, gpt, true);
@@ -701,6 +718,7 @@ static class KiTest
                 st.Pick(1); Wait(0.5); Shot("gestalten-ki-" + l);
                 st.Scene.Items[1].Chat = 1; st.Changed(); st.Pick(1); Wait(0.3); Shot("gestalten-chat-" + l); st.Scene.Items[1].Chat = 0;
                 st.Pick(2); Wait(0.3); Shot("gestalten-meldungen-" + l);
+                using (var links = new LinksForm()) { links.TopMost = true; links.Show(); Wait(0.3); Shot("claude-projekte-" + l); }
                 if (l != "de") continue;
                 foreach (var i in st.Scene.Items) { i.Bubbles = !i.Bubbles; i.Range = false; }
                 st.Changed(); st.Pick(1); Wait(0.3); Shot("gestalten-stil");
