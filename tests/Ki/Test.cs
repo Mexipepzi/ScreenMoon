@@ -83,8 +83,9 @@ static class KiTest
         {
             if (only == "serve") { Serve(); return 0; }
             if (only == "chat") { RealChat(); return bad; }
+            if (only == "songtext") { SongLogic(); SongPictures(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
             if (only == "ziehen") { Drag(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
-            Texts(); Reading(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Chatting(); Editor(); Drag();
+            Texts(); Reading(); SongLogic(); SongPictures(); SongWindows(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Chatting(); Editor(); Drag();
         }
         catch (Exception e) { bad++; Console.WriteLine("FAIL " + e); }
         foreach (var p in Process.GetProcessesByName("claude")) try { p.Kill(); } catch (Exception) { }
@@ -139,7 +140,7 @@ static class KiTest
             {
                 f.Show();
                 var st = Field<EditStage>(f, "stage");
-                foreach (var k in new[] { ItemKind.Agents, ItemKind.Notices })
+                foreach (var k in new[] { ItemKind.Agents, ItemKind.Notices, ItemKind.Lyrics })
                 {
                     st.Scene.Items.Add(new SceneItem { Kind = k, Size = 0.03, Back = Color.Black, Wind = real, Chat = k == ItemKind.Agents && !real ? 1 : 0 });
                     st.Changed();
@@ -155,6 +156,8 @@ static class KiTest
             }
         Chats.Source = "";
         using (var f = new LinksForm()) { f.Show(); Wait(0.2); }
+        using (var f = new LyricsForm()) { f.Show(); Wait(0.2); }
+        LyricsPainter.Build(new SceneItem { Kind = ItemKind.Lyrics }, new Size(1600, 900), null, true, false);
         Lang.Missing = null;
         Lang.Set("de");
         missing.RemoveAll(s => s == "CLAUDE CODE" || s == "OK" || s == "10" || s.Length == 1);
@@ -187,6 +190,155 @@ static class KiTest
             string got = AgentWindows.Label(new AgentWindows.Found { Name = p[0], Title = p[1] }) ?? "";
             Check(got == p[2], "Fenster \"" + p[1] + "\" -> \"" + got + "\"");
         }
+    }
+
+    // ---------- Songtexte. Die Zeilen sind erfunden, das Internet ist nachgestellt.
+    const string Lrc = "[ar:Testband]\n[offset:+500]\n[00:01.50]Erste Zeile\n[00:10.5][00:20.500]Kommt zweimal\n[00:15.50]<00:15.50>Mit <00:16.00>Wortzeiten\n[00:18.50]\n[01:00.50]Schluss\n";
+
+    static NowPlaying Song(string title, string artist, double length, double at) { return new NowPlaying { Title = title, Artist = artist, Length = length, Start = at, Playing = true }; }
+
+    static LyricsData.Slot Search(NowPlaying m)
+    {
+        Until(() => LyricsData.Get(m).State != LyricsData.State.Searching, 5);
+        return LyricsData.Get(m);
+    }
+
+    static void SongLogic()
+    {
+        var s = ScreenMoon.Song.Parse(Lrc);
+        Check(s.Timed && string.Join("|", s.Rows.ConvertAll(r => r.At.ToString(System.Globalization.CultureInfo.InvariantCulture) + r.Text).ToArray()) == "1Erste Zeile|10Kommt zweimal|15Mit Wortzeiten|18|20Kommt zweimal|60Schluss", "LRC gelesen");
+        Check(s.Place(0, 70, false) == -1 && s.Place(1, 70, false) == 0 && s.Place(16, 70, false) == 2 && s.Place(69, 70, false) == 5, "richtige Zeile zur Zeit");
+        double before = -1; bool forward = true;
+        for (double t = 0; t < 70; t += 0.01) { double p = s.Place(t, 70, true); forward &= p >= before - 1e-9 && p - before < 0.2; before = p; }
+        Check(forward && Math.Abs(s.Place(10, 70, true) - 0.5) < 0.01 && before == 5, "gleitet ohne Sprung");
+        Check(!ScreenMoon.Song.Parse("nur\n\nText").Timed && ScreenMoon.Song.Parse("[ti:x]\n \n") == null && ScreenMoon.Song.Parse("") == null, "ohne Zeiten, leer");
+        foreach (var c in new[] { "Lied (Official Video)|Lied", "Lied [Remastered 2011]|Lied", "Lied - Remastered 2011|Lied", "Lied (feat. Wer)|Lied", "Lied feat. Wer|Lied", "Lied (Teil 2)|Lied (Teil 2)", "Lied (Within)|Lied (Within)", "(Official Video)|(Official Video)" })
+            Check(LyricsData.Bare(c.Split('|')[0]) == c.Split('|')[1], "Titel: " + c + " -> " + LyricsData.Bare(c.Split('|')[0]));
+        Check(string.Join("/", LyricsData.Guesses("Band - Lied (Official Video)", "BandVEVO").ConvertAll(g => g[1] + ":" + g[0]).ToArray()) == "Band:Band - Lied/Band:Lied", "Titel aus dem Browser zerlegt");
+
+        var it = new SceneItem { Kind = ItemKind.Lyrics, Lines = 4, Align = 2, Form = 1, Shift = -23, Range = false, Font = 1 };
+        var back = SceneItem.Parse(it.Line);
+        Check(back.Line == it.Line && back.Lyrics && back.Lines == 4 && back.Align == 2 && back.Form == 1 && back.Shift == -23 && !back.Range, "Element gespeichert: " + it.Line);
+        Check(SceneItem.Parse("songtext|5000|5000|500|1|FFFFFF|-|0|99999|77|-3|1|0") != null, "kaputte Werte werden begrenzt");
+
+        // Internet nachgestellt
+        var asked = new List<string>();
+        var real = LyricsData.Fetch;
+        bool down = false;
+        Func<double, string, string, string> hit = (d, synced, plain) => AgentJson.Write(new object[] { Map("trackName", "Lied", "artistName", "Band", "duration", d, "instrumental", false, "syncedLyrics", synced, "plainLyrics", plain) });
+        string answer = "[]";
+        LyricsData.Fetch = url => { lock (asked) asked.Add(url); if (down) throw new IOException("kein Internet"); return answer; };
+        LyricsData.Patience = 0;
+        LyricsData.Use(false, "");
+        Check(LyricsData.Get(Song("Lied", "Band", 70, 0)).State == LyricsData.State.Off, "ohne Quelle aus");
+        Wait(0.2);
+        Check(asked.Count == 0, "ohne Zustimmung geht nichts ins Internet");
+        LyricsData.Use(true, ""); answer = hit(71, Lrc, "Erste Zeile");
+        Check(Search(Song("Lied & Mehr?", "Band", 70, 0)).State == LyricsData.State.None, "anderer Titel wird nicht genommen");
+        Check(asked[0] == "https://lrclib.net/api/search?track_name=Lied%20%26%20Mehr%3F&artist_name=Band", "Anfrage: " + asked[0]);
+        var got = Search(Song("Lied", "Band", 70, 0));
+        Check(got.State == LyricsData.State.Found && got.Song.Timed, "gefunden, mit Zeiten");
+        int n = asked.Count; Search(Song("Lied", "Band", 70, 5)); Check(asked.Count == n, "jedes Lied nur einmal gefragt");
+        LyricsData.Use(true, ""); answer = hit(95, Lrc, "Erste Zeile");
+        Check(!Search(Song("Lied", "Band", 70, 0)).Song.Timed, "andere Länge: Text ohne Zeiten");
+        LyricsData.Use(true, ""); down = true;
+        Check(Search(Song("Lied", "Band", 70, 0)).State == LyricsData.State.Failed, "kein Internet"); down = false;
+        LyricsData.Patience = 60000; LyricsData.Use(true, ""); n = asked.Count; LyricsData.Get(Song("Lied", "Band", 70, 0)); Wait(0.2);
+        Check(asked.Count == n, "kurz angespielte Lieder lösen keine Anfrage aus"); LyricsData.Patience = 0;
+
+        // eigener Ordner
+        string dir = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "songtexte", "Band")).Parent.FullName;
+        File.WriteAllText(Path.Combine(dir, "Band", "03 - Bänd - Lied.lrc"), "[00:01.00]Aus dem Ordner");
+        LyricsData.Use(false, dir); n = asked.Count;
+        got = Search(Song("Lied (Official Audio)", "Band", 70, 0));
+        Check(got.State == LyricsData.State.Found && got.Song.Rows[0].Text == "Aus dem Ordner" && asked.Count == n, "aus dem Ordner, ohne Internet");
+
+        // Einstellungen: gespeichert, aber nicht im geteilten Paket
+        LyricsData.Use(true, dir);
+        var set = new Settings(); set.Scene = new Scene(); set.Scene.Items.Clear(); set.Scene.Items.Add(it);
+        string problem, code = Package.Write("x", set, Part.All);
+        Check(set.Text().Contains("Songtexte=1|" + dir) && Package.Read(code, out problem).Values.Scene.Items[0].Line == it.Line && LyricsData.Online, "Quelle gespeichert, Element im Paket");
+        LyricsData.Use(false, "");
+        Package.Read(code, out problem);
+        Check(!LyricsData.Online && LyricsData.Folder == "", "ein Paket schaltet die Quelle nicht ein");
+        LyricsData.Fetch = real;
+    }
+
+    static void SongPictures()
+    {
+        string text = "[00:00.00]Der Mond geht über den Dächern auf\n[00:04.00]und jedes Fenster wird langsam leise\n[00:08.00]Ich drehe das Licht ein kleines Stück herunter und höre dem Regen noch eine ganze Weile zu\n[00:12.00]\n[00:16.00]Morgen ist auch noch ein Tag\n[00:20.00]Gute Nacht, Bildschirm\n[00:24.00]Gute Nacht, Welt";
+        string dir = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "songtexte2")).FullName;
+        File.WriteAllText(Path.Combine(dir, "Test - Mond.lrc"), text);
+        File.WriteAllText(Path.Combine(dir, "Test - Ohne.lrc"), System.Text.RegularExpressions.Regex.Replace(text, @"\[.*?\]", ""));
+        LyricsData.Patience = 0; LyricsData.Use(false, dir);
+        var size = new Size(1600, 900);
+        int k = 0;
+        foreach (var it in new[]
+        {
+            new SceneItem { Kind = ItemKind.Lyrics, Size = 0.05, Font = 1 },
+            new SceneItem { Kind = ItemKind.Lyrics, Size = 0.06, Font = 5, Font2 = 1, Lines = 3, Align = 0, Form = 1, Fore = Color.Gold, Back = Color.FromArgb(40, 20, 60) },
+            new SceneItem { Kind = ItemKind.Lyrics, Size = 0.08, Font = 1, Lines = 0 },
+            new SceneItem { Kind = ItemKind.Lyrics, Size = 0.04, Font = 0, Lines = 4, Align = 2, Form = 2 }
+        })
+        {
+            foreach (var what in new[] { "8", "10", "14", "22", "ohne" })
+            {
+                var m = what == "ohne" ? Song("Ohne", "Test", 30, 15) : Song("Mond", "Test", 30, double.Parse(what)); m.Playing = false;
+                Search(m);
+                var b = LyricsPainter.Build(it, size, m, false, false);
+                bool inside = b.Parts.Count > 0 || (k == 2 && what == "8");      // einzelne Zeile, mitten im Wechsel
+                foreach (var p in b.Parts) inside &= p.X >= b.Box.Left - 1 && p.X + p.W <= b.Box.Right + 1 && p.Y >= b.Box.Top - 2 && p.Y + p.Em <= b.Box.Bottom + 2;
+                Check(inside && b.Box.Size == LyricsPainter.Build(it, size, null, true, true).Box.Size, "Songtext " + k + " bei " + what + ": " + b.Parts.Count + " Zeilen, alles im Feld");
+                using (var pic = new Bitmap(size.Width, size.Height))
+                {
+                    using (var g = Graphics.FromImage(pic)) { g.Clear(Color.Black); ItemPainter.Draw(g, it, b, null); }
+                    pic.Save(Path.Combine(pictures, "songtext-" + k + "-" + what + ".png"));
+                }
+            }
+            k++;
+        }
+        Check(LyricsPainter.Build(new SceneItem { Kind = ItemKind.Lyrics }, size, Song("Unbekannt", "Test", 30, 1), false, false).Parts.Count == 0, "kein Text gefunden: nichts zu sehen");
+        Check(LyricsPainter.Build(new SceneItem { Kind = ItemKind.Lyrics }, size, null, false, false).Parts.Count == 0, "keine Musik: nichts zu sehen");
+    }
+
+    static void SongWindows()
+    {
+        var real = Media.Read;
+        foreach (var l in new[] { "de", "en", "fr", "es", "tr", "pl" })
+        {
+            Lang.Set(l);
+            var s = new Scene(); s.Items.Clear(); s.Items.Add(new SceneItem { Kind = ItemKind.Lyrics, Size = 0.05, Font = 1 });
+            using (var f = new SceneForm(s, null, false))
+            {
+                f.TopMost = true; f.Show(); Field<EditStage>(f, "stage").Pick(0); Wait(0.6); Shot("gestalten-songtext-" + l);
+            }
+            using (var f = new LyricsForm()) { f.TopMost = true; f.Show(); Wait(0.3); Shot("songtext-quelle-" + l); }
+        }
+        Lang.Set("de");
+        // im Vollbild läuft der Text mit
+        var began = Stopwatch.StartNew();
+        Media.Read = () => { var m = Song("Mond", "Test", 30, 2 + began.Elapsed.TotalSeconds); m.Rate = 1; return m; };
+        var full = new Scene(); full.Items.Clear(); full.Items.Add(new SceneItem { Kind = ItemKind.Lyrics, Size = 0.06, Font = 1 });
+        using (var f = new Form { FormBorderStyle = FormBorderStyle.None, WindowState = FormWindowState.Maximized, TopMost = true })
+        {
+            var st = new Stage(full, false) { Dock = DockStyle.Fill };
+            f.Controls.Add(st); f.Show();
+            var seen = new List<string>();
+            var me = Process.GetCurrentProcess(); double cpu = me.TotalProcessorTime.TotalMilliseconds; var q = Stopwatch.StartNew();
+            Until(() =>
+            {
+                var b = Field<ItemPainter.Block[]>(st, "blocks");
+                if (b == null) return false;
+                var p = b[0].Parts.Find(z => z.Value > 0.98);
+                if (p != null && !seen.Contains(p.Text)) seen.Add(p.Text);
+                return false;
+            }, 8);
+            me.Refresh();
+            Console.WriteLine("Verbrauch: " + Math.Round((me.TotalProcessorTime.TotalMilliseconds - cpu) / q.ElapsedMilliseconds * 100) + " % eines Kerns");
+            Shot("songtext-vollbild");
+            Check(seen.Count >= 3 && seen[0].StartsWith("Der Mond") && seen[1].StartsWith("und jedes"), "läuft mit: " + string.Join(" / ", seen.ToArray()));
+        }
+        Media.Read = real;
     }
 
     static void Files()

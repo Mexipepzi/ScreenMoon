@@ -4971,7 +4971,223 @@ WEATHER
 MÉTÉO
 TIEMPO
 HAVA DURUMU
-POGODA";
+POGODA
+> SONGTEXT
+> LYRICS
+> PAROLES
+> LETRA
+> ŞARKI SÖZLERİ
+> TEKST PIOSENKI
+SONGTEXT
+LYRICS
+PAROLES
+LETRA
+ŞARKI SÖZLERİ
+TEKST PIOSENKI
+QUELLE
+SOURCE
+SOURCE
+FUENTE
+KAYNAK
+ŹRÓDŁO
+WÄHLEN …
+CHOOSE …
+CHOISIR …
+ELEGIR …
+SEÇ …
+WYBIERZ …
+ORDNER
+FOLDER
+DOSSIER
+CARPETA
+KLASÖR
+FOLDER
+ZEILEN
+LINES
+LIGNES
+LÍNEAS
+SATIR
+WIERSZE
+AUSRICHTUNG
+ALIGNMENT
+ALIGNEMENT
+ALINEACIÓN
+HİZALAMA
+WYRÓWNANIE
+LINKS
+LEFT
+GAUCHE
+IZQUIERDA
+SOL
+DO LEWEJ
+MITTE
+CENTER
+CENTRE
+CENTRO
+ORTA
+ŚRODEK
+RECHTS
+RIGHT
+DROITE
+DERECHA
+SAĞ
+DO PRAWEJ
+AKTUELLE ZEILE
+CURRENT LINE
+LIGNE ACTUELLE
+LÍNEA ACTUAL
+ŞİMDİKİ SATIR
+BIEŻĄCY WIERSZ
+GRÖSSER
+BIGGER
+PLUS GRANDE
+MÁS GRANDE
+DAHA BÜYÜK
+WIĘKSZY
+WECHSEL
+TRANSITION
+TRANSITION
+TRANSICIÓN
+GEÇİŞ
+PRZEJŚCIE
+SPRINGEND
+JUMP
+DIRECTE
+DIRECTA
+ANİ
+SKOKOWE
+GLEITEND
+GLIDE
+FLUIDE
+SUAVE
+AKICI
+PŁYNNE
+VERSATZ
+OFFSET
+DÉCALAGE
+DESFASE
+KAYDIRMA
+PRZESUNIĘCIE
+ANDERE ZEILEN
+OTHER LINES
+AUTRES LIGNES
+OTRAS LÍNEAS
+DİĞER SATIRLAR
+INNE WIERSZE
+ZEIGT DEN TEXT ZUM LIED, DAS IN WINDOWS LÄUFT. KOMMT ER ZU FRÜH ODER ZU SPÄT, VERSCHIEB IHN.
+SHOWS THE LYRICS OF THE SONG PLAYING IN WINDOWS. TOO EARLY OR TOO LATE? SHIFT THEM.
+AFFICHE LES PAROLES DU TITRE EN COURS. TROP TÔT OU TROP TARD ? DÉCALE-LES.
+MUESTRA LA LETRA DE LA CANCIÓN QUE SUENA. ¿ANTES O DESPUÉS DE TIEMPO? AJÚSTALA.
+ÇALAN ŞARKININ SÖZLERİNİ GÖSTERİR. ERKEN YA DA GEÇ GELİYORSA KAYDIR.
+POKAZUJE TEKST ODTWARZANEJ PIOSENKI. ZA WCZEŚNIE LUB ZA PÓŹNO? PRZESUŃ GO.
+WÄHLE RECHTS EINE QUELLE, SONST BLEIBT DAS FELD LEER.
+CHOOSE A SOURCE ON THE RIGHT, OTHERWISE NOTHING IS SHOWN.
+CHOISIS UNE SOURCE À DROITE, SINON RIEN NE S'AFFICHE.
+ELIGE UNA FUENTE A LA DERECHA; SI NO, NO SE MUESTRA NADA.
+SAĞDAN BİR KAYNAK SEÇ, YOKSA ALAN BOŞ KALIR.
+WYBIERZ ŹRÓDŁO PO PRAWEJ, INACZEJ POLE BĘDZIE PUSTE.
+Quelle für Songtexte
+Source for lyrics
+Source des paroles
+Fuente de las letras
+Şarkı sözü kaynağı
+Źródło tekstów piosenek
+AUS DEM INTERNET (LRCLIB.NET)
+FROM THE INTERNET (LRCLIB.NET)
+DEPUIS INTERNET (LRCLIB.NET)
+DE INTERNET (LRCLIB.NET)
+İNTERNETTEN (LRCLIB.NET)
+Z INTERNETU (LRCLIB.NET)
+TITEL UND INTERPRET DES LAUFENDEN LIEDES GEHEN DANN AN LRCLIB.NET.
+TITLE AND ARTIST OF THE CURRENT SONG ARE THEN SENT TO LRCLIB.NET.
+LE TITRE ET L'ARTISTE EN COURS SONT ALORS ENVOYÉS À LRCLIB.NET.
+EL TÍTULO Y EL ARTISTA ACTUALES SE ENVÍAN ENTONCES A LRCLIB.NET.
+ÇALAN ŞARKININ ADI VE SANATÇISI LRCLIB.NET'E GÖNDERİLİR.
+TYTUŁ I WYKONAWCA PIOSENKI SĄ WTEDY WYSYŁANE DO LRCLIB.NET.
+DIE TEXTE TRAGEN NUTZER EIN. DIE RECHTE DARAN LIEGEN BEI DEN URHEBERN.
+USERS ADD THE LYRICS. THE RIGHTS BELONG TO THEIR AUTHORS.
+PAROLES AJOUTÉES PAR DES UTILISATEURS. LES DROITS SONT AUX AUTEURS.
+LAS LETRAS LAS AÑADEN USUARIOS. LOS DERECHOS SON DE SUS AUTORES.
+SÖZLERİ KULLANICILAR EKLER. HAKLARI SAHİPLERİNE AİTTİR.
+TEKSTY DODAJĄ UŻYTKOWNICY. PRAWA NALEŻĄ DO ICH AUTORÓW.
+EIGENER ORDNER
+OWN FOLDER
+TON DOSSIER
+CARPETA PROPIA
+KENDİ KLASÖRÜN
+WŁASNY FOLDER
+Ordner mit Songtexten (.lrc) wählen
+Choose a folder with lyrics (.lrc)
+Choisis un dossier de paroles (.lrc)
+Elige una carpeta con letras (.lrc)
+Şarkı sözü klasörünü seç (.lrc)
+Wybierz folder z tekstami (.lrc)
+DATEIEN HEISSEN WIE DAS LIED: INTERPRET - TITEL.LRC
+NAME THE FILES LIKE THE SONG: ARTIST - TITLE.LRC
+NOMME LES FICHIERS COMME LE TITRE : ARTISTE - TITRE.LRC
+LOS ARCHIVOS SE LLAMAN COMO LA CANCIÓN: ARTISTA - TÍTULO.LRC
+DOSYA ADI ŞARKI GİBİ OLMALI: SANATÇI - ŞARKI.LRC
+PLIKI NAZYWAJ JAK PIOSENKĘ: WYKONAWCA - TYTUŁ.LRC
+So sieht dein Songtext aus
+This is how your lyrics look
+Voici tes paroles à l'écran
+Así se ve tu letra
+Şarkı sözlerin böyle görünür
+Tak wygląda twój tekst
+Jede Zeile kommt im richtigen Moment
+Every line arrives right on time
+Chaque ligne arrive au bon moment
+Cada línea llega en su momento
+Her satır tam zamanında gelir
+Każdy wiersz pojawia się na czas
+Schrift, Farbe und Größe wählst du
+You pick the font, color and size
+Police, couleur et taille : à toi de choisir
+Tú eliges letra, color y tamaño
+Yazı tipi, renk ve boyut senin seçimin
+Czcionkę, kolor i rozmiar wybierasz ty
+Links, rechts oder in der Mitte
+Left, right or in the center
+À gauche, à droite ou au centre
+A la izquierda, a la derecha o al centro
+Solda, sağda ya da ortada
+Po lewej, po prawej albo na środku
+Und nach dem letzten Ton ist Ruhe
+And after the last note it is quiet
+Et après la dernière note, le silence
+Y tras la última nota, silencio
+Son notadan sonra sessizlik
+A po ostatnim dźwięku zapada cisza
+Noch keine Quelle gewählt
+No source chosen yet
+Aucune source choisie
+Aún no hay fuente elegida
+Henüz kaynak seçilmedi
+Nie wybrano jeszcze źródła
+Songtext wird gesucht …
+Looking for lyrics …
+Recherche des paroles …
+Buscando la letra …
+Şarkı sözleri aranıyor …
+Szukam tekstu …
+Keine Verbindung zu LRCLIB
+No connection to LRCLIB
+Pas de connexion à LRCLIB
+Sin conexión con LRCLIB
+LRCLIB'e bağlanılamıyor
+Brak połączenia z LRCLIB
+ENTFERNEN
+REMOVE
+RETIRER
+QUITAR
+KALDIR
+USUŃ
+Kein Songtext gefunden
+No lyrics found
+Aucune parole trouvée
+No se encontró la letra
+Şarkı sözü bulunamadı
+Nie znaleziono tekstu";
 }
 
 // ================================================================ Einstellungen
@@ -5170,6 +5386,7 @@ class Settings
                 case "kiquelle": Chats.Source = val; break;
                 case "kiprojekt": Chats.Project = val; break;
                 case "kilink": Chats.AddLink(val); break;
+                case "songtexte": ReadLyrics(val); break;
                 case "farbenan": s.ColorsOn = val == "1"; break;
                 case "startanimationimmer": s.IntroAlways = val == "1"; break;
                 case "animationen": if (int.TryParse(val, out n)) s.Motion = Clamp(n, 0, 2); break;
@@ -5227,6 +5444,8 @@ class Settings
         return s;
     }
 
+    static void ReadLyrics(string val) { if (val.Length > 1 && val[1] == '|') LyricsData.Use(val[0] == '1', val.Substring(2)); }
+
     public void Save()
     {
         try { File.WriteAllText(FilePath, Text(), new UTF8Encoding(true)); } catch { }
@@ -5268,6 +5487,7 @@ class Settings
         if (Chats.Source.Length > 0) sb.Append("KiQuelle=" + Chats.Source + "\r\n");
         if (Chats.Project.Length > 0) sb.Append("KiProjekt=" + Chats.Project + "\r\n");
         foreach (var l in Chats.Links) sb.Append("KiLink=" + l.Line + "\r\n");
+        if (LyricsData.Ready) sb.Append("Songtexte=" + (LyricsData.Online ? 1 : 0) + "|" + LyricsData.Folder + "\r\n");
         sb.Append("FarbenAn=" + (ColorsOn ? 1 : 0) + "\r\n");
         sb.Append("StartanimationImmer=" + (IntroAlways ? 1 : 0) + "\r\n");
         sb.Append("Animationen=" + Motion + "\r\n");
@@ -10663,16 +10883,17 @@ class Place
 }
 
 // Eine Uhr oder ein Wetter-Feld. Lage und Größe sind Anteile des Bildschirms, damit es auf jedem gleich aussieht.
-enum ItemKind { Clock, Weather, Music, Agents, Notices }
+enum ItemKind { Clock, Weather, Music, Agents, Notices, Lyrics }
 
 class SceneItem
 {
-    static readonly string[] Names = { "uhr", "wetter", "musik", "ki", "meldungen" };      // so stehen sie in der ScreenMoon.ini, Reihenfolge wie ItemKind
+    static readonly string[] Names = { "uhr", "wetter", "musik", "ki", "meldungen", "songtext" };      // so stehen sie in der ScreenMoon.ini, Reihenfolge wie ItemKind
     public ItemKind Kind;
     public bool Clock { get { return Kind == ItemKind.Clock; } }
     public bool Weather { get { return Kind == ItemKind.Weather; } }
     public bool Music { get { return Kind == ItemKind.Music; } }
     public bool Agents { get { return Kind == ItemKind.Agents; } }
+    public bool Lyrics { get { return Kind == ItemKind.Lyrics; } }
     public bool Notices { get { return Kind == ItemKind.Notices; } }
     public double X = 0.5, Y = 0.5;         // Mitte
     public double Size = 0.12;              // Höhe der großen Schrift
@@ -10692,6 +10913,8 @@ class SceneItem
     public int Chat;                        // KI: Verlauf zeigen, 0 = aus, 1 bis 3 = klein, mittel, groß
     public int Form, Frame, Grain = 5;      // dort: Form und Rahmen der Flächen; Grain = Rundung oder Pixelgröße, 1 bis 10
 
+    public int Lines = 2, Align = 1, Shift;  // Songtext: Nummer in LyricsPainter.Counts, 0 = links bis 2 = rechts, Zehntelsekunden früher; Form = Hervorhebung, Range = gleitend
+
     public const double MinSize = 0.015, MaxSize = 0.6;
 
     public string Line
@@ -10702,7 +10925,7 @@ class SceneItem
             var f = new List<string>
             {
                 Names[(int)Kind], Whole(X), Whole(Y), Whole(Size), ItemPainter.FontKey(Font) + (Font2 < 0 ? "" : ";" + ItemPainter.FontKey(Font2)), Scene.Hex(Fore), Scene.Hex(Back), b(ShowPlace),
-                Agents || Notices ? (Clear + (Bubbles ? 1000 : 0) + Form * 10000 + Grain * 100000 + Frame * 10000000 + Chat * 100000000).ToString() : b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : b(Icon), Clock ? Date.ToString() : b(Words), b(Range), b(Wind)
+                Agents || Notices ? (Clear + (Bubbles ? 1000 : 0) + Form * 10000 + Grain * 100000 + Frame * 10000000 + Chat * 100000000).ToString() : Lyrics ? (Form + 10 * (Shift + 50)).ToString() : b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : Lyrics ? Lines.ToString() : b(Icon), Clock ? Date.ToString() : Lyrics ? Align.ToString() : b(Words), b(Range), b(Wind)
             };
             if (Place != null) f.AddRange(new[] { Uri.EscapeDataString(Place.Name), Place.Num(Place.Lat), Place.Num(Place.Lon), Uri.EscapeDataString(Place.Zone) });
             return string.Join("|", f.ToArray());
@@ -10738,6 +10961,12 @@ class SceneItem
             if (grain > 0) i.Grain = Math.Min(grain, 10);
             i.Frame = (int)Within(look / 10000000 % 10, 0, 2);
             if (i.Agents) i.Chat = (int)Within(look / 100000000, 0, 3);
+        }
+        if (i.Lyrics)
+        {
+            i.Lines = (int)Within(a, 0, LyricsPainter.Counts.Length - 1);
+            i.Align = (int)Within(b, 0, 2);
+            if (int.TryParse(f[8], out look) && look >= 0) { i.Form = (int)Within(look % 10, 0, 2); i.Shift = (int)Within(look / 10 - 50, -50, 50); }
         }
         i.Range = f[11] == "1";
         i.Wind = f[12] == "1";
@@ -11073,7 +11302,7 @@ static class WeatherData
 
     static string Str(Dictionary<string, object> r, string key) { object v; return r.TryGetValue(key, out v) ? v as string ?? "" : ""; }
 
-    static string FetchReal(string url)
+    internal static string FetchReal(string url)
     {
         try { System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072; } catch (NotSupportedException) { }
         var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(url);
@@ -11508,7 +11737,7 @@ static class ItemPainter
             foreach (var p in block.Parts)
             {
                 if (p.Kind == 'I') { WeatherIcon(g, p.Text[0] - '0', p.Text[1] == 'd', new RectangleF(p.X, p.Y + p.Em * (Ascent(p.Font) - 0.97f), p.Em * 1.1f, p.Em * 1.1f), it.Fore); continue; }
-                if (p.Kind != 'T' && p.Kind != 'D') { if (it.Music) DrawMusic(g, it, block, p, brush, hot); else Feed.Draw(g, it, p, brush, hot); continue; }
+                if (p.Kind != 'T' && p.Kind != 'D') { if (it.Music) DrawMusic(g, it, block, p, brush, hot); else if (it.Lyrics) LyricsPainter.Draw(g, it, p); else Feed.Draw(g, it, p, brush, hot); continue; }
                 var font = Get(p.Font, p.Em);
                 float x = p.X, y = p.Y + Lift(p.Font) * p.Em;
                 if (p.Kind == 'T') { g.DrawString(p.Text, font, brush, x, y, Tight); continue; }
@@ -11638,6 +11867,7 @@ class NowPlaying
 {
     public string Title = "", Artist = "";
     public bool Playing, CanPrevious, CanToggle, CanNext;
+    public bool Sample;                         // nur ein Beispiel für die Vorschau
     public double Length, Start, Rate;          // Sekunden; Start = Stelle beim Lesen, Rate = 0: steht
     public Cover Cover;
     readonly Stopwatch since = Stopwatch.StartNew();
@@ -11647,7 +11877,7 @@ class NowPlaying
     // für die Vorschau, wenn nichts läuft
     public static NowPlaying Example()
     {
-        return new NowPlaying { Title = Lang.T("Songtitel"), Artist = Lang.T("Interpret"), Playing = true, CanPrevious = true, CanToggle = true, CanNext = true, Length = 215, Start = 83 };
+        return new NowPlaying { Sample = true, Title = Lang.T("Songtitel"), Artist = Lang.T("Interpret"), Playing = true, CanPrevious = true, CanToggle = true, CanNext = true, Length = 215, Start = 83 };
     }
 }
 
@@ -11964,7 +12194,7 @@ class Stage : Control
         if (still) return;
         int finest = 0;
         foreach (var i in scene.Items) if (i.Clock) finest = Math.Max(finest, i.Precision);
-        timer.Interval = finest >= 4 ? 15 : finest == 3 || Moving ? 40 : 100;
+        timer.Interval = finest >= 4 ? 15 : finest == 3 || Moving || scene.Items.Exists(i => i.Lyrics && i.Range) ? 40 : 100;
         timer.Enabled = Visible && IsHandleCreated;
         atomic = finest >= 2;
         if (timer.Enabled && atomic) AtomTime.Refresh();
@@ -11984,12 +12214,13 @@ class Stage : Control
     // jede Elementart, auch beim Einrasten in EditStage
     protected ItemPainter.Block Build(SceneItem i, long now, NowPlaying music)
     {
+        if (i.Lyrics) return LyricsPainter.Build(i, ClientSize, music, Example, still);
         return i.Agents || i.Notices ? ScreenMoon.Feed.Build(i, ClientSize, Feed) : ItemPainter.Build(i, ClientSize, now, music);
     }
 
     protected NowPlaying Music()
     {
-        if (!scene.Items.Exists(i => i.Music)) return null;
+        if (!scene.Items.Exists(i => i.Music || i.Lyrics)) return null;
         return (still ? null : Media.Get()) ?? (Example ? NowPlaying.Example() : null);
     }
 
@@ -12987,7 +13218,7 @@ class Part
     static string Count(Scene s)
     {
         int weather = s.Items.FindAll(i => i.Weather).Count, music = s.Items.FindAll(i => i.Music).Count;
-        return Lang.T("UHREN: {0}, WETTER: {1}", s.Items.Count - weather - music, weather) + (music > 0 ? ", " + Lang.T("MUSIK") + ": " + music : "");
+        return Lang.T("UHREN: {0}, WETTER: {1}", s.Items.FindAll(i => i.Clock).Count, weather) + (music > 0 ? ", " + Lang.T("MUSIK") + ": " + music : "");
     }
 
     static void CopyEntries(Settings a, Settings b)
@@ -13533,10 +13764,10 @@ class SceneForm : TermForm
     public Action<Scene> Test;
     readonly EditStage stage;
     readonly string before;
-    readonly Panel clock, weather, music, notices, agents, ground;
+    readonly Panel clock, weather, music, lyrics, notices, agents, ground;
     readonly Label hint;
     readonly TermButton copy, delete, undo;
-    readonly List<Action<SceneItem>> loadClock = new List<Action<SceneItem>>(), loadWeather = new List<Action<SceneItem>>(), loadMusic = new List<Action<SceneItem>>(), loadNotices = new List<Action<SceneItem>>(), loadAgents = new List<Action<SceneItem>>();
+    readonly List<Action<SceneItem>> loadClock = new List<Action<SceneItem>>(), loadWeather = new List<Action<SceneItem>>(), loadMusic = new List<Action<SceneItem>>(), loadLyrics = new List<Action<SceneItem>>(), loadNotices = new List<Action<SceneItem>>(), loadAgents = new List<Action<SceneItem>>();
     TermValue groundKind, whole, shade;
     TermColors groundColor;
     TermButton file;
@@ -13583,6 +13814,11 @@ class SceneForm : TermForm
                 if (f.ShowDialog(this) == DialogResult.OK) Add(new SceneItem { Kind = ItemKind.Weather, X = 0.5, Y = FreeY(), Size = 0.1, Place = f.Chosen, ShowPlace = true });
         });
         entry("MUSIK", () => Add(new SceneItem { Kind = ItemKind.Music, X = 0.5, Y = FreeY(), Size = 0.045, Wind = true }));
+        entry("SONGTEXT", () =>
+        {
+            Add(new SceneItem { Kind = ItemKind.Lyrics, X = 0.5, Y = 0.5, Size = 0.05, Font = 1 });
+            if (!LyricsData.Ready) PickLyrics();
+        });
         entry("BENACHRICHTIGUNGEN", () =>
         {
             Add(new SceneItem { Kind = ItemKind.Notices, X = 0.5, Y = FreeY(), Size = 0.026, Font = 1, Precision = 3, Back = Glass, Clear = 30 });
@@ -13608,6 +13844,8 @@ class SceneForm : TermForm
         BuildWeather();
         music = SidePanel(left, high);
         BuildMusic();
+        lyrics = SidePanel(left, high);
+        BuildLyrics();
         notices = SidePanel(left, high);
         BuildNotices();
         agents = SidePanel(left, high);
@@ -13765,6 +14003,37 @@ class SceneForm : TermForm
         Choice(p, l, "FORTSCHRITT", OffOn, 76, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
         Choice(p, l, "KNÖPFE", OffOn, 102, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
         LookRows(p, l, "SCHRIFT TEXT", 132);
+    }
+
+    void BuildLyrics()
+    {
+        var p = lyrics;
+        var l = loadLyrics;
+        p.Controls.Add(Theme.MakeLabel("> SONGTEXT", Theme.Fg, 0, 0));
+        p.Controls.Add(new TermLeader("QUELLE", 0, 22, 144, 24));
+        var source = new TermButton("", 150, 22, Side - 150, 24);
+        source.Click += (s, e) => PickLyrics();
+        l.Add(i => source.Text = !LyricsData.Ready ? Lang.T("WÄHLEN …") : (LyricsData.Online ? "LRCLIB" : "") + (LyricsData.Online && LyricsData.Folder.Length > 0 ? " + " : "") + (LyricsData.Folder.Length > 0 ? Lang.T("ORDNER") : ""));
+        p.Controls.Add(source);
+        Choice(p, l, "ZEILEN", Array.ConvertAll(LyricsPainter.Counts, n => n.ToString()), 47, i => i.Lines, (i, v) => i.Lines = v);
+        Choice(p, l, "AUSRICHTUNG", new[] { "LINKS", "MITTE", "RECHTS" }, 71, i => i.Align, (i, v) => i.Align = v);
+        Choice(p, l, "AKTUELLE ZEILE", new[] { "GRÖSSER", "HELLER", "WIE ALLE" }, 95, i => i.Form, (i, v) => i.Form = v);
+        Choice(p, l, "WECHSEL", new[] { "SPRINGEND", "GLEITEND" }, 119, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
+        var shift = new TermValue("VERSATZ", null, 0, 0, 143, Side, 46);
+        shift.SetRange(-50, 50, 0);
+        shift.Format = v => (v > 0 ? "+" : "") + (v / 10.0).ToString("0.0", Lang.Culture) + " s";
+        shift.ValueChanged += (s, e) => Change("versatz", i => i.Shift = -shift.Value);
+        l.Add(i => shift.Value = -i.Shift);
+        p.Controls.Add(shift);
+        LookRows(p, l, "ANDERE ZEILEN", 195);
+    }
+
+    void PickLyrics()
+    {
+        using (var f = new LyricsForm()) f.ShowDialog(this);
+        LoadValues();
+        ShowHint();
+        stage.Changed();
     }
 
     static readonly Color Glass = Color.FromArgb(48, 52, 66);
@@ -13938,7 +14207,7 @@ class SceneForm : TermForm
             whole.Value = g.Whole ? 1 : 0;
             ShowGroundRows();
         }
-        else foreach (var load in it.Weather ? loadWeather : it.Music ? loadMusic : it.Notices ? loadNotices : it.Agents ? loadAgents : loadClock) load(it);
+        else foreach (var load in it.Weather ? loadWeather : it.Music ? loadMusic : it.Lyrics ? loadLyrics : it.Notices ? loadNotices : it.Agents ? loadAgents : loadClock) load(it);
         loading = false;
         undo.Enabled = marks.Count > 0;
     }
@@ -13950,6 +14219,7 @@ class SceneForm : TermForm
         clock.Visible = it != null && it.Clock;
         weather.Visible = it != null && it.Weather;
         music.Visible = it != null && it.Music;
+        lyrics.Visible = it != null && it.Lyrics;
         notices.Visible = it != null && it.Notices;
         agents.Visible = it != null && it.Agents;
         ground.Visible = it == null;
@@ -13963,6 +14233,7 @@ class SceneForm : TermForm
         hint.Text = Lang.T(it == null ? "KLICKE AUF EIN ELEMENT, UM ES ZU ÄNDERN."
             : it.Weather ? "WETTERDATEN: OPEN-METEO.COM (CC BY 4.0). DORTHIN GEHEN NUR DIE KOORDINATEN DES ORTES."
             : it.Music ? "ZEIGT, WAS IN WINDOWS LÄUFT, SONST NICHTS. KLICK NEBEN DIE KNÖPFE BEENDET."
+            : it.Lyrics ? (LyricsData.Ready ? "ZEIGT DEN TEXT ZUM LIED, DAS IN WINDOWS LÄUFT. KOMMT ER ZU FRÜH ODER ZU SPÄT, VERSCHIEB IHN." : "WÄHLE RECHTS EINE QUELLE, SONST BLEIBT DAS FELD LEER.")
             : it.Notices ? (Notices.State == Notices.Access.Denied ? "WINDOWS LÄSST SCREENMOON DIE BENACHRICHTIGUNGEN NICHT LESEN. KLICKE RECHTS AUF ZUGRIFF."
                 : Notices.State == Notices.Access.Missing ? "DIESES WINDOWS GIBT BENACHRICHTIGUNGEN NICHT WEITER."
                 : "ZEIGT DIE NEUESTEN BENACHRICHTIGUNGEN VON WINDOWS. SIE BLEIBEN AUF DIESEM PC.")
