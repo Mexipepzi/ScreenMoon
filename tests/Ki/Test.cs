@@ -72,6 +72,7 @@ static class KiTest
             return 0;
         }
         Console.OutputEncoding = Encoding.UTF8;
+        if (args.Length > 0 && args[0] == "-p") return FakeClaude(args);
         exe = Path.GetFullPath(args[0]);
         pictures = Directory.CreateDirectory(args[1]).FullName;
         Application.EnableVisualStyles();
@@ -82,7 +83,7 @@ static class KiTest
         {
             if (only == "serve") { Serve(); return 0; }
             if (only == "ziehen") { Drag(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
-            Texts(); Reading(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Editor(); Drag();
+            Texts(); Reading(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Chatting(); Editor(); Drag();
         }
         catch (Exception e) { bad++; Console.WriteLine("FAIL " + e); }
         foreach (var p in Process.GetProcessesByName("claude")) try { p.Kill(); } catch (Exception) { }
@@ -123,7 +124,7 @@ static class KiTest
                 var st = Field<EditStage>(f, "stage");
                 foreach (var k in new[] { ItemKind.Agents, ItemKind.Notices })
                 {
-                    st.Scene.Items.Add(new SceneItem { Kind = k, Size = 0.03, Back = Color.Black, Wind = real });
+                    st.Scene.Items.Add(new SceneItem { Kind = k, Size = 0.03, Back = Color.Black, Wind = real, Chat = k == ItemKind.Agents && !real ? 1 : 0 });
                     st.Changed();
                     st.Pick(st.Scene.Items.Count - 1);
                     Wait(0.2);
@@ -144,8 +145,10 @@ static class KiTest
         var shaped = new SceneItem { Kind = ItemKind.Notices, Bubbles = true, Clear = 100, Form = SceneItem.Pixels, Grain = 10, Frame = SceneItem.NoFrame };
         var back = SceneItem.Parse(shaped.Line);
         Check(back.Line == shaped.Line && back.Form == shaped.Form && back.Grain == 10 && back.Frame == shaped.Frame && back.Bubbles && back.Clear == 100, "Form, Pixelgröße und Rahmen gespeichert");
+        var talk = SceneItem.Parse(new SceneItem { Kind = ItemKind.Agents, Chat = 3, Frame = SceneItem.NoFrame, Grain = 10, Form = SceneItem.Pixels, Bubbles = true, Clear = 100 }.Line);
+        Check(talk.Chat == 3 && talk.Frame == SceneItem.NoFrame && talk.Grain == 10, "Chatverlauf gespeichert");
         var older = SceneItem.Parse("ki|5000|5000|260|1|FFFFFF|303442|0|1030|1|1|0|0");
-        Check(older.Bubbles && older.Clear == 30 && older.Form == SceneItem.Rounded && older.Grain == 5 && older.Frame == SceneItem.Thin, "Element der vorigen Testfassung gelesen");
+        Check(older.Chat == 0 && older.Bubbles && older.Clear == 30 && older.Form == SceneItem.Rounded && older.Grain == 5 && older.Frame == SceneItem.Thin, "Element der vorigen Testfassung gelesen");
         foreach (bool bubbles in new[] { false, true })
             foreach (bool button in new[] { false, true })
                 Check(Feed.Build(new SceneItem { Kind = ItemKind.Agents, Size = 0.03, Bubbles = bubbles, Range = button }, new Size(1600, 900), new FeedView { Example = true }).Parts.Exists(q => q.Id != null && q.Id.StartsWith("ki-app-")) == button, "Knopf zum Öffnen " + (button ? "an" : "aus") + (bubbles ? ", Chatblasen" : ", Karte"));
@@ -286,6 +289,135 @@ static class KiTest
         File.Copy(Application.ExecutablePath, copy, true);
         ai = Process.Start(new ProcessStartInfo(copy, "-window") { UseShellExecute = false });
         Check(Until(() => AgentWindows.Apps().Exists(a => a.Key == "Claude"), 20), "Fenster von Claude gefunden");
+    }
+
+    // ---------- Chat
+    const string ChatOne = "11111111-2222-3333-4444-555555555555", ChatTwo = "66666666-2222-3333-4444-555555555555", ChatCopy = "99999999-2222-3333-4444-555555555555";
+    static string ChatFolder { get { return Directory.CreateDirectory(Path.Combine(ClaudeCode.Folder, "projects", "C--Projekte-Seite")).FullName; } }
+    static string ChatFile(string id) { return Path.Combine(ChatFolder, id + ".jsonl"); }
+    static int entries;
+    static string Entry(string parent, string type, object content, params object[] more)
+    {
+        var d = Map("type", type, "uuid", "u" + ++entries, "parentUuid", parent, "cwd", Path.GetTempPath(), "message", Map("role", type, "content", content));
+        for (int i = 0; i < more.Length; i += 2) d[(string)more[i]] = more[i + 1];
+        return AgentJson.Write(d) + "\n";
+    }
+    static object[] Says(string text) { return new object[] { Map("type", "text", "text", text) }; }
+
+    // steht für das echte Claude Code: nimmt die Nachricht über die Eingabe und schreibt sie in den Chat
+    static int FakeClaude(string[] args)
+    {
+        string text = new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false)).ReadToEnd();
+        string all = string.Join(" ", args), id = all.Contains("--fork-session") ? ChatCopy : args[2];
+        ClaudeCode.Folder = Environment.GetEnvironmentVariable("KI_TEST_ORDNER");
+        if (id == ChatCopy) File.Copy(ChatFile(args[2]), ChatFile(id), true);
+        if (text == "kaputt") { Console.WriteLine("[" + AgentJson.Write(Map("type", "result", "is_error", true, "result", "Not logged in", "session_id", id)) + "]"); return 1; }
+        entries = Process.GetCurrentProcess().Id * 100;
+        string last = null;
+        foreach (var l in File.ReadAllLines(ChatFile(id))) last = AgentJson.Str(AgentJson.Read(l), "uuid");
+        File.AppendAllText(ChatFile(id), Entry(last, "user", text));
+        System.Threading.Thread.Sleep(2500);
+        File.AppendAllText(ChatFile(id), Entry("u" + entries, "assistant", Says("Angekommen: " + all)));
+        Console.WriteLine(AgentJson.Write(Map("type", "result", "is_error", false, "result", "ok", "session_id", id)));
+        return 0;
+    }
+
+    static void Chatting()
+    {
+        if (Directory.Exists(ChatFolder)) Directory.Delete(ChatFolder, true);
+        string sessions = Directory.CreateDirectory(Path.Combine(ClaudeCode.Folder, "sessions")).FullName;
+        Environment.SetEnvironmentVariable("KI_TEST_ORDNER", ClaudeCode.Folder);
+        Chats.Program = () => Application.ExecutablePath;
+        Notices.Read = () => new List<Notice>();
+
+        // lesen
+        var t = new StringBuilder();
+        t.Append(Entry(null, "user", "alter Zweig"));
+        t.Append(Entry(null, "user", "Bau mir eine Startseite. Umlaute: äöüß 😀"));
+        string root = "u" + entries;
+        t.Append(Entry("u" + entries, "assistant", new object[] { Map("type", "tool_use", "id", "t1", "name", "Bash", "input", Map("command", "geheim")) }));
+        t.Append(Entry("u" + entries, "user", new object[] { Map("type", "tool_result", "tool_use_id", "t1", "content", "Werkzeug") }));
+        t.Append(Entry("u" + entries, "user", "Hinweis des Programms", "isMeta", true));
+        t.Append(Entry("u" + entries, "assistant", Says("## Fertig\nDie **Startseite** steht.")));
+        string parent = "u" + entries;
+        t.Append(Entry(parent, "assistant", Says("Unteragent"), "isSidechain", true));
+        t.Append(Entry(parent, "user", "<command-name>/clear</command-name>"));
+        for (int i = 1; i <= 12; i++) { t.Append(Entry("u" + entries, "user", "Frage " + i)); t.Append(Entry("u" + entries, "assistant", Says("Antwort " + i + ". Das ist ein etwas längerer Satz, damit er im Chat umgebrochen wird."))); }
+        t.Append("{\"type\":\"user\",\"uuid\":\"halb");
+        File.WriteAllText(ChatFile(ChatOne), t.ToString().Replace("{\"type\":\"user\",\"uuid\":\"halb", ""));
+        File.WriteAllText(ChatFile(ChatTwo), t.ToString());
+        var c = Chats.Read(ChatFile(ChatTwo));
+        Check(c.Lines.Count == 26 && c.Lines[0].Mine && c.Lines[0].Text == "Bau mir eine Startseite. Umlaute: äöüß 😀" && !c.Lines[1].Mine && c.Lines[1].Text == "Fertig\nDie Startseite steht." && c.Lines[25].Text.StartsWith("Antwort 12."), "Chat gelesen: nur echte Nachrichten, gültiger Zweig (" + c.Lines.Count + ")");
+        File.WriteAllText(ChatFile(ChatTwo), Entry(null, "user", "Zweiter Chat") + Entry("u" + entries, "assistant", Says("Hier bin ich.")));
+        File.SetLastWriteTime(ChatFile(ChatTwo), DateTime.Now.AddMinutes(-5));
+        File.WriteAllText(Path.Combine(ChatFolder, "agent-abc.jsonl"), t.ToString());
+        var found = Chats.Look();
+        Check(found.Count == 2 && found[0].Id == ChatOne && !found[0].Open && !found[1].Open, "Liste der Chats, der neueste zuerst");
+        File.WriteAllText(Path.Combine(sessions, "1.json"), AgentJson.Write(Map("pid", ai.Id, "sessionId", ChatTwo)));
+        File.WriteAllText(Path.Combine(sessions, "2.json"), AgentJson.Write(Map("pid", 999999, "sessionId", ChatOne)));
+        found = Chats.Look();
+        Check(!found[0].Open && found[1].Open, "offener Chat erkannt, Rest eines beendeten nicht");
+
+        // im Vollbild
+        look = SceneItem.Rounded;
+        bool over = false;
+        Func<string, BlackScreen> start = pass => { var s = Fields(false); s.Items[1].Chat = 2; s.Items[1].Y = 0.62; s.Items.RemoveAt(2); over = false; return new BlackScreen(new Hotkey(), false, false, s, null, true, pass, () => over = true); };
+        var b = start("");
+        Func<TextBox> box = () => Field<TextBox>(Black(b), "entry");
+        Func<ItemPainter.Part> field = () => { foreach (var k in Field<ItemPainter.Block[]>(Field<Stage>(Black(b), "stage"), "blocks")) { var q = k.Parts.Find(x => x.Kind == 'V'); if (q != null) return q; } return null; };
+        Func<string, bool> last = s => { var l = Chats.List(); return l.Count > 0 && l[0].Lines[l[0].Lines.Count - 1].Text.Contains(s); };
+        Until(() => Button(b, Feed.EntryId) != null); Wait(0.5); Shot("chat-1");
+        var v = field();
+        double bottom = v.Value;
+        Check(v.Content > v.H * 1.5 && Math.Abs(bottom - (v.Content - v.H)) < 1, "Verlauf steht unten bei der letzten Nachricht");
+        Move((int)(v.X + v.W / 2), (int)(v.Y + v.H / 2));
+        for (int i = 0; i < 4; i++) { mouse_event(0x800, 0, 0, 120, UIntPtr.Zero); Wait(0.1); }
+        Check(field().Value < bottom - 20 && !over, "Mausrad scrollt nach oben"); Shot("chat-2-gescrollt");
+        for (int i = 0; i < 60; i++) { mouse_event(0x800, 0, 0, 120, UIntPtr.Zero); Wait(0.02); }
+        Check(Until(() => field().Value == 0, 2), "bis zum Anfang, nicht weiter");
+        for (int i = 0; i < 70; i++) { mouse_event(0x800, 0, 0, unchecked((uint)-120), UIntPtr.Zero); Wait(0.02); }
+        Check(Until(() => Math.Abs(field().Value - bottom) < 1, 2), "und wieder ganz nach unten");
+
+        Press(b, Feed.EntryId);
+        Check(Black(b).Typing && box().Focused, "Klick auf das Feld: tippen");
+        SendKeys.SendWait("abc"); Wait(0.2);
+        SendKeys.SendWait("{ESC}"); Wait(0.3);
+        Check(!Black(b).Typing && !over, "Esc schließt nur das Feld");
+        Press(b, Feed.EntryId); Click(20, 20); Wait(0.3);
+        Check(!Black(b).Typing && !over, "Klick daneben auch");
+        Press(b, Feed.EntryId);
+        Check(box().Text == "abc", "Entwurf bleibt");
+        box().Text = "";
+        SendKeys.SendWait("Größer, \"bitte\" & jetzt %{%}PATH{%}".Replace("%{%}", "{%}")); Wait(0.3); Shot("chat-3-tippen");
+        string typed = box().Text;
+        SendKeys.SendWait("{ENTER}"); Wait(0.5);
+        Check(typed.StartsWith("Größer, \"bitte\" & jetzt") && !Black(b).Typing && Until(() => last(typed), 6), "gesendet und im Verlauf: " + typed); Wait(0.3); Shot("chat-4-arbeitet");
+        Check(Button(b, Feed.EntryId).Click == null, "solange Claude arbeitet, keine zweite Nachricht");
+        Check(Until(() => last("Angekommen: -p --resume " + ChatOne + " --output-format json") && Button(b, Feed.EntryId).Click != null, 10) && !over, "Antwort steht im Verlauf"); Wait(0.3); Shot("chat-5-antwort");
+        Press(b, Feed.EntryId); SendKeys.SendWait("kaputt{ENTER}");
+        Check(Until(() => Chats.Problem(Chats.List()[0]).Contains("Not logged in"), 10), "Fehler wird gezeigt"); Wait(0.5); Shot("chat-6-fehler");
+
+        // offener Chat: Fenster oder Kopie
+        Press(b, "ki-chat-weiter");
+        Check(Until(() => Button(b, "ki-chat-kopie") != null, 3) && Button(b, Feed.EntryId) == null, "offener Chat: kein direktes Schreiben"); Wait(0.3); Shot("chat-7-offen");
+        string before = File.ReadAllText(ChatFile(ChatTwo));
+        Press(b, "ki-chat-kopie");
+        Check(Black(b).Typing, "Kopie: tippen"); SendKeys.SendWait("in der Kopie{ENTER}");
+        Check(Until(() => last("--fork-session") && Button(b, Feed.EntryId) != null && Button(b, Feed.EntryId).Click != null, 12) && File.ReadAllText(ChatFile(ChatTwo)) == before, "Kopie beantwortet, Original unberührt"); Wait(0.3); Shot("chat-8-kopie");
+        Check(Field<Stage>(Black(b), "stage").Feed.ChatId == ChatCopy, "weiter in der Kopie");
+        Click(20, 20); Check(Until(() => over, 3), "Klick beendet wie immer");
+
+        // mit Passwort
+        b = start(Password.Make("abcd"));
+        Until(() => Button(b, "ki-zeigen") != null);
+        Check(field() == null && Button(b, Feed.EntryId) == null, "mit Passwort: Chat verborgen"); Shot("chat-9-passwort");
+        Press(b, "ki-zeigen"); SendKeys.SendWait("abcd{ENTER}");
+        Check(Until(() => field() != null, 4) && !over, "Passwort zeigt den Chat");
+        Press(b, Feed.EntryId); Check(Black(b).Typing, "und lässt antworten");
+        SendKeys.SendWait("geheim");
+        typeof(BlackScreen).GetField("openUntil", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(b, DateTime.MinValue);
+        Check(Until(() => !Black(b).Typing && !box().Visible && field() == null, 3), "nach Ablauf wieder verborgen, auch das Getippte"); Shot("chat-10-verborgen");
+        b.Close();
     }
 
     static BlackForm Black(BlackScreen b) { return Field<List<BlackForm>>(b, "forms")[0]; }
@@ -446,6 +578,7 @@ static class KiTest
                 f.Show();
                 var st = Field<EditStage>(f, "stage");
                 st.Pick(1); Wait(0.5); Shot("gestalten-ki-" + l);
+                st.Scene.Items[1].Chat = 1; st.Changed(); st.Pick(1); Wait(0.3); Shot("gestalten-chat-" + l); st.Scene.Items[1].Chat = 0;
                 st.Pick(2); Wait(0.3); Shot("gestalten-meldungen-" + l);
                 if (l != "de") continue;
                 foreach (var i in st.Scene.Items) { i.Bubbles = !i.Bubbles; i.Range = false; }

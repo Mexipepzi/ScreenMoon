@@ -52,6 +52,7 @@ static class AgentJson
 {
     static JavaScriptSerializer Serializer { get { return new JavaScriptSerializer { MaxJsonLength = 32 * 1024 * 1024, RecursionLimit = 200 }; } }
     public static Dictionary<string, object> Read(string json) { return Serializer.DeserializeObject(json) as Dictionary<string, object>; }
+    public static object Any(string json) { return Serializer.DeserializeObject(json); }
     public static string Write(object value) { return Serializer.Serialize(value); }
     public static string Str(Dictionary<string, object> d, string key) { object v; return d != null && d.TryGetValue(key, out v) && v is string ? (string)v : ""; }
     public static Dictionary<string, object> Map(Dictionary<string, object> d, string key) { object v; return d != null && d.TryGetValue(key, out v) ? v as Dictionary<string, object> : null; }
@@ -217,9 +218,17 @@ static class AgentHook
     [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
 
     // Wer diesen Prozess gestartet hat, bis hinauf zum Terminal oder zur App
-    internal static List<int> Parents()
+    static List<int> Parents()
     {
-        var found = new List<int>();
+        var all = Parents(Process.GetCurrentProcess().Id);
+        all.RemoveAt(0);
+        return all;
+    }
+
+    // der Prozess selbst und alle darüber
+    internal static List<int> Parents(int from)
+    {
+        var found = new List<int> { from };
         var parent = new Dictionary<uint, PROCESSENTRY32>();
         IntPtr shot = CreateToolhelp32Snapshot(2, 0);
         if (shot == new IntPtr(-1)) return found;
@@ -230,7 +239,7 @@ static class AgentHook
         }
         finally { CloseHandle(shot); }
         PROCESSENTRY32 now;
-        uint id = (uint)Process.GetCurrentProcess().Id;
+        uint id = (uint)from;
         while (found.Count < 20 && parent.TryGetValue(id, out now) && parent.TryGetValue(now.Parent, out now) && now.Id != id && !found.Contains((int)now.Id))
         {
             if (string.Equals(now.File, "explorer.exe", StringComparison.OrdinalIgnoreCase)) break;
@@ -397,7 +406,7 @@ static class Agents
         return card.Questions.Count > 0;
     }
 
-    static string Folder(string path)
+    internal static string Folder(string path)
     {
         string p = path.TrimEnd('\\', '/');
         return p.Substring(p.LastIndexOfAny(new[] { '\\', '/' }) + 1);
@@ -687,15 +696,16 @@ static class AgentWindows
     }
 
     // Fenster, in dem diese Rückfrage steht
-    public static IntPtr For(AgentCard card)
+    public static IntPtr For(AgentCard card) { return For(card.Parents, card.Project); }
+    public static IntPtr For(int[] parents, string project)
     {
         var windows = Now();
-        foreach (int id in card.Parents)
+        foreach (int id in parents)
         {
             var mine = windows.FindAll(w => w.Process == id);
             if (mine.Count == 0) continue;
             // mehrere Fenster desselben Programms: das mit dem Ordnernamen im Titel
-            return (mine.Find(w => card.Project.Length > 0 && w.Title.IndexOf(card.Project, StringComparison.OrdinalIgnoreCase) >= 0) ?? mine[0]).Handle;
+            return (mine.Find(w => project.Length > 0 && w.Title.IndexOf(project, StringComparison.OrdinalIgnoreCase) >= 0) ?? mine[0]).Handle;
         }
         return IntPtr.Zero;
     }

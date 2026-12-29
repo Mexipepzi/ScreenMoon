@@ -1,0 +1,308 @@
+﻿// Chats von Claude Code auf diesem PC: lesen, was Claude Code selbst unter .claude/projects ablegt, und mit "claude -p --resume" antworten.
+// Copyright (C) 2026 Mexipepzi and contributors
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Eine Nachricht geht nur so hinaus, wie Claude Code es vorsieht: als echte Nachricht über das Programm selbst. Über einen Hook ginge es auch,
+// dort steht für Claude aber ausdrücklich dabei, dass der Text nicht vom Benutzer kommt.
+// Ist der Chat noch in einem Terminal offen, schreiben sonst zwei Programme in dieselbe Datei und Nachrichten gehen verloren. Dann gibt es nur
+// das Fenster selbst oder eine Kopie des Chats.
+// Der Aufbau der Dateien ist nicht zugesichert: Was sich nicht lesen lässt, fehlt einfach.
+
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+
+namespace ScreenMoon
+{
+
+class ChatLine { public bool Mine; public string Text = ""; }
+
+class Chat
+{
+    public string Id = "", Folder = "", Project = "";
+    public DateTime Changed;
+    public List<ChatLine> Lines = new List<ChatLine>();
+    public string Stamp = "";               // ändert sich mit dem Inhalt
+    public bool Open;                       // läuft noch in einem Terminal oder einer App, oder wir wissen es nicht
+    public int[] Parents = new int[0];      // Programme, in denen er läuft
+}
+
+static class Chats
+{
+    const int Most = 6, Tail = 1024 * 1024, MostLines = 60, Every = 1500;
+
+    static readonly object gate = new object();
+    static List<Chat> all = new List<Chat>();
+    static readonly Dictionary<string, Chat> known = new Dictionary<string, Chat>();        // nach Datei, damit nur Neues gelesen wird
+    static readonly HashSet<string> working = new HashSet<string>();
+    static readonly Dictionary<string, string> problems = new Dictionary<string, string>(), copies = new Dictionary<string, string>();
+    static bool busy;
+    static int next = Environment.TickCount;
+    internal static Func<string> Program = Find;        // austauschbar für Tests
+
+    // die neuesten Chats, der neueste zuerst; lädt still nach
+    public static List<Chat> List()
+    {
+        lock (gate)
+        {
+            if (!busy && unchecked(Environment.TickCount - next) >= 0)
+            {
+                busy = true;
+                ThreadPool.QueueUserWorkItem(delegate
+                {
+                    List<Chat> found = null;
+                    try { found = Look(); } catch (Exception) { }
+                    lock (gate) { if (found != null) all = found; busy = false; next = unchecked(Environment.TickCount + Every); }
+                });
+            }
+            return all;
+        }
+    }
+
+    public static bool Working(Chat c) { lock (gate) return working.Contains(c.Id); }
+    public static string Problem(Chat c) { lock (gate) { string s; return problems.TryGetValue(c.Id, out s) ? s : ""; } }
+    // Nach "Als Kopie antworten" geht es in der Kopie weiter
+    public static string Follow(string id) { lock (gate) { string s; return id != null && copies.TryGetValue(id, out s) ? s : id; } }
+
+    // ---------- Lesen
+    internal static List<Chat> Look()
+    {
+        var list = new List<Chat>();
+        var root = new DirectoryInfo(Path.Combine(ClaudeCode.Folder, "projects"));
+        if (!root.Exists) return list;
+        var files = new List<FileInfo>();
+        foreach (var d in root.GetDirectories())
+            try { foreach (var f in d.GetFiles("*.jsonl")) { Guid g; if (Guid.TryParseExact(Path.GetFileNameWithoutExtension(f.Name), "D", out g)) files.Add(f); } }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        files.Sort((a, b) => b.LastWriteTimeUtc.CompareTo(a.LastWriteTimeUtc));
+        var running = Running();
+        foreach (var f in files)
+        {
+            if (list.Count == Most) break;
+            string stamp = f.Length + "/" + f.LastWriteTimeUtc.Ticks;
+            Chat old, c;
+            lock (gate) known.TryGetValue(f.FullName, out old);
+            if (old != null && old.Stamp == stamp) c = old;
+            else
+            {
+                try { c = Read(f.FullName); }
+                catch (Exception) { continue; }
+                c.Id = Path.GetFileNameWithoutExtension(f.Name);
+                c.Stamp = stamp;
+            }
+            // jedes Mal ein neues Objekt, das alte wird vielleicht gerade gezeichnet
+            int id = 0;
+            bool open = running == null || running.TryGetValue(c.Id, out id);
+            c = new Chat { Id = c.Id, Folder = c.Folder, Project = c.Project, Lines = c.Lines, Stamp = stamp, Changed = f.LastWriteTime, Open = open, Parents = id == 0 ? new int[0] : AgentHook.Parents(id).ToArray() };
+            lock (gate) known[f.FullName] = c;
+            if (c.Lines.Count > 0) list.Add(c);
+        }
+        return list;
+    }
+
+    // Chats, die gerade in einem Programm offen sind, mit dessen Nummer. null = lässt sich nicht feststellen
+    static Dictionary<string, int> Running()
+    {
+        string folder = Path.Combine(ClaudeCode.Folder, "sessions");
+        if (!Directory.Exists(folder)) return null;
+        var found = new Dictionary<string, int>();
+        foreach (var f in Directory.GetFiles(folder, "*.json"))
+        {
+            Dictionary<string, object> d;
+            int pid;
+            try { d = AgentJson.Read(Text(f, int.MaxValue)); pid = Convert.ToInt32(d["pid"]); }
+            catch (Exception) { return null; }          // wird gerade geschrieben oder sieht anders aus als erwartet
+            // liegt noch da, wenn das Programm abgestürzt ist
+            try { using (var p = Process.GetProcessById(pid)) if (!Regex.IsMatch(p.ProcessName, "claude|node|bun", RegexOptions.IgnoreCase)) continue; }
+            catch (ArgumentException) { continue; }
+            catch (InvalidOperationException) { continue; }
+            found[AgentJson.Str(d, "sessionId")] = pid;
+        }
+        return found;
+    }
+
+    static string Text(string file, int most)
+    {
+        using (var s = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+        {
+            bool cut = s.Length > most;
+            if (cut) s.Seek(-most, SeekOrigin.End);
+            using (var r = new StreamReader(s, Encoding.UTF8))
+            {
+                if (cut) r.ReadLine();          // angeschnittene Zeile
+                return r.ReadToEnd();
+            }
+        }
+    }
+
+    internal static Chat Read(string file)
+    {
+        var chat = new Chat();
+        var entries = new Dictionary<string, Dictionary<string, object>>();
+        string last = null;
+        foreach (var raw in Text(file, Tail).Split('\n'))
+        {
+            if (raw.IndexOf("\"uuid\"", StringComparison.Ordinal) < 0) continue;
+            Dictionary<string, object> d;
+            try { d = AgentJson.Read(raw); } catch (Exception) { continue; }        // letzte Zeile, die gerade geschrieben wird
+            string id = AgentJson.Str(d, "uuid"), kind = AgentJson.Str(d, "type");
+            if (id.Length == 0 || Yes(d, "isSidechain")) continue;
+            entries[id] = d;
+            if (AgentJson.Str(d, "cwd").Length > 0) chat.Folder = AgentJson.Str(d, "cwd");
+            if (kind == "user" || kind == "assistant") last = id;
+        }
+        chat.Project = Agents.Folder(chat.Folder);
+        // Nach einem Zurückspulen stehen alte Zweige noch in der Datei. Es gilt der Weg vom Ende nach oben.
+        var seen = new HashSet<string>();
+        while (last != null && last.Length > 0 && chat.Lines.Count < MostLines && seen.Add(last))
+        {
+            Dictionary<string, object> d;
+            if (!entries.TryGetValue(last, out d)) break;
+            var line = Line(d);
+            if (line != null) chat.Lines.Add(line);
+            last = AgentJson.Str(d, "parentUuid");
+            if (last.Length == 0) last = AgentJson.Str(d, "logicalParentUuid");
+        }
+        chat.Lines.Reverse();
+        return chat;
+    }
+
+    static bool Yes(Dictionary<string, object> d, string key) { object v; return d.TryGetValue(key, out v) && v is bool && (bool)v; }
+
+    // null = nichts zum Lesen: Werkzeuge, Hinweise des Programms
+    static ChatLine Line(Dictionary<string, object> d)
+    {
+        string kind = AgentJson.Str(d, "type");
+        bool mine = kind == "user";
+        if ((!mine && kind != "assistant") || Yes(d, "isMeta") || Yes(d, "isCompactSummary") || Yes(d, "isVisibleInTranscriptOnly")) return null;
+        string origin = AgentJson.Str(AgentJson.Map(d, "origin"), "kind");
+        if (mine && origin.Length > 0 && origin != "human") return null;
+        var m = AgentJson.Map(d, "message");
+        string text = AgentJson.Str(m, "content");
+        foreach (var b in AgentJson.List(m, "content"))
+        {
+            var block = b as Dictionary<string, object>;
+            if (AgentJson.Str(block, "type") == "text") text += (text.Length > 0 ? "\n" : "") + AgentJson.Str(block, "text");
+        }
+        if (mine)
+        {
+            text = Regex.Replace(text, @"<system-reminder>.*?</system-reminder>", "", RegexOptions.Singleline).Trim();
+            if (text.StartsWith("[Request interrupted") || Regex.IsMatch(text, @"\A<(command-|local-command|bash-|task-notification)")) return null;
+        }
+        else
+        {
+            if (text == "No response requested.") return null;
+            // die häufigsten Auszeichnungen weg, der Rest bleibt, wie er ist
+            text = Regex.Replace(text, @"\*\*(.+?)\*\*", "$1");
+            text = Regex.Replace(text, @"^#{1,6} +", "", RegexOptions.Multiline);
+        }
+        text = Agents.Clean(text, false);
+        return text.Length == 0 ? null : new ChatLine { Mine = mine, Text = text };
+    }
+
+    // ---------- Antworten
+    // Nur feste Orte und der Suchpfad. WindowsApps nicht: Dort heißt die Claude-App genauso.
+    static string Find()
+    {
+        Func<Environment.SpecialFolder, string, string> at = (f, rest) => Path.Combine(Environment.GetFolderPath(f), rest);
+        var places = new List<string> { at(Environment.SpecialFolder.UserProfile, @".local\bin"), at(Environment.SpecialFolder.ApplicationData, "npm"), at(Environment.SpecialFolder.LocalApplicationData, @"Microsoft\WinGet\Links") };
+        places.AddRange((Environment.GetEnvironmentVariable("PATH") ?? "").Split(';'));
+        foreach (var p in places)
+            try
+            {
+                string folder = p.Trim().Trim('"');
+                if (folder.Length < 3 || folder[1] != ':' || folder.IndexOf("WindowsApps", StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                foreach (var name in new[] { "claude.exe", "claude.cmd" }) if (File.Exists(Path.Combine(folder, name))) return Path.Combine(folder, name);
+            }
+            catch (ArgumentException) { }
+        return null;
+    }
+
+    // copy = die Nachricht geht in eine Kopie des Chats, das Original bleibt unberührt
+    public static void Send(Chat chat, string text, bool copy)
+    {
+        Guid id;
+        text = text.Trim();
+        if (text.Length == 0 || !Guid.TryParseExact(chat.Id, "D", out id)) return;
+        lock (gate) { if (!working.Add(chat.Id)) return; problems.Remove(chat.Id); }
+        new Thread(() =>
+        {
+            string problem;
+            try { problem = Run(chat, text, copy); }
+            catch (Exception e) { problem = e.Message; }
+            lock (gate)
+            {
+                working.Remove(chat.Id);
+                if (problem != null) problems[Follow(chat.Id)] = Agents.Clean(problem, false);
+                next = Environment.TickCount;
+            }
+        }) { IsBackground = true }.Start();
+    }
+
+    // null = angekommen
+    static string Run(Chat chat, string text, bool copy)
+    {
+        // Seit dem letzten Nachsehen wieder geöffnet?
+        if (!copy) { var now = Running(); if (now == null || now.ContainsKey(chat.Id)) return Lang.T("Dieser Chat ist auf dem PC noch offen."); }
+        string program = Program();
+        if (program == null) return Lang.T("Claude Code wurde auf diesem PC nicht gefunden.");
+        var start = new ProcessStartInfo(program, "-p --resume " + chat.Id + (copy ? " --fork-session" : "") + " --output-format json")
+        {
+            UseShellExecute = false, CreateNoWindow = true, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true,
+            StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8,
+            WorkingDirectory = Directory.Exists(chat.Folder) ? chat.Folder : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
+        };
+        using (var p = Process.Start(start))
+        {
+            string wrong = "";
+            var side = new Thread(() => { try { wrong = p.StandardError.ReadToEnd(); } catch (Exception) { } }) { IsBackground = true };
+            side.Start();
+            // Der Text geht über die Eingabe, nie über die Befehlszeile
+            var bytes = new UTF8Encoding(false).GetBytes(text);
+            p.StandardInput.BaseStream.Write(bytes, 0, bytes.Length);
+            p.StandardInput.Close();
+            string said = p.StandardOutput.ReadToEnd();
+            p.WaitForExit();
+            side.Join(1000);
+            Dictionary<string, object> result = null;
+            try
+            {
+                object o = AgentJson.Any(said);
+                var many = o as object[];
+                result = (many == null ? o : many[many.Length - 1]) as Dictionary<string, object>;
+            }
+            catch (Exception) { }
+            string fresh = AgentJson.Str(result, "session_id");
+            if (copy && fresh.Length > 0) lock (gate) copies[chat.Id] = fresh;
+            if (p.ExitCode == 0 && result != null && !Yes(result, "is_error")) return null;
+            string why = AgentJson.Str(result, "result");
+            if (why.Length == 0) why = wrong.Trim().Length > 0 ? wrong.Trim() : said.Trim();
+            return Lang.T("Nicht gesendet: {0}", why.Length > 200 ? why.Substring(0, 200) + " …" : why);
+        }
+    }
+
+    // ---------- Beispiel für die Vorschau
+    public static List<Chat> Example()
+    {
+        return new List<Chat>
+        {
+            new Chat
+            {
+                Id = "beispiel", Project = Lang.T("mein-projekt"), Changed = DateTime.Now, Stamp = "beispiel",
+                Lines =
+                {
+                    new ChatLine { Mine = true, Text = Lang.T("Kannst du den Knopf blau machen?") },
+                    new ChatLine { Text = Lang.T("Erledigt, der Knopf ist jetzt blau. Soll ich die Schrift auch anpassen?") },
+                    new ChatLine { Mine = true, Text = Lang.T("Ja, bitte etwas größer.") }
+                }
+            }
+        };
+    }
+}
+
+}

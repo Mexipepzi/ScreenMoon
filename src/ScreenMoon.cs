@@ -4528,6 +4528,90 @@ AUCUN
 NINGUNO
 YOK
 BRAK
+CHATVERLAUF
+CHAT HISTORY
+DISCUSSION
+CHAT
+SOHBET
+CZAT
+Noch kein Chat mit Claude Code auf diesem PC
+No chat with Claude Code on this PC yet
+Pas encore de discussion avec Claude Code sur ce PC
+Aún no hay chats con Claude Code en este PC
+Bu bilgisayarda henüz Claude Code sohbeti yok
+Na tym komputerze nie ma jeszcze czatu z Claude Code
+Claude arbeitet …
+Claude is working …
+Claude travaille …
+Claude está trabajando …
+Claude çalışıyor …
+Claude pracuje …
+Nachricht an Claude …
+Message to Claude …
+Message à Claude …
+Mensaje a Claude …
+Claude'a mesaj …
+Wiadomość do Claude …
+Dieser Chat ist auf dem PC noch offen.
+This chat is still open on the PC.
+Cette discussion est encore ouverte sur le PC.
+Este chat sigue abierto en el PC.
+Bu sohbet bilgisayarda hâlâ açık.
+Ten czat jest jeszcze otwarty na komputerze.
+Im Fenster antworten
+Reply in the window
+Répondre dans la fenêtre
+Responder en la ventana
+Pencerede yanıtla
+Odpowiedz w oknie
+Als Kopie antworten
+Reply in a copy
+Répondre dans une copie
+Responder en una copia
+Kopyada yanıtla
+Odpowiedz w kopii
+Nächster Chat
+Next chat
+Discussion suivante
+Siguiente chat
+Sonraki sohbet
+Następny czat
+Claude Code wurde auf diesem PC nicht gefunden.
+Claude Code was not found on this PC.
+Claude Code est introuvable sur ce PC.
+No se encontró Claude Code en este PC.
+Claude Code bu bilgisayarda bulunamadı.
+Nie znaleziono Claude Code na tym komputerze.
+Nicht gesendet: {0}
+Not sent: {0}
+Non envoyé : {0}
+No enviado: {0}
+Gönderilmedi: {0}
+Nie wysłano: {0}
+Kannst du den Knopf blau machen?
+Can you make the button blue?
+Peux-tu mettre le bouton en bleu ?
+¿Puedes poner el botón azul?
+Düğmeyi mavi yapabilir misin?
+Możesz zrobić niebieski przycisk?
+Erledigt, der Knopf ist jetzt blau. Soll ich die Schrift auch anpassen?
+Done, the button is blue now. Should I adjust the font too?
+C'est fait, le bouton est bleu. J'adapte aussi la police ?
+Listo, el botón ya es azul. ¿Ajusto también la letra?
+Tamam, düğme artık mavi. Yazı tipini de ayarlayayım mı?
+Gotowe, przycisk jest niebieski. Dostosować też czcionkę?
+Ja, bitte etwas größer.
+Yes, a bit bigger please.
+Oui, un peu plus grande.
+Sí, un poco más grande.
+Evet, biraz daha büyük lütfen.
+Tak, trochę większą.
+Enter sendet, Esc bricht ab.
+Enter sends, Esc cancels.
+Entrée envoie, Échap annule.
+Intro envía, Esc cancela.
+Enter gönderir, Esc iptal eder.
+Enter wysyła, Esc anuluje.
 DURCHSICHTIG
 TRANSPARENT
 TRANSPARENT
@@ -4576,12 +4660,12 @@ MONTRE LES DERNIÈRES NOTIFICATIONS DE WINDOWS. ELLES RESTENT SUR CE PC.
 MUESTRA LAS ÚLTIMAS NOTIFICACIONES DE WINDOWS. SE QUEDAN EN ESTE PC.
 WINDOWS'UN SON BİLDİRİMLERİNİ GÖSTERİR. BU BİLGİSAYARDA KALIRLAR.
 POKAZUJE NAJNOWSZE POWIADOMIENIA WINDOWS. ZOSTAJĄ NA TYM KOMPUTERZE.
-CLAUDE CODE FRAGT HIER NACH. AUF WUNSCH MIT KNOPF FÜR CLAUDE, CHATGPT UND ANDERE.
-CLAUDE CODE ASKS HERE. OPTIONAL BUTTON FOR CLAUDE, CHATGPT AND OTHERS.
-CLAUDE CODE DEMANDE ICI. BOUTON FACULTATIF POUR CLAUDE, CHATGPT ET D'AUTRES.
-CLAUDE CODE PREGUNTA AQUÍ. BOTÓN OPCIONAL PARA CLAUDE, CHATGPT Y OTROS.
-CLAUDE CODE BURADA SORAR. İSTERSEN CLAUDE, CHATGPT VE DİĞERLERİ İÇİN DÜĞME.
-CLAUDE CODE PYTA TUTAJ. OPCJONALNY PRZYCISK DLA CLAUDE, CHATGPT I INNYCH.
+FRAGEN UND CHATS VON CLAUDE CODE. IM CHAT SCROLLST DU MIT DEM MAUSRAD.
+QUESTIONS AND CHATS OF CLAUDE CODE. SCROLL THE CHAT WITH THE MOUSE WHEEL.
+QUESTIONS ET DISCUSSIONS DE CLAUDE CODE. FAIS DÉFILER AVEC LA MOLETTE.
+PREGUNTAS Y CHATS DE CLAUDE CODE. DESPLÁZATE CON LA RUEDA DEL RATÓN.
+CLAUDE CODE SORULARI VE SOHBETLERİ. SOHBETİ FARE TEKERİYLE KAYDIR.
+PYTANIA I CZATY CLAUDE CODE. CZAT PRZEWIJASZ KÓŁKIEM MYSZY.
 VERBUNDEN. GILT FÜR CLAUDE CODE AUF DIESEM PC, AUCH IN DER CLAUDE-APP.
 CONNECTED. APPLIES TO CLAUDE CODE ON THIS PC, ALSO IN THE CLAUDE APP.
 CONNECTÉ. VAUT POUR CLAUDE CODE SUR CE PC, AUSSI DANS L'APP CLAUDE.
@@ -6366,6 +6450,77 @@ class BlackForm : Form
 
     public void ForgetMouse() { first = null; }
 
+    // ---------- Nachricht an die KI tippen: ein echtes Textfeld genau über dem gezeichneten
+    TextBox entry;
+    Action<string> send;
+    public Action EntryUsed;
+    public bool Typing { get { return entry != null && entry.Visible; } }
+
+    public void ShowEntry(Chat chat, Action<string> send)
+    {
+        this.send = send;
+        // ab jetzt bleibt dieser Chat stehen, auch wenn ein anderer neuer wird
+        Feed.ChatId = Feed.Writing = chat.Id;
+        stage.Again();
+        if (entry == null)
+        {
+            entry = new TextBox { BorderStyle = BorderStyle.None, MaxLength = 8000, Visible = false, AccessibleName = Lang.T("Nachricht an Claude …") };
+            Controls.Add(entry);
+        }
+        // Ein Entwurf gehört zu seinem Chat
+        if (entry.Tag as string != chat.Id) entry.Text = "";
+        entry.Tag = chat.Id;
+        entry.Visible = true;
+        if (!PlaceEntry()) return;
+        entry.BringToFront();
+        entry.Focus();
+        entry.Select(entry.Text.Length, 0);
+    }
+
+    // Das Feld wandert mit, wenn darüber eine Rückfrage dazukommt. false = es ist nicht mehr da
+    public bool PlaceEntry()
+    {
+        SceneItem it;
+        var p = stage.Find(ScreenMoon.Feed.EntryId, out it);
+        if (p == null) { HideEntry(); return false; }
+        var font = ItemPainter.Get(it.SmallFont, p.Em);
+        if (entry.Font.Size != font.Size || entry.Font.Name != font.Name) entry.Font = (Font)font.Clone();       // die gemerkten Schriften werden irgendwann freigegeben
+        entry.BackColor = ScreenMoon.Feed.EntryColor(it);
+        entry.ForeColor = it.Fore;
+        var r = new Rectangle((int)(p.X + p.Em), (int)(p.Y + (p.H - entry.Height) / 2), Math.Max(40, (int)(p.W - 2 * p.Em)), entry.Height);
+        if (entry.Bounds != r) entry.Bounds = r;
+        return true;
+    }
+
+    // Der Entwurf bleibt stehen, bis er gesendet ist
+    public void HideEntry()
+    {
+        if (!Typing) return;
+        ActiveControl = null;
+        entry.Visible = false;
+        Feed.Writing = null;
+        stage.Again();
+        ForgetMouse();
+        Focus();
+    }
+
+    void SendEntry()
+    {
+        string text = entry.Text;
+        if (text.Trim().Length == 0) return;
+        entry.Text = "";
+        HideEntry();
+        Feed.Scroll = 0;
+        send(text);
+        stage.Again();
+    }
+
+    protected override void OnMouseWheel(MouseEventArgs e)
+    {
+        base.OnMouseWheel(e);
+        if (stage != null && stage.Wheel(PointToClient(Cursor.Position), e.Delta)) PointerMoved();
+    }
+
     // Die Taste, mit der das Feld aufging, zählt schon als erstes Zeichen
     protected override void OnKeyPress(KeyPressEventArgs e)
     {
@@ -6428,6 +6583,13 @@ class BlackForm : Form
     {
         // Lautstärke und Musiktasten der Tastatur wirken wie sonst
         if ((keyData & Keys.KeyCode) >= Keys.VolumeMute && (keyData & Keys.KeyCode) <= Keys.MediaPlayPause) return base.ProcessCmdKey(ref msg, keyData);
+        if (Typing)
+        {
+            if (keyData == Keys.Escape) HideEntry();
+            else if (keyData == Keys.Enter) SendEntry();
+            else if (keyData != (Keys.Alt | Keys.F4) && keyData != Keys.Tab) { if (EntryUsed != null) EntryUsed(); return base.ProcessCmdKey(ref msg, keyData); }
+            return true;
+        }
         if (Ask != null)
         {
             if (Asking && keyData == Keys.Escape) { HidePanel(); return true; }
@@ -6452,10 +6614,15 @@ class BlackForm : Form
         base.OnMouseDown(e);
         pressed = pointer && stage != null ? stage.ButtonAt(e.Location) : null;
         mouse = pressed == null;
+        // beim Tippen schließt ein Klick daneben erst nur das Textfeld
+        aside = mouse && Typing;
+        if (Typing) HideEntry();
     }
+    bool aside;
     protected override void OnMouseUp(MouseEventArgs e)
     {
         base.OnMouseUp(e);
+        if (aside) { aside = mouse = false; return; }
         if (mouse) { Back(true); return; }
         var b = pressed == null ? null : stage.ButtonAt(e.Location);
         if (b != null && b.Id == pressed.Id && b.Click != null && e.Button == MouseButtons.Left) { if (b.Guarded) Guard(b.Click); else b.Click(); }
@@ -6672,7 +6839,7 @@ class BlackScreen
             if (Locked) f.Ask = () => { if (Locked) AskPassword(null); else Leave(false); };
             f.Buttons = () => guest != null || pointer.Enabled || forms.Exists(o => o.HasButtons);
             f.Guard = Guard;
-            if (f.Feed != null) { f.Feed.Private = () => Locked; f.Feed.Open = OpenGuest; }
+            if (f.Feed != null) { f.Feed.Private = () => Locked; f.Feed.Open = OpenGuest; f.Feed.Write = (chat, copy) => { f.Activate(); f.ShowEntry(chat, text => Chats.Send(chat, text, copy)); }; f.EntryUsed = PointerMoved; }
             f.PointerMoved = PointerMoved;
             f.FormClosing += (s, e) => { if (!closed && e.CloseReason != CloseReason.WindowsShutDown) { e.Cancel = true; Leave(false); } };
             forms.Add(f);
@@ -6690,6 +6857,11 @@ class BlackScreen
     void Front()
     {
         var now = Foreground();
+        foreach (var f in forms)
+        {
+            if (!f.Typing) continue;
+            if (Locked || DimmerContext.IdleSeconds() >= (pass.Length > 0 ? OpenSeconds : 300)) f.HideEntry(); else f.PlaceEntry();
+        }
         if (guest != null)
         {
             int still = DimmerContext.IdleSeconds();
@@ -6729,6 +6901,7 @@ class BlackScreen
     {
         if (leaving || window == IntPtr.Zero) return;
         CloseGuest();
+        foreach (var f in forms) f.HideEntry();
         guest = new GuestWindow(window, Screen.FromHandle(forms[0].Handle).WorkingArea);
         Focus(window);
         forms[0].ShowHint(new[] { Lang.T("KLICK DANEBEN: ZURÜCK ZUM BILDSCHIRMSCHONER") });
@@ -10273,6 +10446,7 @@ class SceneItem
     public bool Bubbles;                    // KI und Meldungen: Chatblasen statt Karte
     public int Clear;                       // dort: wie durchsichtig der Hintergrund ist, 0 bis 100 Prozent
     public const int Rounded = 0, Box = 1, Pixels = 2, Thin = 0, Strong = 1, NoFrame = 2;
+    public int Chat;                        // KI: Verlauf zeigen, 0 = aus, 1 bis 3 = klein, mittel, groß
     public int Form, Frame, Grain = 5;      // dort: Form und Rahmen der Flächen; Grain = Rundung oder Pixelgröße, 1 bis 10
 
     public const double MinSize = 0.015, MaxSize = 0.6;
@@ -10285,7 +10459,7 @@ class SceneItem
             var f = new List<string>
             {
                 Names[(int)Kind], Whole(X), Whole(Y), Whole(Size), ItemPainter.FontKey(Font) + (Font2 < 0 ? "" : ";" + ItemPainter.FontKey(Font2)), Scene.Hex(Fore), Scene.Hex(Back), b(ShowPlace),
-                Agents || Notices ? (Clear + (Bubbles ? 1000 : 0) + Form * 10000 + Grain * 100000 + Frame * 10000000).ToString() : b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : b(Icon), Clock ? Date.ToString() : b(Words), b(Range), b(Wind)
+                Agents || Notices ? (Clear + (Bubbles ? 1000 : 0) + Form * 10000 + Grain * 100000 + Frame * 10000000 + Chat * 100000000).ToString() : b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : b(Icon), Clock ? Date.ToString() : b(Words), b(Range), b(Wind)
             };
             if (Place != null) f.AddRange(new[] { Uri.EscapeDataString(Place.Name), Place.Num(Place.Lat), Place.Num(Place.Lon), Uri.EscapeDataString(Place.Zone) });
             return string.Join("|", f.ToArray());
@@ -10319,7 +10493,8 @@ class SceneItem
             i.Form = (int)Within(look / 10000 % 10, 0, 2);
             int grain = look / 100000 % 100;
             if (grain > 0) i.Grain = Math.Min(grain, 10);
-            i.Frame = (int)Within(look / 10000000, 0, 2);
+            i.Frame = (int)Within(look / 10000000 % 10, 0, 2);
+            if (i.Agents) i.Chat = (int)Within(look / 100000000, 0, 3);
         }
         i.Range = f[11] == "1";
         i.Wind = f[12] == "1";
@@ -10697,7 +10872,7 @@ static class ItemPainter
     static readonly Dictionary<int, Font> fonts = new Dictionary<int, Font>();
     internal static readonly StringFormat Tight = MakeFormat();
 
-    public class Part { public char Kind; public string Text; public float X, Y, W, Em; public int Font; public double Value; public string Id; public float H; public Action Click; public bool Guarded; public string Note = ""; }       // Id = Knopf mit der Fläche W x H, Click = null: gerade gesperrt, Guarded = fragt zuerst nach dem Passwort       // T = Text, D = Ziffern, I = Wettersymbol, bei Musik: M = Text am Stück, C = Cover, B = Fortschritt, K = Knopf mit Symbol
+    public class Part { public char Kind; public string Text; public float X, Y, W, Em; public int Font; public double Value; public string Id; public float H; public Action Click; public bool Guarded; public string Note = ""; public List<Part> Inside; public float Content; }       // Id = Knopf mit der Fläche W x H, Click = null: gerade gesperrt, Guarded = fragt zuerst nach dem Passwort       // T = Text, D = Ziffern, I = Wettersymbol, bei Musik: M = Text am Stück, C = Cover, B = Fortschritt, K = Knopf mit Symbol
     public class Block { public readonly List<Part> Parts = new List<Part>(); public RectangleF Box; public string Key = ""; public NowPlaying Music; }
 
     static StringFormat MakeFormat()
@@ -11587,6 +11762,34 @@ class Stage : Control
         if (blocks == null) return null;
         for (int i = blocks.Length - 1; i >= 0; i--) { var b = ItemPainter.ButtonAt(blocks[i], p); if (b != null) return b; }
         return null;
+    }
+
+    // Fläche eines Knopfes und das Element, zu dem er gehört
+    public ItemPainter.Part Find(string id, out SceneItem item)
+    {
+        item = null;
+        for (int i = 0; blocks != null && i < blocks.Length && i < scene.Items.Count; i++)
+        {
+            var p = blocks[i].Parts.Find(q => q.Id == id);
+            if (p != null) { item = scene.Items[i]; return p; }
+        }
+        return null;
+    }
+
+    public void Again() { Step(); }
+
+    // Mausrad über einem Chatverlauf; false = dort ist keiner
+    public bool Wheel(Point at, int delta)
+    {
+        foreach (var k in blocks ?? new ItemPainter.Block[0])
+        {
+            var p = k.Parts.Find(q => q.Kind == 'V' && new RectangleF(q.X, q.Y, q.W, q.H).Contains(at));
+            if (p == null) continue;
+            Feed.Scroll += delta / 120f * p.Em * 2.4f;
+            Step();
+            return true;
+        }
+        return false;
     }
 
     public void Hover(Point? p)
@@ -13056,7 +13259,7 @@ class SceneForm : TermForm
             Add(new SceneItem { Kind = ItemKind.Notices, X = 0.5, Y = FreeY(), Size = 0.026, Font = 1, Precision = 3, Back = Glass, Clear = 30 });
             AskNotices();
         });
-        entry("KI", () => Add(new SceneItem { Kind = ItemKind.Agents, X = 0.5, Y = FreeY(), Size = 0.026, Font = 1, Back = Glass, Clear = 30, Bubbles = true, Range = false }));
+        entry("KI", () => Add(new SceneItem { Kind = ItemKind.Agents, X = 0.5, Y = FreeY(), Size = 0.026, Font = 1, Back = Glass, Clear = 30, Bubbles = true, Range = false, Chat = 1 }));
         menu.Style();
         add.Click += (s, e) => menu.Show(add, new Point(0, -menu.PreferredSize.Height));
         Disposed += delegate { menu.Dispose(); };
@@ -13311,9 +13514,11 @@ class SceneForm : TermForm
         Choice(p, l, "FERTIGE ANTWORTEN", OffOn, 50, i => i.Words ? 1 : 0, (i, v) => i.Words = v == 1);
         Choice(p, l, "KNOPF KI ÖFFNEN", OffOn, 76, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
         Choice(p, l, "MIT PASSWORT", LockNames, 102, i => i.Wind ? 1 : 0, (i, v) => i.Wind = v == 1);
-        ShapeRows(p, l, 128);
-        LookRows(p, l, "SCHRIFT TEXT", 236);
-        ClearRow(p, l, 436);
+        Choice(p, l, "CHATVERLAUF", new[] { "AUS", "KLEIN", "MITTEL", "GROSS" }, 128, i => i.Chat, (i, v) => i.Chat = v);
+        ShapeRows(p, l, 154);
+        LookRows(p, l, "SCHRIFT TEXT", 262);
+        ClearRow(p, l, 462);
+        p.Height += Theme.Px(24);
     }
 
     void BuildWeather()
@@ -13427,7 +13632,7 @@ class SceneForm : TermForm
             : it.Notices ? (Notices.State == Notices.Access.Denied ? "WINDOWS LÄSST SCREENMOON DIE BENACHRICHTIGUNGEN NICHT LESEN. KLICKE RECHTS AUF ZUGRIFF."
                 : Notices.State == Notices.Access.Missing ? "DIESES WINDOWS GIBT BENACHRICHTIGUNGEN NICHT WEITER."
                 : "ZEIGT DIE NEUESTEN BENACHRICHTIGUNGEN VON WINDOWS. SIE BLEIBEN AUF DIESEM PC.")
-            : it.Agents ? "CLAUDE CODE FRAGT HIER NACH. AUF WUNSCH MIT KNOPF FÜR CLAUDE, CHATGPT UND ANDERE."
+            : it.Agents ? "FRAGEN UND CHATS VON CLAUDE CODE. IM CHAT SCROLLST DU MIT DEM MAUSRAD."
             : it.Precision == 6 ? "NACH ATOMUHR GESTELLT. WINDOWS MISST IN 100 NS, DIE LETZTEN 2 STELLEN SIND GESCHÄTZT."
             : "ZIEHEN = VERSCHIEBEN, ECKE ODER MAUSRAD = GRÖSSE, ALT = NICHT EINRASTEN, ENTF = LÖSCHEN");
     }

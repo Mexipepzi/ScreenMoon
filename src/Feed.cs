@@ -17,6 +17,10 @@ class FeedView
     public bool Example;                                // Vorschau: Beispiele statt echter Nachrichten
     public Func<bool> Private = () => false;            // Passwort gesetzt und noch nicht eingegeben
     public Action<IntPtr> Open = h => { };              // Fenster über den Bildschirmschoner holen
+    public Action<Chat, bool> Write = (c, copy) => { };  // Nachricht tippen; true = in eine Kopie des Chats
+    public string Writing;                              // in diesem Chat wird gerade getippt
+    public string ChatId;                               // gewählter Chat, null = der neueste
+    public float Scroll, High;                          // vom Ende aus nach oben, und wie hoch der Verlauf zuletzt war
 }
 
 static class Feed
@@ -25,8 +29,9 @@ static class Feed
     const float SmallSize = 0.74f;
 
     // so sehen Flächen und Knöpfe aus, steht in Part.Value
-    const int Card = 0, Bubble = 1, Inset = 2;
-    const int Quiet = 0, Strong = 1, Option = 2, Unticked = 3, Ticked = 4;
+    const int Card = 0, Bubble = 1, Inset = 2, Own = 3;
+    const int Quiet = 0, Strong = 1, Option = 2, Unticked = 3, Ticked = 4, Entry = 5;
+    public const string EntryId = "ki-text";
 
     // Baut ein Feld von oben nach unten auf, danach wird es als Ganzes an seinen Platz geschoben
     class Sheet
@@ -40,14 +45,18 @@ static class Feed
         readonly float whole;
         readonly Stack<Frame> open = new Stack<Frame>();
         float left, y, widest;
+        public readonly Size Stage;
         public Sheet(SceneItem item, Size stage, float wide)
         {
+            Stage = stage;
             Item = item;
             Em = (float)(item.Size * Math.Min(stage.Height, stage.Width / 1.6));
             whole = W = Em * wide;
         }
+        public float High { get { return y; } }
         public float Small { get { return Em * SmallSize; } }
         public void Gap(float em) { if (Block.Parts.Count > 0) y += em * Em; }
+        public void Narrow(float em) { W -= em * Em; }
         public void Indent(float em) { left += em * Em; W -= em * Em; }
 
         public void Open(float pad)
@@ -77,6 +86,23 @@ static class Feed
             left = f.X;
             W = f.W;
             widest = Math.Max(f.Widest, w);
+            // eigene Nachrichten stehen rechts
+            if (look == Own) for (int i = f.At; i < Block.Parts.Count; i++) Block.Parts[i].X += f.W - w;
+        }
+
+        // Ausschnitt mit eigenem Inhalt, der sich scrollen lässt
+        public void Window(string key, List<ItemPainter.Part> inside, float content, float high, FeedView view)
+        {
+            high = Math.Min(high, content);
+            float most = Math.Max(0, content - high);
+            // wer gerade weiter oben liest, bleibt dort, wenn unten etwas dazukommt
+            if (view.Scroll > 0 && view.High > 0 && content > view.High) view.Scroll += content - view.High;
+            view.High = content;
+            view.Scroll = Math.Max(0, Math.Min(view.Scroll, most));
+            float from = content - high - view.Scroll;
+            Block.Parts.Add(new ItemPainter.Part { Kind = 'V', Text = key + "/" + (int)from, Em = Em, X = left, Y = y, W = W, H = high, Inside = inside, Value = from, Content = content });
+            widest = W;
+            y += high;
         }
 
         // Kreis mit Anfangsbuchstaben links neben der letzten Zeile einer Blase
@@ -121,6 +147,12 @@ static class Feed
             var lines = Wrap(text, Item.SmallFont, wide);
             var more = note.Length == 0 ? new List<string>() : Wrap(note, Item.SmallFont, wide);
             Place(new ItemPainter.Part { Kind = 'A', Id = id, Text = string.Join("\n", lines.ToArray()), Note = string.Join("\n", more.ToArray()), Em = em, Font = Item.SmallFont, W = W, H = em * (1.1f + (lines.Count + more.Count) * ItemPainter.LineHeight(Item.SmallFont)), Click = click, Guarded = true, Value = look });
+            EndRow();
+        }
+        // Feld zum Schreiben, getippt wird in ein echtes Textfeld darüber
+        public void Field(string text, Action click)
+        {
+            Place(new ItemPainter.Part { Kind = 'A', Id = EntryId, Text = text, Em = Small, Font = Item.SmallFont, W = W, H = Small * 2.4f, Click = click, Guarded = true, Value = Entry });
             EndRow();
         }
         public void EndRow()
@@ -296,10 +328,24 @@ static class Feed
     static ItemPainter.Block BuildAgents(SceneItem it, Size stage, FeedView view)
     {
         var s = Start(it, stage, it.Bubbles ? 23 : 22);
-        var cards = view.Example ? Agents.Example() : Agents.All(it.Words);
+        bool hidden = !view.Example && !it.Wind && view.Private();
+        // Im Chat steht die fertige Antwort schon
+        var cards = view.Example ? it.Chat > 0 ? new List<AgentCard>() : Agents.Example() : Agents.All(it.Words && it.Chat == 0);
+        if (it.Chat > 0 && !hidden)
+        {
+            ChatBox(s, view);
+            if (cards.Count > 0) s.Gap(0.7f);
+        }
+        if (it.Chat > 0 && hidden && cards.Count == 0)
+        {
+            s.Line("Claude Code", s.Em, it.Font, false);
+            s.Gap(0.4f);
+            s.Button("ki-zeigen", Soft("ANZEIGEN"), true, () => { }, Strong);
+            s.EndRow();
+        }
         if (cards.Count > 0)
         {
-            if (!view.Example && !it.Wind && view.Private())
+            if (hidden)
             {
                 int asks = cards.FindAll(c => c.Asks).Count;
                 Message(s, "Claude Code", Clock(cards[0].Time), () => s.Line(asks > 0 ? Lang.T("Wartet auf deine Antwort") + (asks > 1 ? " (" + asks + ")" : "") : Lang.T("Ist fertig"), s.Em, it.Font, false));
@@ -314,6 +360,73 @@ static class Feed
             : view.Example ? new List<KeyValuePair<string, IntPtr>> { new KeyValuePair<string, IntPtr>("ChatGPT", IntPtr.Zero), new KeyValuePair<string, IntPtr>("Claude", IntPtr.Zero) } : AgentWindows.Apps();
         foreach (var a in apps) { var window = a.Value; s.Button("ki-app-" + a.Key, Lang.T("{0} öffnen", a.Key), true, () => view.Open(window)); }
         return Finish(s, stage);
+    }
+
+    // ---------- Chat mit Claude Code
+    static readonly float[] ChatHigh = { 0, 9, 15, 24 };       // klein, mittel, groß
+    class Laid { public string Key; public List<ItemPainter.Part> Parts; public float High; }
+    static readonly List<Laid> laid = new List<Laid>();         // fertig umgebrochene Verläufe, sonst rechnet jedes Bild alles neu
+
+    static Laid Lay(Sheet s, Chat chat, Size stage)
+    {
+        var it = s.Item;
+        string key = string.Join("|", new object[] { chat.Id, chat.Stamp, s.W, s.Em, it.Font, it.SmallFont, it.Bubbles, it.Form, it.Grain });
+        var found = laid.Find(l => l.Key == key);
+        if (found != null) return found;
+        var all = new Sheet(it, stage, s.W / s.Em);
+        float tail = Tail(it, s.Em) / s.Em, spare = all.W * 0.14f / s.Em;
+        all.Indent(tail);
+        foreach (var line in chat.Lines)
+        {
+            all.Gap(0.45f);
+            if (line.Mine) all.Indent(spare); else all.Narrow(spare);
+            all.Open(0.55f);
+            foreach (var l in Wrap(line.Text, it.SmallFont, all.W / all.Small)) all.Line(l, all.Small, it.SmallFont, false);
+            all.Close(line.Mine ? Own : Bubble, true);
+            if (line.Mine) all.Indent(-spare); else all.Narrow(-spare);
+        }
+        found = new Laid { Key = key, Parts = all.Block.Parts, High = all.High };
+        if (laid.Count > 5) laid.RemoveAt(0);
+        laid.Add(found);
+        return found;
+    }
+
+    static void ChatBox(Sheet s, FeedView view)
+    {
+        var it = s.Item;
+        var chats = view.Example ? Chats.Example() : Chats.List();
+        if (chats.Count == 0) { s.Line(Lang.T("Noch kein Chat mit Claude Code auf diesem PC"), s.Small, it.SmallFont, true); return; }
+        view.ChatId = Chats.Follow(view.ChatId);
+        int at = Math.Max(0, chats.FindIndex(c => c.Id == view.ChatId));
+        var chat = chats[at];
+        s.Line("Claude Code" + (chat.Project.Length > 0 ? " · " + chat.Project : ""), s.Small, it.SmallFont, true, Clock(chat.Changed) + (chats.Count > 1 ? "   " + (at + 1) + "/" + chats.Count : ""));
+        s.Gap(0.3f);
+        var all = Lay(s, chat, s.Stage);
+        s.Window(all.Key, all.Parts, all.High, ChatHigh[it.Chat] * s.Em, view);
+        s.Gap(0.5f);
+
+        bool working = !view.Example && Chats.Working(chat);
+        string problem = view.Example ? "" : Chats.Problem(chat);
+        if (problem.Length > 0) { foreach (var l in Wrap(problem, it.SmallFont, s.W / s.Small)) s.Line(l, s.Small, it.SmallFont, true); s.Gap(0.3f); }
+        if (working) s.Field(Lang.T("Claude arbeitet …"), null);
+        else if (view.Writing == chat.Id)
+        {
+            s.Field("", null);
+            s.Gap(0.3f);
+            s.Line(Lang.T("Enter sendet, Esc bricht ab."), s.Small, it.SmallFont, true);
+            s.Gap(0.3f);
+        }
+        else if (!chat.Open) s.Field(Lang.T("Nachricht an Claude …"), () => view.Write(chat, false));
+        else
+        {
+            s.Line(Lang.T("Dieser Chat ist auf dem PC noch offen."), s.Small, it.SmallFont, true);
+            s.Gap(0.3f);
+            IntPtr window = AgentWindows.For(chat.Parents, chat.Project);
+            if (window != IntPtr.Zero) s.Button("ki-chat-fenster", Lang.T("Im Fenster antworten"), true, () => view.Open(window), Strong);
+            s.Button("ki-chat-kopie", Lang.T("Als Kopie antworten"), true, () => view.Write(chat, true));
+        }
+        if (chats.Count > 1 && view.Writing != chat.Id) s.Button("ki-chat-weiter", Lang.T("Nächster Chat"), false, () => { view.ChatId = chats[(at + 1) % chats.Count].Id; view.Scroll = view.High = 0; });
+        s.EndRow();
     }
 
     static void Show(Sheet s, AgentCard card, List<AgentCard> cards, FeedView view)
@@ -445,14 +558,42 @@ static class Feed
     {
         int look = (int)p.Value;
         if (look == Inset) { Shape(g, it, p.Em * 0.6f, p.X, p.Y, p.W, p.H, p.Em * 0.45f, false, Faint(26, it.Fore), Color.Empty, 0); return; }
+        if (look == Own) { Shape(g, it, p.Em, p.X, p.Y, p.W, p.H, p.Em * 0.95f, false, Faint(58, it.Fore), Color.Empty, 0); return; }
         bool filled = it.Back.A > 0, strong = it.Frame == SceneItem.Strong;
         var line = it.Frame == SceneItem.NoFrame || (!filled && !strong && look == Card) ? Color.Empty : Faint(strong ? 255 : filled ? 40 : 110, it.Fore);
         Shape(g, it, p.Em, p.X, p.Y, p.W, p.H, p.Em * 0.95f, look == Bubble, filled ? Faint(255 * (100 - it.Clear) / 100, it.Back) : Color.Empty, line, Math.Max(1, p.Em * (strong ? 0.12f : 0.04f)));
     }
 
+    static void DrawWindow(Graphics g, SceneItem it, ItemPainter.Part p, Brush brush)
+    {
+        float from = (float)p.Value;
+        var was = g.Save();
+        g.SetClip(new RectangleF(p.X - 1, p.Y, p.W + 2, p.H), CombineMode.Intersect);
+        g.TranslateTransform((float)Math.Round(p.X), (float)Math.Round(p.Y - from));
+        foreach (var q in p.Inside)
+        {
+            float high = q.Kind == 'P' ? q.H : q.Em * 2;
+            if (q.Y + high >= from && q.Y <= from + p.H) Draw(g, it, q, brush, null);
+        }
+        g.Restore(was);
+        if (p.Content <= p.H) return;
+        // schmaler Balken: wo man gerade ist
+        float w = Math.Max(2, p.Em * 0.14f), h = Math.Max(p.Em, p.H * p.H / p.Content), y = p.Y + (p.H - h) * from / (p.Content - p.H);
+        using (var b = new SolidBrush(Faint(110, it.Fore))) g.FillRectangle(b, p.X + p.W + p.Em * 0.25f, y, w, h);
+    }
+
+    // Textfeld über dem gezeichneten Feld: Farbe des Feldes ohne Durchsichtigkeit, denn die kann ein Textfeld nicht
+    public static Color EntryColor(SceneItem it)
+    {
+        var under = it.Back.A > 0 ? it.Back : Color.Black;
+        Func<int, int, int> mix = (a, over) => a + (over - a) * 36 / 255;
+        return Color.FromArgb(mix(under.R, it.Fore.R), mix(under.G, it.Fore.G), mix(under.B, it.Fore.B));
+    }
+
     public static void Draw(Graphics g, SceneItem it, ItemPainter.Part p, Brush brush, string hot)
     {
         if (p.Kind == 'P') { Panel(g, it, p); return; }
+        if (p.Kind == 'V') { DrawWindow(g, it, p, brush); return; }
         var font = ItemPainter.Get(p.Font, p.Em);
         float line = font.GetHeight(g) * 1.1f, lift = ItemPainter.Lift(p.Font) * p.Em;
         using (var f = new StringFormat(ItemPainter.Tight) { Trimming = StringTrimming.EllipsisCharacter })
@@ -471,11 +612,17 @@ static class Feed
                 return;
             }
             int look = (int)p.Value;
-            bool on = p.Click != null, light = on && p.Id == hot, strong = look == Strong, choice = look >= Option;
+            bool on = p.Click != null, light = on && p.Id == hot, strong = look == Strong, choice = look >= Option && look != Entry;
             Shape(g, it, p.Em, p.X, p.Y, p.W, p.H, choice ? p.Em * 0.8f : p.H / 2, false, Faint(strong ? !on ? 70 : light ? 255 : 230 : !on ? 16 : light ? 75 : look == Ticked ? 60 : 36, it.Fore), Color.Empty, 0);
             var ink = strong && on ? it.Fore.GetBrightness() > 0.5f ? Color.FromArgb(18, 18, 22) : Color.White : Faint(on ? 255 : 110, it.Fore);
             using (var b = new SolidBrush(ink))
             {
+                if (look == Entry)
+                {
+                    f.LineAlignment = StringAlignment.Center;
+                    g.DrawString(p.Text, font, pale, new RectangleF(p.X + p.Em, p.Y, p.W - 2 * p.Em, p.H), f);
+                    return;
+                }
                 if (!choice)
                 {
                     f.Alignment = f.LineAlignment = StringAlignment.Center;
