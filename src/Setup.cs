@@ -364,6 +364,9 @@ class Setup
             foreach (var l in Shortcuts()) if (SamePath(Path.GetDirectoryName(l.Value), folder)) TryDelete(l.Key);
 
             foreach (var e in new[] { ".farben", ".schwarz", ".presets", ".link" }) TryDelete(Path.Combine(folder, "ScreenMoon" + e));
+            // Browserprofil der Pop-ups samt Anmeldung
+            string browser = Path.Combine(folder, "ScreenMoon.browser");
+            try { if (Directory.Exists(browser)) Directory.Delete(browser, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
             if (settings) File.Delete(Path.Combine(folder, "ScreenMoon.ini"));
             RemoveUpdateLeftovers();
 

@@ -4654,12 +4654,48 @@ Dossiers sur ce PC
 Carpetas en este PC
 Bu bilgisayardaki klasörler
 Foldery na tym komputerze
-Claude-Projekte (öffnen in der App)
-Claude projects (open in the app)
-Projets Claude (s'ouvrent dans l'app)
-Proyectos de Claude (se abren en la app)
-Claude projeleri (uygulamada açılır)
-Projekty Claude (otwierają się w aplikacji)
+Claude-Projekte (als Pop-up)
+Claude projects (as a pop-up)
+Projets Claude (en pop-up)
+Proyectos de Claude (como ventana emergente)
+Claude projeleri (açılır pencere)
+Projekty Claude (w okienku)
+Als Pop-up zeigen
+Show as pop-up
+Afficher en pop-up
+Mostrar en ventana emergente
+Açılır pencerede göster
+Pokaż w okienku
+ANMELDEN …
+SIGN IN …
+SE CONNECTER …
+INICIAR SESIÓN …
+OTURUM AÇ …
+ZALOGUJ …
+ABMELDEN
+SIGN OUT
+DÉCONNEXION
+CERRAR SESIÓN
+OTURUMU KAPAT
+WYLOGUJ
+MELDE DICH IM NEUEN FENSTER EINMAL AN UND SCHLIESS ES DANN.
+SIGN IN ONCE IN THE NEW WINDOW, THEN CLOSE IT.
+CONNECTE-TOI UNE FOIS DANS LA NOUVELLE FENÊTRE, PUIS FERME-LA.
+INICIA SESIÓN UNA VEZ EN LA VENTANA NUEVA Y CIÉRRALA.
+YENİ PENCEREDE BİR KEZ OTURUM AÇ, SONRA KAPAT.
+ZALOGUJ SIĘ RAZ W NOWYM OKNIE, A POTEM JE ZAMKNIJ.
+ABGEMELDET.
+SIGNED OUT.
+DÉCONNECTÉ.
+SESIÓN CERRADA.
+OTURUM KAPATILDI.
+WYLOGOWANO.
+SCHLIESS ZUERST DAS FENSTER ZUM ANMELDEN.
+CLOSE THE SIGN-IN WINDOW FIRST.
+FERME D'ABORD LA FENÊTRE DE CONNEXION.
+CIERRA PRIMERO LA VENTANA DE INICIO DE SESIÓN.
+ÖNCE OTURUM AÇMA PENCERESİNİ KAPAT.
+NAJPIERW ZAMKNIJ OKNO LOGOWANIA.
 Trägst du beim Gestalten unter CLAUDE-PROJEKTE ein.
 Add them in the designer under CLAUDE PROJECTS.
 À ajouter dans l'éditeur sous PROJETS CLAUDE.
@@ -6600,6 +6636,17 @@ class BlackForm : Form
 
     public void ForgetMouse() { first = null; }
 
+    // Platz für ein Pop-up: über dem KI-Element, hoch genug für einen Chat, ringsum bleibt der Bildschirmschoner zu sehen
+    public Rectangle PopupArea()
+    {
+        var box = stage == null ? RectangleF.Empty : stage.AgentsBox();
+        int w = Math.Min(Width * 9 / 10, Math.Max(Theme.Px(560), (int)(box.Width * 1.1f))), h = Height * 8 / 10;
+        int x = (int)(box.X + box.Width / 2) - w / 2, y = (int)(box.Y + box.Height / 2) - h / 2, edge = Theme.Px(16), foot = Theme.Px(48);
+        x = Math.Max(edge, Math.Min(x, Width - w - edge));
+        y = Math.Max(edge, Math.Min(y, Height - h - foot));
+        return new Rectangle(Left + x, Top + y, w, h);
+    }
+
     // ---------- Nachricht an die KI tippen: ein echtes Textfeld genau über dem gezeichneten
     TextBox entry;
     Action<string> send;
@@ -6994,7 +7041,7 @@ class BlackScreen
             if (Locked) f.Ask = () => { if (Locked) AskPassword(null); else Leave(false); };
             f.Buttons = () => guest != null || pointer.Enabled || forms.Exists(o => o.HasButtons);
             f.Guard = Guard;
-            if (f.Feed != null) { f.Feed.Private = () => Locked; f.Feed.Open = OpenGuest; f.Feed.Launch = Launch; f.Feed.Write = (chat, copy) => { f.Activate(); f.ShowEntry(chat, text => Chats.Send(chat, text, copy)); }; f.EntryUsed = PointerMoved; }
+            if (f.Feed != null) { f.Feed.Private = () => Locked; f.Feed.Open = OpenGuest; f.Feed.Launch = (name, path) => Launch(f, name, path); f.Feed.Write = (chat, copy) => { f.Activate(); f.ShowEntry(chat, text => Chats.Send(chat, text, copy)); }; f.EntryUsed = PointerMoved; }
             f.PointerMoved = PointerMoved;
             f.FormClosing += (s, e) => { if (!closed && e.CloseReason != CloseReason.WindowsShutDown) { e.Cancel = true; Leave(false); } };
             forms.Add(f);
@@ -7023,7 +7070,8 @@ class BlackScreen
             int still = DimmerContext.IdleSeconds();
             if (pass.Length > 0 && still < OpenSeconds) openUntil = DateTime.UtcNow.AddSeconds(OpenSeconds);
             if (!guest.Alive || still >= (pass.Length > 0 ? OpenSeconds : 300)) CloseGuest();
-            else if (!guest.Owns(now) && !forms.Exists(f => f.Handle == now)) Focus(guest.Handle);        // kein anderes Programm dazwischen
+            else if (guest.Owns(now)) guest.Lift(now);
+            else if (!forms.Exists(f => f.Handle == now)) Focus(guest.Handle);        // kein anderes Programm dazwischen
             return;
         }
         bool ours = false;
@@ -7056,11 +7104,26 @@ class BlackScreen
     // Eine KI, die noch nicht offen ist: starten, und sobald ihr Fenster da ist, liegt es über dem Bildschirmschoner
     string starting = "";
     int startedAt;
-    void Launch(string name, string path)
+    string address = "";                // Pop-up, das gerade startet; leer = Programm
+    Rectangle place;
+    void Launch(BlackForm f, string name, string path)
     {
-        try { AgentWindows.Launch(name, path); } catch (Exception) { return; }        // kein Browser eingerichtet
+        if (leaving || starting.Length > 0) return;
+        address = "";
+        try
+        {
+            if (Popup.Browser() == null) AgentWindows.Launch(name, path);
+            else
+            {
+                address = path.Length > 0 ? "https://claude.ai/" + path : AgentWindows.Address(name);
+                place = f.PopupArea();
+                var window = Popup.Open(address, place);
+                if (window != IntPtr.Zero) { OpenGuest(window, true); return; }
+            }
+        }
+        catch (Exception) { return; }        // kein Browser eingerichtet
         startedAt = Environment.TickCount;
-        Starting(name);
+        Starting(path.Length > 0 && address.Length > 0 ? path : name);
     }
     void Starting(string name)
     {
@@ -7070,17 +7133,18 @@ class BlackScreen
     void WaitForStart()
     {
         if (starting.Length == 0) return;
-        var window = AgentWindows.Apps().Find(a => a.Key == starting).Value;
-        if (window != IntPtr.Zero && !Locked) { Starting(""); OpenGuest(window); }
+        var window = address.Length > 0 ? Popup.Found(address) : AgentWindows.Apps().Find(a => a.Key == starting).Value;
+        if (window != IntPtr.Zero && !Locked) { Starting(""); OpenGuest(window, address.Length > 0); }
         else if (Locked || unchecked(Environment.TickCount - startedAt) > 30000) Starting("");
     }
 
-    void OpenGuest(IntPtr window)
+    void OpenGuest(IntPtr window) { OpenGuest(window, false); }
+    void OpenGuest(IntPtr window, bool popup)
     {
         if (leaving || window == IntPtr.Zero) return;
         CloseGuest();
         foreach (var f in forms) f.HideEntry();
-        guest = new GuestWindow(window, Screen.FromHandle(forms[0].Handle).WorkingArea);
+        guest = new GuestWindow(window, popup ? place : Screen.FromHandle(forms[0].Handle).WorkingArea, popup);
         Focus(window);
         forms[0].ShowHint(new[] { Lang.T("KLICK DANEBEN: ZURÜCK ZUM BILDSCHIRMSCHONER") });
     }
@@ -7139,6 +7203,7 @@ class BlackScreen
         if (closed) return;
         leaving = closed = true;
         CloseGuest();
+        Popup.Close();
         guard.Dispose(); hint.Dispose(); last.Dispose(); idle.Dispose(); pointer.Dispose();
         if (light) Hardware.Dark(false);
         if (!auto) KeepAwake(false);
@@ -11961,6 +12026,7 @@ class Stage : Control
     }
 
     public void Again() { Step(); }
+    public RectangleF AgentsBox() { for (int i = 0; blocks != null && i < blocks.Length; i++) if (scene.Items[i].Agents) return blocks[i].Box; return RectangleF.Empty; }
 
     // Mausrad über einem Chatverlauf; false = dort ist keiner
     public bool Wheel(Point at, int delta)
@@ -12691,6 +12757,25 @@ class LinksForm : TermForm
         }
         var hint = Theme.MakeLabel("PROJEKT AUF CLAUDE.AI ÖFFNEN UND DIE ADRESSE AUS DEM BROWSER HIER EINFÜGEN.", Theme.Muted, 24, 284);
         Controls.Add(hint);
+        // Das Pop-up hat ein eigenes Browserprofil, dort meldet man sich einmal an
+        var login = new TermButton("ANMELDEN …", 24, 328, 150, 28);
+        login.Enabled = Popup.Browser() != null;
+        var logout = new TermButton("ABMELDEN", 182, 328, 120, 28);
+        logout.Enabled = Popup.HasProfile;
+        login.Click += (s, e) =>
+        {
+            try { Popup.Open("https://claude.ai/", Rectangle.Empty); } catch (Exception) { return; }
+            hint.Text = Lang.T("MELDE DICH IM NEUEN FENSTER EINMAL AN UND SCHLIESS ES DANN.");
+            logout.Enabled = true;
+        };
+        logout.Click += (s, e) =>
+        {
+            bool gone = Popup.Forget();
+            hint.Text = Lang.T(gone ? "ABGEMELDET." : "SCHLIESS ZUERST DAS FENSTER ZUM ANMELDEN.");
+            logout.Enabled = !gone;
+        };
+        Controls.Add(login);
+        Controls.Add(logout);
         var cancel = new TermButton("ABBRECHEN", 368, 328, 120, 28);
         cancel.DialogResult = DialogResult.Cancel;
         var ok = new TermButton("OK", 496, 328, 120, 28);

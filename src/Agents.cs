@@ -707,6 +707,7 @@ static class AgentWindows
         foreach (var a in Apps()) if (!list.Contains(a.Key)) list.Add(a.Key);
         return list;
     }
+    public static string Address(string name) { return Starts[Array.IndexOf(Starts, name) + 1]; }
     public static bool CanStart(string name) { return Array.IndexOf(Starts, name) % 2 == 0; }
     // Die Claude-App meldet sich bei Windows für claude:// an, sonst geht es im Browser weiter
     static bool HasApp()
@@ -760,14 +761,23 @@ class GuestWindow
     readonly int started = Environment.TickCount;
     PLACEMENT before;
 
-    public GuestWindow(IntPtr h, System.Drawing.Rectangle screen)
+    readonly bool popup;                // eigenes Fenster (Popup): verschwindet danach, statt wieder an seinen Platz zu gehen
+
+    public GuestWindow(IntPtr h, System.Drawing.Rectangle screen, bool popup)
     {
+        this.popup = popup;
         Handle = h;
         GetWindowThreadProcessId(h, out process);
         wasTop = Topmost;
         before.Length = Marshal.SizeOf(typeof(PLACEMENT));
         GetWindowPlacement(h, ref before);
         if (before.Show != 1) ShowWindowAsync(h, 9);        // RESTORE: maximiert bliebe ringsum kein Platz zum Zurückklicken
+        if (popup)
+        {
+            ShowWindowAsync(h, 5);
+            SetWindowPos(h, new IntPtr(-1), screen.X, screen.Y, screen.Width, screen.Height, Async);
+            return;
+        }
         int w = screen.Width * 7 / 10, high = screen.Height * 8 / 10;
         SetWindowPos(h, new IntPtr(-1), screen.X + (screen.Width - w) / 2, screen.Y + (screen.Height - high) / 2, w, high, Async);
     }
@@ -787,9 +797,16 @@ class GuestWindow
     // auch Menüs und Dateifenster desselben Programms
     public bool Owns(IntPtr h) { uint id; GetWindowThreadProcessId(h, out id); return h != IntPtr.Zero && id == process; }
 
+    // Ein weiteres Fenster des Pop-ups, etwa zum Anmelden, läge sonst unter dem Bildschirmschoner
+    public void Lift(IntPtr h)
+    {
+        if (popup && h != Handle && Owns(h) && (GetWindowLong(h, -20) & 8) == 0) SetWindowPos(h, new IntPtr(-1), 0, 0, 0, 0, NoMove | NoSize | NoActivate | Async);
+    }
+
     public void Back()
     {
         if (!IsWindow(Handle)) return;
+        if (popup) { ShowWindowAsync(Handle, 0); return; }
         if (!wasTop) SetWindowPos(Handle, new IntPtr(-2), 0, 0, 0, 0, NoMove | NoSize | NoActivate | Async);
         before.Flags |= 4;          // WPF_ASYNCWINDOWPLACEMENT
         if (before.Show == 2) before.Show = 7;      // minimiert, ohne ein anderes Fenster nach vorn zu holen

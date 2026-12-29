@@ -458,9 +458,11 @@ static class Feed
         foreach (var l in Wrap(Lang.T("{0} zeigt seine Chats nur im eigenen Fenster. Dort kannst du lesen und schreiben.", name), it.SmallFont, s.W / s.Small)) s.Line(l, s.Small, it.SmallFont, true);
         s.Gap(0.4f);
         var window = AgentWindows.Apps().Find(a => a.Key == name).Value;
-        if (window != IntPtr.Zero) s.Button("ki-chat-fenster", Lang.T("{0} öffnen", name), true, () => view.Open(window), Strong);
-        else if (view.Starting == name) s.Button("ki-chat-fenster", Lang.T("Wird gestartet …"), true, null, Strong);
-        else if (AgentWindows.CanStart(name)) s.Button("ki-chat-fenster", Lang.T("{0} starten", name), true, () => view.Launch(name, ""), Strong);
+        bool popup = Popup.Browser() != null && AgentWindows.CanStart(name);
+        if (view.Starting == name) s.Button("ki-chat-popup", Lang.T("Wird gestartet …"), true, null, Strong);
+        else if (popup) s.Button("ki-chat-popup", Lang.T("Als Pop-up zeigen"), true, () => view.Launch(name, ""), Strong);
+        if (window != IntPtr.Zero) s.Button("ki-chat-fenster", Lang.T("{0} öffnen", name), true, () => view.Open(window), popup ? Quiet : Strong);
+        else if (!popup && view.Starting != name && AgentWindows.CanStart(name)) s.Button("ki-chat-fenster", Lang.T("{0} starten", name), true, () => view.Launch(name, ""), Strong);
     }
 
     // Welche KI, bei Claude welche Seite davon, welches Projekt, welcher Chat
@@ -490,8 +492,8 @@ static class Feed
         if (claude)
         {
             // Diese Projekte liegen bei Claude. Hier gibt es nur den Weg in ihr Fenster.
-            part(Lang.T("Claude-Projekte (öffnen in der App)"));
-            foreach (var l in Chats.Links) { var link = l; s.Button("ki-link-" + l.Path, Cut(l.Name, 24), true, view.Starting.Length > 0 ? (Action)null : () => view.Launch("Claude", link.Path)); }
+            part(Lang.T("Claude-Projekte (als Pop-up)"));
+            foreach (var l in Chats.Links) { var link = l; s.Button("ki-link-" + l.Path, view.Starting == l.Path ? Lang.T("Wird gestartet …") : Cut(l.Name, 24), true, view.Starting.Length > 0 ? (Action)null : () => view.Launch("Claude", link.Path)); }
             if (Chats.Links.Count == 0) foreach (var l in Wrap(Lang.T("Trägst du beim Gestalten unter CLAUDE-PROJEKTE ein."), it.SmallFont, s.W / s.Small)) s.Line(l, s.Small, it.SmallFont, true);
         }
         if (source.Length == 0)

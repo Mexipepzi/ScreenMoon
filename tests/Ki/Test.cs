@@ -499,6 +499,8 @@ static class KiTest
         Check(Chats.Links.Count == 1 && Chats.Links[0].Name == "Mein Projekt", "Claude-Projekt gespeichert und gelesen");
         Check(Package.PartOf("KiLink=x|y") == null && Package.PartOf("KiProjekt=x") == null, "nicht im geteilten Code");
         string went = "";
+        var realBrowser = Popup.Browser;
+        Popup.Browser = () => null;         // ohne Edge und Chrome bleibt der Weg über App und Standardbrowser
         AgentWindows.App = () => true;
         AgentWindows.Start = u => went = u;
         Press(b, "ki-chats"); Wait(0.3); Shot("chat-6d2-claude-projekte");
@@ -526,6 +528,28 @@ static class KiTest
         Check(Until(() => last("--fork-session") && Button(b, Feed.EntryId) != null && Button(b, Feed.EntryId).Click != null, 12) && File.ReadAllText(ChatFile(ChatTwo)) == before, "Kopie beantwortet, Original unberührt"); Wait(0.3); Shot("chat-8-kopie");
         Check(Field<Stage>(Black(b), "stage").Feed.ChatId == ChatCopy, "weiter in der Kopie");
         Click(20, 20); Check(Until(() => over, 3), "Klick beendet wie immer");
+
+        // Pop-up mit dem echten Edge und der echten Seite, dort steht ohne Anmeldung nur die Anmeldeseite
+        Popup.Browser = realBrowser;
+        Console.WriteLine("Browser: " + Popup.Browser());
+        Popup.Forget();
+        b = start(Password.Make("abcd"));
+        Until(() => Button(b, "ki-zeigen") != null); Press(b, "ki-zeigen"); SendKeys.SendWait("abcd{ENTER}");
+        Until(() => Button(b, "ki-chats") != null, 4); Press(b, "ki-chats");
+        Press(b, "ki-link-code/project/chan_01ABC");
+        Func<string> top = () => { var a = Black(b).PopupArea(); uint id; GetWindowThreadProcessId(WindowFromPoint(new Point(a.X + a.Width / 2, a.Y + a.Height / 2)), out id); try { return Process.GetProcessById((int)id).ProcessName; } catch (ArgumentException) { return ""; } };
+        Check(Until(() => top() == "msedge", 25) && !over, "Pop-up mit dem Projekt über dem Bildschirmschoner"); Wait(1); Shot("popup-1"); Wait(8); Shot("popup-2");
+        Check(top() == "msedge", "und bleibt dort");
+        Click(20, 20); Check(Until(() => top() != "msedge", 3) && !over, "Klick daneben: weg");
+        Check(b.Locked, "danach wieder gesperrt");
+        Press(b, "ki-zeigen"); SendKeys.SendWait("abcd{ENTER}"); Wait(0.5);
+        if (Button(b, "ki-chats-fertig") == null) Press(b, "ki-chats");
+        Press(b, "ki-link-code/project/chan_01ABC");
+        Check(Until(() => top() == "msedge", 2), "beim zweiten Mal sofort wieder da"); Wait(0.5); Shot("popup-3");
+        typeof(BlackScreen).GetMethod("CloseGuest", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(b, null);
+        Check(Until(() => top() != "msedge", 3), "nach Ablauf verborgen");
+        b.Close();
+        Check(Popup.HasProfile && Popup.Forget() && !Popup.HasProfile, "mit dem Bildschirmschoner beendet, Abmelden löscht das Profil");
 
         // mit Passwort
         b = start(Password.Make("abcd"));
