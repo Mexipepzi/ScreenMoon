@@ -31,11 +31,11 @@
 
   <ItemGroup Condition="'$(Store)' == 'true'">
     <Compile Remove="Setup.cs" />
-    <!-- nur Beschreibungen der Windows-Funktionen für den Compiler -->
-    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.17134.1000" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
+    <!-- nur Beschreibungen der Windows-Funktionen für den Compiler (Musik, Autostart im Store) -->
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.17763.1000" PrivateAssets="all" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="PresentationCore" />

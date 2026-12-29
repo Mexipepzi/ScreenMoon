@@ -23,7 +23,9 @@ All features listed here are included in the [latest version](../../releases/lat
 ### Screensaver
 
 - Clocks and weather for as many places as you like, each with its own settings: 12 or 24 hours, from hours only down to nanoseconds, date, font, size, text and background color, °C or °F
-- Design it with the mouse: drag clocks and weather anywhere in the preview, pull a corner to resize, everything snaps into place, undo with Ctrl + Z
+- Now playing: title, artist, cover and progress of whatever plays in Spotify, your browser or another app, with previous, pause and next buttons. Move the mouse to get the pointer, click next to the buttons to leave. Needs Windows 10 1809 or newer
+- Every font installed in Windows, and a second one for the date and the smaller texts. With the DIGITAL font, a date made of numbers looks like the clock
+- Design it with the mouse: drag everything anywhere in the preview, pull a corner to resize, everything snaps into place, undo with Ctrl + Z
 - Background: a color, your own picture or video, a starry sky or digital rain
 - Six templates to start from
 - Share your design as a code or link, see below
