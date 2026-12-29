@@ -391,6 +391,41 @@ static class KiTest
         found = Chats.Look();
         Check(!found[0].Open && found[1].Open, "offener Chat erkannt, Rest eines beendeten nicht");
 
+        // Namen: Claude-App vor eigenem Titel, Hülle aus einem Projekt der App, langer Chat
+        string app = Path.Combine(Path.GetTempPath(), "ki-claude-app"), index = Path.Combine(app, @"claude-code-sessions\konto\org");
+        if (Directory.Exists(app)) Directory.Delete(app, true);
+        Directory.CreateDirectory(index);
+        Chats.AppFolders = () => new List<string> { app };
+        string box0 = Directory.CreateDirectory(Path.Combine(ClaudeCode.Folder, "projects", "C--Viele")).FullName;
+        Func<int, string> many = i => i.ToString("00000000") + "-aaaa-3333-4444-555555555555";
+        for (int i = 1; i <= 12; i++)
+        {
+            string text = i == 2 ? "<wake reason=\"mention\"><project><message from=\"human\" id=\"x\">alt</message><message trigger=\"true\" from=\"human\">Mach es &lt;blau&gt;</message></project></wake>" : "Nummer " + i;
+            var t2 = new StringBuilder(Entry(null, "user", text, "cwd", @"C:\Viele"));
+            if (i == 3) for (int k = 0; k < 400; k++) t2.Append(Entry("u" + entries, "assistant", Says(new string('x', 1000)), "cwd", @"C:\Viele\unten"));
+            t2.Append(Entry("u" + entries, "assistant", Says("Gut."), "cwd", @"C:\Viele"));
+            File.WriteAllText(Path.Combine(box0, many(i) + ".jsonl"), t2.ToString());
+            File.SetLastWriteTime(Path.Combine(box0, many(i) + ".jsonl"), DateTime.Now.AddDays(-i));
+        }
+        File.WriteAllText(Path.Combine(index, "local_a.json"), AgentJson.Write(Map("sessionId", "local_a", "cliSessionId", many(1), "title", "Name aus der App", "isArchived", false)));
+        File.WriteAllText(Path.Combine(index, "local_b.json"), AgentJson.Write(Map("sessionId", "local_b", "cliSessionId", many(4), "title", "Weg", "isArchived", true)));
+        found = Chats.Look();
+        Func<int, Chat> nr = i => found.Find(x => x.Id == many(i));
+        Check(found.Count == 13 && nr(4) == null, "alle Chats in der Liste, archivierte nicht (" + found.Count + ")");
+        Check(nr(1).Title == "Name aus der App" && nr(2).Title == "Mach es <blau>" && nr(2).Lines[0].Text == "Mach es <blau>" && nr(3).Title == "Nummer 3" && nr(3).Project == "Viele" && !nr(3).Whole, "Namen aus App, Hülle und langem Chat: " + nr(1).Title + " / " + nr(2).Title + " / " + nr(3).Title);
+        Chats.Show(nr(3)); found = Chats.Look();
+        Check(nr(3).Whole && nr(3).Lines.Count == 60, "gezeigter Chat ganz gelesen");
+        var view = new FeedView { Menu = true };
+        var it0 = new SceneItem { Kind = ItemKind.Agents, Size = 0.026, Chat = 2, Y = 0.9 };
+        Until(() => Chats.List().Count == 13, 5);
+        Func<string, bool> has = id => Feed.Build(it0, new Size(1024, 768), view).Parts.Exists(q => q.Id == id && q.Click != null);
+        Check(has("ki-aeltere") && !has("ki-neuere") && !has("ki-chat-" + many(12)), "Liste lässt sich blättern");
+        view.From = 99;
+        Check(has("ki-neuere") && !has("ki-aeltere") && has("ki-chat-" + many(12)) && view.From == 8, "bis zum ältesten");
+        var whole0 = Feed.Build(it0, new Size(1024, 768), view).Box;
+        Check(whole0.Bottom <= 768 && whole0.Top >= 0, "Auswahl bleibt auf dem Bildschirm");
+        for (int i = 1; i <= 12; i++) File.SetLastWriteTime(Path.Combine(box0, many(i) + ".jsonl"), DateTime.Now.AddDays(-i));
+
         // im Vollbild
         look = SceneItem.Rounded;
         bool over = false;
@@ -434,6 +469,11 @@ static class KiTest
         // offener Chat: Fenster oder Kopie
         Press(b, "ki-chats");
         Check(Until(() => Button(b, "ki-teil-code") != null, 3) && Button(b, "ki-quelle-ChatGPT") != null && Button(b, "ki-chat-" + ChatTwo) != null, "UNTERHALTUNGEN: KI, Teil und Chats zur Auswahl"); Wait(0.3); Shot("chat-6b-unterhaltungen");
+        var one = Button(b, "ki-chat-" + ChatOne);
+        Move((int)(one.X + one.W / 2), (int)(one.Y + one.H / 2));
+        for (int i = 0; i < 3; i++) { mouse_event(0x800, 0, 0, unchecked((uint)-120), UIntPtr.Zero); Wait(0.1); }
+        Check(Until(() => Button(b, "ki-chat-" + ChatOne) == null && Button(b, "ki-chat-" + many(3)) != null, 3) && !over, "Mausrad blättert in der Liste"); Wait(0.3); Shot("chat-6b2-geblaettert");
+        for (int i = 0; i < 4; i++) { mouse_event(0x800, 0, 0, 120, UIntPtr.Zero); Wait(0.1); }
         // zweites Projekt
         string other = Directory.CreateDirectory(Path.Combine(ClaudeCode.Folder, "projects", "C--Projekte-Spiel")).FullName;
         File.WriteAllText(Path.Combine(other, ChatThree + ".jsonl"), "{\"type\":\"ai-title\",\"aiTitle\":\"Sprung  verbessern\"}\n" + Entry(null, "user", "Bitte den Sprung verbessern", "cwd", @"C:\Projekte\Spiel") + Entry("u" + entries, "assistant", Says("Der Sprung ist jetzt weicher."), "cwd", @"C:\Projekte\Spiel\src"));

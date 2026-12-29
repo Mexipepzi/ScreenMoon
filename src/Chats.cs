@@ -27,14 +27,16 @@ class Chat
     public string Place = "";               // Ordner unter .claude/projects, eindeutig für ein Projekt
     public DateTime Changed;
     public List<ChatLine> Lines = new List<ChatLine>();
+    public bool Whole;                      // so viel gelesen, wie der Verlauf zeigt, nicht nur das Ende für die Liste
     public string Stamp = "";               // ändert sich mit dem Inhalt
     public bool Open;                       // läuft noch in einem Terminal oder einer App, oder wir wissen es nicht
     public int[] Parents = new int[0];      // Programme, in denen er läuft
+    public Chat Called(string title) { var c = (Chat)MemberwiseClone(); c.Title = title; return c; }
 }
 
 static class Chats
 {
-    const int Most = 6, Projects = 8, Tail = 1024 * 1024, MostLines = 60, Every = 1500;
+    const int All = 60, Most = 40, Projects = 20, Tail = 1024 * 1024, Short = 128 * 1024, MostLines = 60, Every = 1500;
 
     static readonly object gate = new object();
     static List<Chat> all = new List<Chat>();
@@ -64,6 +66,17 @@ static class Chats
         var list = new List<Chat>();
         foreach (var c in chats) if (!list.Exists(o => o.Place == c.Place)) list.Add(c);
         return list;
+    }
+
+    // Dieser Chat wird gezeigt. Von den anderen reicht das Ende, sonst dauerte die Liste bei vielen langen Chats zu lange.
+    static string shown = "";
+    public static void Show(Chat c)
+    {
+        lock (gate)
+        {
+            shown = c.Id;
+            if (!c.Whole) next = Environment.TickCount;
+        }
     }
 
     // die neuesten Chats aller Projekte, der neueste zuerst; lädt still nach
@@ -105,33 +118,85 @@ static class Chats
             catch (UnauthorizedAccessException) { }
         files.Sort((a, b) => b.LastWriteTimeUtc.CompareTo(a.LastWriteTimeUtc));
         var running = Running();
+        var named = Named();
         var count = new Dictionary<string, int>();
         foreach (var f in files)
         {
-            string place = f.Directory.Name;
+            string place = f.Directory.Name, name = Path.GetFileNameWithoutExtension(f.Name);
             int n;
-            // Das gewählte Projekt ist immer dabei, auch wenn es länger her ist
-            if (count.TryGetValue(place, out n) ? n == Most : count.Count >= Projects && place != Project) continue;
+            count.TryGetValue(place, out n);
+            // Das neueste aus jedem Projekt ist immer dabei und vom gewählten Projekt mehr, auch wenn es länger her ist
+            if (list.Count >= All && !(n == 0 && count.Count < Projects) && !(place == Project && n < Most)) continue;
+            Name app;
+            if (named.TryGetValue(name, out app) && app.Archived) continue;
             string stamp = f.Length + "/" + f.LastWriteTimeUtc.Ticks;
+            bool whole;
+            lock (gate) whole = name == shown;
             Chat old, c;
             lock (gate) known.TryGetValue(f.FullName, out old);
-            if (old != null && old.Stamp == stamp) c = old;
+            if (old != null && old.Stamp == stamp && (old.Whole || !whole)) c = old;
             else
             {
-                try { c = Read(f.FullName); }
+                try { c = Read(f.FullName, whole); }
                 catch (Exception) { continue; }
-                c.Id = Path.GetFileNameWithoutExtension(f.Name);
+                c.Id = name;
                 c.Stamp = stamp;
             }
             // jedes Mal ein neues Objekt, das alte wird vielleicht gerade gezeichnet
             int id = 0;
             bool open = running == null || running.TryGetValue(c.Id, out id);
-            c = new Chat { Id = c.Id, Folder = c.Folder, Project = c.Project, Title = c.Title, Place = place, Lines = c.Lines, Stamp = stamp, Changed = f.LastWriteTime, Open = open, Parents = id == 0 ? new int[0] : AgentHook.Parents(id).ToArray() };
+            c = new Chat { Id = c.Id, Folder = c.Folder, Project = c.Project, Title = c.Title, Place = place, Lines = c.Lines, Whole = c.Whole, Stamp = stamp, Changed = f.LastWriteTime, Open = open, Parents = id == 0 ? new int[0] : AgentHook.Parents(id).ToArray() };
             lock (gate) known[f.FullName] = c;
+            // Die Namen der App ändern sich, ohne dass sich der Chat ändert
+            if (app != null && app.Title.Length > 0) c = c.Called(app.Title);
             if (c.Lines.Count > 0) { list.Add(c); count[place] = n + 1; }
         }
         return list;
     }
+
+    // Die Claude-App merkt sich zu jedem Chat von Claude Code den Namen in ihrer Seitenleiste und ob er archiviert ist.
+    // Auch dieser Aufbau ist nicht zugesichert, ohne ihn gelten die Namen aus dem Chat selbst.
+    class Name { public string Title = "", Stamp = "", Id = ""; public bool Archived; }
+    static readonly Dictionary<string, Name> names = new Dictionary<string, Name>();
+    internal static Func<List<string>> AppFolders = () =>
+    {
+        var list = new List<string> { Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Claude") };
+        string packages = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Packages");
+        if (Directory.Exists(packages)) foreach (var d in Directory.GetDirectories(packages, "Claude_*")) list.Add(Path.Combine(d, @"LocalCache\Roaming\Claude"));
+        return list;
+    };
+    static Dictionary<string, Name> Named()
+    {
+        var found = new Dictionary<string, Name>();
+        try
+        {
+            foreach (var app in AppFolders())
+            {
+                var folder = new DirectoryInfo(Path.Combine(app, "claude-code-sessions"));
+                if (!folder.Exists) continue;
+                foreach (var f in folder.GetFiles("local_*.json", SearchOption.AllDirectories))
+                {
+                    Name n;
+                    string stamp = f.Length + "/" + f.LastWriteTimeUtc.Ticks;
+                    if (!names.TryGetValue(f.FullName, out n) || n.Stamp != stamp)
+                    {
+                        try
+                        {
+                            var d = AgentJson.Read(Text(f.FullName, int.MaxValue));
+                            n = new Name { Id = AgentJson.Str(d, "cliSessionId"), Title = Flat(AgentJson.Str(d, "title")), Archived = Yes(d, "isArchived"), Stamp = stamp };
+                        }
+                        catch (Exception) { if (n == null) continue; }      // wird gerade geschrieben: solange gilt der alte Name
+                        names[f.FullName] = n;
+                    }
+                    if (n.Id.Length > 0) found[n.Id] = n;
+                }
+            }
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+        return found;
+    }
+    static string Flat(string text) { return Regex.Replace(Agents.Clean(text, false), @"\s+", " ").Trim(); }
 
     // Chats, die gerade in einem Programm offen sind, mit dessen Nummer. null = lässt sich nicht feststellen
     static Dictionary<string, int> Running()
@@ -168,19 +233,38 @@ static class Chats
         }
     }
 
-    internal static Chat Read(string file)
+    // Anfang eines langen Chats: der Startordner und die erste Nachricht
+    static string[] Head(string file)
+    {
+        var buffer = new char[256 * 1024];
+        int n;
+        using (var s = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+        using (var r = new StreamReader(s, Encoding.UTF8)) n = r.ReadBlock(buffer, 0, buffer.Length);
+        return new string(buffer, 0, n).Split('\n');
+    }
+
+    internal static Chat Read(string file, bool whole = true)
+    {
+        long size = new FileInfo(file).Length;
+        var chat = Read(file, whole ? Tail : Short);
+        chat.Whole = whole || size <= Short;
+        if (chat.Lines.Count == 0 && !chat.Whole) { chat = Read(file, Tail); chat.Whole = true; }     // am Ende nur Werkzeuge
+        return chat;
+    }
+
+    static Chat Read(string file, int most)
     {
         var chat = new Chat();
         var entries = new Dictionary<string, Dictionary<string, object>>();
-        string last = null, place = Path.GetFileName(Path.GetDirectoryName(file)), home = "", title = "";
-        foreach (var raw in Text(file, Tail).Split('\n'))
+        string last = null, place = Path.GetFileName(Path.GetDirectoryName(file)), home = "", title = "", own = "", start = "";
+        foreach (var raw in Text(file, most).Split('\n'))
         {
             if (raw.IndexOf("-title\"", StringComparison.Ordinal) >= 0)
                 try
                 {
                     var t = AgentJson.Read(raw);
-                    if (AgentJson.Str(t, "type") == "ai-title" && title.Length == 0) title = AgentJson.Str(t, "aiTitle");
-                    if (AgentJson.Str(t, "type") == "custom-title") title = AgentJson.Str(t, "customTitle");
+                    if (AgentJson.Str(t, "type") == "ai-title") title = AgentJson.Str(t, "aiTitle");
+                    if (AgentJson.Str(t, "type") == "custom-title") own = AgentJson.Str(t, "customTitle");
                 }
                 catch (Exception) { }
             if (raw.IndexOf("\"uuid\"", StringComparison.Ordinal) < 0) continue;
@@ -194,6 +278,17 @@ static class Chats
             if (home.Length == 0 && Regex.Replace(chat.Folder, "[^A-Za-z0-9]", "-") == place) home = chat.Folder;
             if (kind == "user" || kind == "assistant") last = id;
         }
+        if (new FileInfo(file).Length > most)
+            foreach (var raw in Head(file))
+            {
+                Dictionary<string, object> d;
+                if (raw.IndexOf("\"cwd\"", StringComparison.Ordinal) < 0) continue;
+                try { d = AgentJson.Read(raw); } catch (Exception) { continue; }
+                string cwd = AgentJson.Str(d, "cwd");
+                if (home.Length == 0 && Regex.Replace(cwd, "[^A-Za-z0-9]", "-") == place) home = cwd;
+                var line = Yes(d, "isSidechain") ? null : Line(d);
+                if (line != null && line.Mine) { start = line.Text; break; }
+            }
         chat.Project = Agents.Folder(home.Length > 0 ? home : chat.Folder);
         // Nach einem Zurückspulen stehen alte Zweige noch in der Datei. Es gilt der Weg vom Ende nach oben.
         var seen = new HashSet<string>();
@@ -207,9 +302,9 @@ static class Chats
             if (last.Length == 0) last = AgentJson.Str(d, "logicalParentUuid");
         }
         chat.Lines.Reverse();
-        var first = chat.Lines.Find(l => l.Mine);
-        if (title.Length == 0 && first != null) title = first.Text;
-        chat.Title = Regex.Replace(Agents.Clean(title, false), @"\s+", " ").Trim();
+        // selbst vergeben, von Claude vergeben, sonst die erste Nachricht
+        var first = chat.Lines.Find(l => l.Mine) ?? (chat.Lines.Count > 0 ? chat.Lines[0] : null);
+        chat.Title = Flat(own.Length > 0 ? own : title.Length > 0 ? title : start.Length > 0 ? start : first != null ? first.Text : "");
         return chat;
     }
 
@@ -232,7 +327,15 @@ static class Chats
         }
         if (mine)
         {
-            text = Regex.Replace(text, @"<system-reminder>.*?</system-reminder>", "", RegexOptions.Singleline).Trim();
+            text = Regex.Replace(text, @"<(system-reminder|system-note|session-context)\b[^>]*>.*?</\1>", "", RegexOptions.Singleline).Trim();
+            // Aus einem Projekt der Claude-App gesteuert: Die Nachricht des Benutzers steckt in einer Hülle
+            if (Regex.IsMatch(text, @"\A<(wake|coordinator-relay)\b"))
+            {
+                var parts = new List<string>();
+                foreach (Match hit in Regex.Matches(text, @"<message\b[^>]*\btrigger=""true""[^>]*>(.*?)</message>|<cited\b[^>]*\bauthor=""user""[^>]*>(.*?)</cited>", RegexOptions.Singleline))
+                    parts.Add(System.Net.WebUtility.HtmlDecode(hit.Groups[1].Value + hit.Groups[2].Value).Trim());
+                text = string.Join("\n\n", parts.ToArray());
+            }
             if (text.StartsWith("[Request interrupted") || Regex.IsMatch(text, @"\A<(command-|local-command|bash-|task-notification)")) return null;
         }
         else

@@ -4588,6 +4588,30 @@ Répondre dans une copie
 Responder en una copia
 Kopyada yanıtla
 Odpowiedz w kopii
+Neuere
+Newer
+Plus récents
+Más recientes
+Daha yeni
+Nowsze
+Ältere
+Older
+Plus anciens
+Más antiguos
+Daha eski
+Starsze
+{0} bis {1} von {2}
+{0} to {1} of {2}
+{0} à {1} sur {2}
+{0} a {1} de {2}
+{0} - {1} / {2}
+{0} do {1} z {2}
+Chats aus der Cloud und normale Chats mit Claude gibt es nur unter Claude-App.
+Chats from the cloud and normal chats with Claude are only under Claude app.
+Les discussions du cloud et les discussions normales avec Claude sont uniquement sous App Claude.
+Los chats de la nube y los chats normales con Claude solo están en App Claude.
+Buluttaki sohbetler ve Claude ile normal sohbetler yalnızca Claude uygulaması altında.
+Czaty z chmury i zwykłe czaty z Claude są tylko w Aplikacji Claude.
 Unterhaltungen
 Conversations
 Conversations
@@ -10967,7 +10991,7 @@ static class ItemPainter
     internal static readonly StringFormat Tight = MakeFormat();
 
     public class Part { public char Kind; public string Text; public float X, Y, W, Em; public int Font; public double Value; public string Id; public float H; public Action Click; public bool Guarded; public string Note = ""; public List<Part> Inside; public float Content; }       // Id = Knopf mit der Fläche W x H, Click = null: gerade gesperrt, Guarded = fragt zuerst nach dem Passwort       // T = Text, D = Ziffern, I = Wettersymbol, bei Musik: M = Text am Stück, C = Cover, B = Fortschritt, K = Knopf mit Symbol
-    public class Block { public readonly List<Part> Parts = new List<Part>(); public RectangleF Box; public string Key = ""; public NowPlaying Music; }
+    public class Block { public readonly List<Part> Parts = new List<Part>(); public RectangleF Box; public bool Top; public string Key = ""; public NowPlaying Music; }
 
     static StringFormat MakeFormat()
     {
@@ -11854,6 +11878,9 @@ class Stage : Control
     public ItemPainter.Part ButtonAt(Point p)
     {
         if (blocks == null) return null;
+        // Eine aufgeklappte Auswahl deckt zu, was darunter liegt
+        var top = Array.Find(blocks, k => k.Top && k.Box.Contains(p));
+        if (top != null) return ItemPainter.ButtonAt(top, p);
         for (int i = blocks.Length - 1; i >= 0; i--) { var b = ItemPainter.ButtonAt(blocks[i], p); if (b != null) return b; }
         return null;
     }
@@ -11875,6 +11902,7 @@ class Stage : Control
     // Mausrad über einem Chatverlauf; false = dort ist keiner
     public bool Wheel(Point at, int delta)
     {
+        if (Array.Exists(blocks ?? new ItemPainter.Block[0], k => k.Top && k.Box.Contains(at))) { Feed.From -= Math.Sign(delta); Step(); return true; }
         foreach (var k in blocks ?? new ItemPainter.Block[0])
         {
             var p = k.Parts.Find(q => q.Kind == 'V' && new RectangleF(q.X, q.Y, q.W, q.H).Contains(at));
@@ -11985,7 +12013,8 @@ class Stage : Control
 
     void Front(Graphics g, Rectangle clip)
     {
-        for (int i = 0; i < blocks.Length; i++) if (blocks[i].Box.IntersectsWith(clip)) ItemPainter.Draw(g, scene.Items[i], blocks[i], hot);
+        foreach (bool top in new[] { false, true })
+            for (int i = 0; i < blocks.Length; i++) if (blocks[i].Top == top && blocks[i].Box.IntersectsWith(clip)) ItemPainter.Draw(g, scene.Items[i], blocks[i], hot);
         Decorate(g);
         var lines = hint ?? (problem == null || still ? null : new[] { Lang.T(problem) });
         if (lines == null) return;

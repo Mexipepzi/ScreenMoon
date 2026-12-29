@@ -19,6 +19,7 @@ class FeedView
     public Action<IntPtr> Open = h => { };              // Fenster über den Bildschirmschoner holen
     public Action<Chat, bool> Write = (c, copy) => { };  // Nachricht tippen; true = in eine Kopie des Chats
     public Action<string> Launch = n => { };            // KI starten und ihr Fenster darüber holen
+    public int From;                                    // erster Chat in der Liste, sie lässt sich blättern
     public bool Menu;                                   // UNTERHALTUNGEN ist aufgeklappt
     public string Starting = "";                        // wird gerade gestartet
     public string Writing;                              // in diesem Chat wird gerade getippt
@@ -32,7 +33,7 @@ static class Feed
     const float SmallSize = 0.74f;
 
     // so sehen Flächen und Knöpfe aus, steht in Part.Value
-    const int Card = 0, Bubble = 1, Inset = 2, Own = 3;
+    const int Card = 0, Bubble = 1, Inset = 2, Own = 3, Solid = 4;
     const int Quiet = 0, Strong = 1, Option = 2, Unticked = 3, Ticked = 4, Entry = 5;
     public const string EntryId = "ki-text";
 
@@ -242,6 +243,7 @@ static class Feed
     }
 
     static string Clock(DateTime t) { return Local.Time(t, Local.Culture()); }
+    static string When(DateTime t) { return t.Date == DateTime.Today ? Clock(t) : t.ToString("d", Local.Culture()) + " " + Clock(t); }
 
     // Eine Meldung: bei Chatblasen steht der Absender darüber, sonst in der Karte
     static void Message(Sheet s, string from, string right, Action body)
@@ -415,7 +417,8 @@ static class Feed
         view.ChatId = Chats.Follow(view.ChatId);
         int at = Math.Max(0, chats.FindIndex(c => c.Id == view.ChatId));
         var chat = chats[at];
-        s.Line("Claude Code" + (chat.Project.Length > 0 ? " · " + chat.Project : ""), s.Small, it.SmallFont, true, Clock(chat.Changed));
+        s.Line("Claude Code" + (chat.Project.Length > 0 ? " · " + chat.Project : ""), s.Small, it.SmallFont, true, When(chat.Changed));
+        if (!view.Example) Chats.Show(chat);
         s.Gap(0.3f);
         var all = Lay(s, chat, s.Stage);
         s.Window(all.Key, all.Parts, all.High, ChatHigh[it.Chat] * s.Em, view);
@@ -444,7 +447,7 @@ static class Feed
         if (view.Writing != chat.Id) MenuButton(s, view);
     }
 
-    static void MenuButton(Sheet s, FeedView view) { s.Button("ki-chats", Lang.T("Unterhaltungen"), true, () => view.Menu = true); }
+    static void MenuButton(Sheet s, FeedView view) { s.Button("ki-chats", Lang.T("Unterhaltungen"), true, () => { view.Menu = true; view.From = 0; }); }
 
     // Andere Programme zeigen ihre Chats nur selbst. Hier gibt es das Fenster dazu.
     static void Elsewhere(Sheet s, FeedView view, string name)
@@ -468,8 +471,9 @@ static class Feed
         bool claude = source.Length == 0 || source == "Claude";
         Action<string> part = text => { s.EndRow(); s.Gap(0.25f); s.Line(text, s.Small, it.SmallFont, true); s.Gap(0.25f); };
         Action<string, string, bool, Action> pick = (id, text, on, click) => s.Button(id, text, false, click, on ? Strong : Quiet);
-        Action<string, string> choose = (from, project) => { Chats.Choose(from, project); view.ChatId = null; view.Scroll = view.High = 0; };
+        Action<string, string> choose = (from, project) => { Chats.Choose(from, project); view.ChatId = null; view.Scroll = view.High = view.From = 0; };
         s.Left = true;
+        s.Open(it.Bubbles ? 0.9f : 0);
         s.Line(Lang.T("Unterhaltungen"), s.Em, it.Font, false);
         s.Gap(0.4f);
         foreach (var n in AgentWindows.Names())
@@ -497,24 +501,38 @@ static class Feed
                 if (projects.FindAll(o => o.Project == name).Count > 1) name = Agents.Folder(c.Folder.Substring(0, Math.Max(0, c.Folder.TrimEnd('\\', '/').LastIndexOfAny(new[] { '\\', '/' })))) + "/" + name;
                 pick("ki-projekt-" + c.Place, Cut(name, 24), c.Place == Chats.Project, () => choose("", project.Place));
             }
-            part(Lang.T("Chat"));
             var mine = chats.FindAll(c => Chats.Project.Length == 0 || c.Place == Chats.Project);
+            view.From = Math.Max(0, Math.Min(view.From, mine.Count - ListLines));
+            int until = Math.Min(mine.Count, view.From + ListLines);
+            s.EndRow();
+            s.Gap(0.25f);
+            s.Line(Lang.T("Chat"), s.Small, it.SmallFont, true, mine.Count > ListLines ? Lang.T("{0} bis {1} von {2}", view.From + 1, until, mine.Count) : "");
+            s.Gap(0.25f);
             string now = Chats.Follow(view.ChatId) ?? (mine.Count > 0 ? mine[0].Id : "");
-            for (int i = 0; i < mine.Count && i < 5; i++)
+            for (int i = view.From; i < until; i++)
             {
                 var c = mine[i];
-                s.Choice("ki-chat-" + c.Id, Fit(c.Title, it.SmallFont, s.W / s.Small - 4), Clock(c.Changed) + (Chats.Project.Length == 0 && c.Project.Length > 0 ? " · " + c.Project : ""), () => { view.ChatId = c.Id; view.Scroll = view.High = 0; view.Menu = false; }, c.Id == now ? Ticked : Unticked);
+                s.Choice("ki-chat-" + c.Id, Fit(c.Title, it.SmallFont, s.W / s.Small - 4), When(c.Changed) + (Chats.Project.Length == 0 && c.Project.Length > 0 ? " · " + c.Project : ""), () => { view.ChatId = c.Id; view.Scroll = view.High = 0; view.Menu = false; }, c.Id == now ? Ticked : Unticked);
             }
+            if (mine.Count > ListLines)
+            {
+                s.Button("ki-neuere", Lang.T("Neuere"), false, view.From > 0 ? () => view.From -= ListLines : (Action)null);
+                s.Button("ki-aeltere", Lang.T("Ältere"), false, until < mine.Count ? () => view.From += ListLines : (Action)null);
+                s.EndRow();
+            }
+            // sonst sucht man sie hier vergeblich
+            foreach (var l in Wrap(Lang.T("Chats aus der Cloud und normale Chats mit Claude gibt es nur unter Claude-App."), it.SmallFont, s.W / s.Small)) s.Line(l, s.Small, it.SmallFont, true);
             if (mine.Count == 0) s.Line(Lang.T("Noch kein Chat mit Claude Code auf diesem PC"), s.Small, it.SmallFont, true);
         }
         s.EndRow();
         s.Gap(0.3f);
         s.Button("ki-chats-fertig", Lang.T("Fertig"), false, () => view.Menu = false);
-        s.EndRow();
+        s.Close(Solid, false);
         s.Left = false;
-        s.Inside = true;
+        s.Inside = s.Block.Top = true;
     }
 
+    const int ListLines = 5;
     static string Cut(string text, int most) { return text.Length > most ? text.Substring(0, most) + " …" : text; }
     static string Fit(string text, int font, float wide) { var l = Wrap(text, font, wide); return l.Count > 1 ? l[0].TrimEnd() + " …" : text; }
 
@@ -647,6 +665,13 @@ static class Feed
     {
         int look = (int)p.Value;
         if (look == Inset) { Shape(g, it, p.Em * 0.6f, p.X, p.Y, p.W, p.H, p.Em * 0.45f, false, Faint(26, it.Fore), Color.Empty, 0); return; }
+        // Die Auswahl ist größer als das Element und liegt über allem, was darunter ist
+        if (look == Solid)
+        {
+            float room = it.Bubbles ? 0 : p.Em * 0.9f;
+            Shape(g, it, p.Em, p.X - room, p.Y - room, p.W + 2 * room, p.H + 2 * room, p.Em * 0.95f, false, Color.FromArgb(255, it.Back.A > 0 ? it.Back : Color.Black), it.Frame == SceneItem.NoFrame ? Color.Empty : Faint(40, it.Fore), Math.Max(1, p.Em * 0.04f));
+            return;
+        }
         if (look == Own) { Shape(g, it, p.Em, p.X, p.Y, p.W, p.H, p.Em * 0.95f, false, Faint(58, it.Fore), Color.Empty, 0); return; }
         bool filled = it.Back.A > 0, strong = it.Frame == SceneItem.Strong;
         var line = it.Frame == SceneItem.NoFrame || (!filled && !strong && look == Card) ? Color.Empty : Faint(strong ? 255 : filled ? 40 : 110, it.Fore);
