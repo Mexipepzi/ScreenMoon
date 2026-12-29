@@ -27,7 +27,7 @@ All features listed here are included in the [latest version](../../releases/lat
 - Every font installed in Windows, and a second one for the date and the smaller texts. With the DIGITAL font, a date made of numbers looks like the clock
 - Design it with the mouse: drag everything anywhere in the preview, pull a corner to resize, everything snaps into place, undo with Ctrl + Z
 - Windows notifications, if you want: the latest one to six, with their text or only the name of the app
-- AI, if you want: read what Claude Code asks and answer it right there (allow, deny or pick an option), read its finished answers. Show the chat, scroll through the last messages, write back, and switch between AIs, projects and chats. An optional button brings the window of Claude, ChatGPT and others on top of the screensaver
+- AI, if you want: read what Claude Code asks and answer it right there (allow, deny or pick an option), read its finished answers. Show the chat, scroll through the last messages, write back, and switch between AIs, projects and chats. Claude projects, ChatGPT and Gemini open as a small pop-up on top of the screensaver. An optional button brings the window of Claude, ChatGPT and others on top of the screensaver
 - Notifications and AI as cards or chat bubbles: round, square or in pixel style with the pixel size you like, and a background as transparent as you want
 - With a screensaver password, notifications and AI stay hidden until you enter it, unless you choose to show them. Answering and opening windows always needs the password
 - Background: a color, your own picture or video, a starry sky or digital rain
