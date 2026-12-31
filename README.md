@@ -39,6 +39,15 @@ All features listed here are included in the [latest version](../../releases/lat
 - Optional password of your own to end the screensaver. ScreenMoon stores only a salted hash. If you forget it, lock Windows and sign in. This keeps curious people out, but it does not replace the Windows lock (Win + L)
 - Clocks are set by an atomic clock over the internet (NTP, PTB in Germany). Windows measures time in steps of 100 nanoseconds, so the last two digits of the nanoseconds are estimated
 
+### Elements on the desktop
+
+- Keep any element of the screensaver on your desktop all the time, for example the lyrics at the top right or a clock on your second monitor. Each monitor has its own layout (Settings > Desktop)
+- Clicks go through to whatever is behind. Hold Ctrl + Shift (or Ctrl + Alt) to use the buttons of the music and AI elements
+- In front of all windows or behind them
+- If you want, elements fade while the mouse is over them, hide in full screen and stay out of screenshots and screen sharing (Windows 10 version 2004 or newer, older versions show a black area instead)
+- Show or hide everything with a hotkey (AltGr + F12)
+- Games in exclusive full screen cover the elements. In a borderless window they stay visible, if you switch off hiding in full screen
+
 ### Share settings
 
 - Export and import in the System tab: choose whole tabs or single settings, give the package a name and copy it as a code or as a link
@@ -78,7 +87,7 @@ ScreenMoon loads [the list](presets/community.json) about once a day. If you tur
 
 ## Weather and time
 
-Weather and place search come from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). ScreenMoon only sends the coordinates of the places you chose and the text you type into the place search. It asks for the weather only while a screensaver with weather or its preview is on screen. While a clock with seconds is on screen, it asks a time server for the exact time, at most once an hour.
+Weather and place search come from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). ScreenMoon only sends the coordinates of the places you chose and the text you type into the place search. It asks for the weather only while a weather element is on screen, in the screensaver, its preview or on the desktop. While a clock with seconds is on screen, it asks a time server for the exact time, at most once an hour.
 
 ## Use at your own risk
 
@@ -129,7 +138,7 @@ ScreenMoon has no account, no ads and no usage statistics. The full [privacy pol
 | Service | When | What is sent | Turn it off |
 | --- | --- | --- | --- |
 | GitHub | About once a day: looks for a new version and the list of community presets. When you open the About tab: names and pictures of the contributors | Nothing about you or your settings, only the version of ScreenMoon | Settings > System, check for updates. Without it, the preset list is not loaded either |
-| [Open-Meteo](https://open-meteo.com/) | Only for a screensaver with weather and when you search for a place | The coordinates of the places you chose, the text of your search | Do not use weather |
+| [Open-Meteo](https://open-meteo.com/) | Only while a weather element is on screen (screensaver or desktop) and when you search for a place | The coordinates of the places you chose, the text of your search | Do not use weather |
 | [LRCLIB](https://lrclib.net/) | Only with the lyrics element and after you switched on lyrics from the internet, once per song. Not in the Store version | Title and artist of the current song, the version number | Lyrics element > Source |
 | Time servers (PTB, Cloudflare, Microsoft) | Only while a clock with seconds is on screen, at most once an hour | A time request without personal data | Do not show seconds |
 
