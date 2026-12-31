@@ -5583,7 +5583,11 @@ class Settings
         if (scene != null) s.Scene = scene;
         if (!pauseKey) s.FreeKey(5);
         if (!blackKey) s.FreeKey(6);
-        if (!deskKey) s.FreeKey(7);
+        if (!deskKey)
+        {
+            s.FreeKey(7);
+            if (s.Keys[7].Key == 0) { s.Keys[7] = new Hotkey(7, 0x7B); s.FreeKey(7); }     // AltGr+F12 ist vergeben: mit Umschalt dazu
+        }
         if (s.TrayName.Length == 0 || s.TrayName == "Dimmer") s.TrayName = "ScreenMoon";      // so hieß das Programm früher
         return s;
     }
