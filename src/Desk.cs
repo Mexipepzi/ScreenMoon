@@ -156,7 +156,7 @@ class DeskBoard
         foreach (var i in scene.Items)
         {
             Atomic |= i.Clock && i.Precision >= 2;
-            Pace = Math.Min(Pace, i.Clock ? i.Precision >= 4 ? 30 : i.Precision == 3 ? 40 : i.Precision == 2 ? 100 : 500 : i.Weather ? 500 : i.Lyrics && i.Range ? 40 : 100);
+            Pace = Math.Min(Pace, i.Clock ? i.Precision >= 4 ? 30 : i.Precision == 3 ? 40 : i.Precision == 2 ? 100 : 500 : i.Weather ? 500 : LyricsPainter.Lively(i) ? 40 : 100);
             var w = new DeskWindow(behind, secret) { Down = Down, Up = Up, OverButton = () => hot != null };
             w.Wheel = Wheel;
             windows.Add(w);
@@ -207,7 +207,7 @@ class DeskBoard
         var front = new Bitmap(r.Width, r.Height, PixelFormat.Format32bppPArgb);
         using (var g = Graphics.FromImage(front)) { g.TranslateTransform(-r.X, -r.Y); ItemPainter.Draw(g, it, blocks[i], hot); }
         // Ohne Fläche dahinter braucht die Schrift einen Rand, sonst ist Weiß auf einem weißen Fenster nicht zu lesen
-        bool edge = it.Back.A == 0;
+        bool edge = it.Back.A == 0 && !(it.Lyrics && it.Look.Edge != LyricsLook.NoEdge);
         if (!edge && !usable) return front;
         var all = new Bitmap(r.Width, r.Height, PixelFormat.Format32bppPArgb);
         using (front)

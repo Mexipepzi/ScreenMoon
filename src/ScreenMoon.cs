@@ -5307,7 +5307,307 @@ No lyrics found
 Aucune parole trouvée
 No se encontró la letra
 Şarkı sözü bulunamadı
-Nie znaleziono tekstu";
+Nie znaleziono tekstu
+FERTIGE STILE …
+READY STYLES …
+STYLES PRÊTS …
+ESTILOS LISTOS …
+HAZIR STİLLER …
+GOTOWE STYLE …
+FALSCHER TEXT? …
+WRONG LYRICS? …
+MAUVAIS TEXTE ? …
+¿LETRA ERRÓNEA? …
+SÖZLER YANLIŞ MI? …
+ZŁY TEKST? …
+ABLAUF
+MOTION
+ANIMATION
+MOVIMIENTO
+HAREKET
+RUCH
+AUFBAU
+LAYOUT
+MISE EN PAGE
+DISEÑO
+DÜZEN
+UKŁAD
+KARAOKE
+KARAOKE
+KARAOKÉ
+KARAOKE
+KARAOKE
+KARAOKE
+KINO
+CINEMA
+CINÉMA
+CINE
+SİNEMA
+KINO
+NEON
+NEON
+NÉON
+NEÓN
+NEON
+NEON
+ALBUM
+ALBUM
+ALBUM
+ÁLBUM
+ALBÜM
+ALBUM
+SCHREIBMASCHINE
+TYPEWRITER
+MACHINE À ÉCRIRE
+MÁQUINA DE ESCRIBIR
+DAKTİLO
+MASZYNA DO PISANIA
+GROSS UND FETT
+BIG AND BOLD
+GRAND ET GRAS
+GRANDE Y NEGRITA
+BÜYÜK VE KALIN
+DUŻY I GRUBY
+KURSIV
+ITALIC
+ITALIQUE
+CURSIVA
+İTALİK
+KURSYWA
+GROSSBUCHSTABEN
+ALL CAPS
+MAJUSCULES
+MAYÚSCULAS
+BÜYÜK HARF
+WIELKIE LITERY
+LAUFWEITE
+LETTER SPACING
+ESPACEMENT
+ENTRE LETRAS
+HARF ARALIĞI
+ODSTĘP LITER
+FARBEN AUS COVER
+COVER COLORS
+COULEUR ALBUM
+COLOR DEL DISCO
+KAPAK RENKLERİ
+KOLORY OKŁADKI
+FARBVERLAUF
+GRADIENT
+DÉGRADÉ
+DEGRADADO
+RENK GEÇİŞİ
+GRADIENT
+RUHIG
+STILL
+FIXE
+FIJO
+SABİT
+STAŁY
+WANDERND
+MOVING
+ANIMÉ
+EN MOVIMIENTO
+HAREKETLİ
+RUCHOMY
+ZWEITE FARBE
+SECOND COLOR
+DEUXIÈME COULEUR
+SEGUNDO COLOR
+İKİNCİ RENK
+DRUGI KOLOR
+EFFEKT
+EFFECT
+EFFET
+EFECTO
+EFEKT
+EFEKT
+KONTUR
+OUTLINE
+CONTOUR
+CONTORNO
+KONTUR
+KONTUR
+SCHATTEN
+SHADOW
+OMBRE
+SOMBRA
+GÖLGE
+CIEŃ
+LEUCHTEN
+GLOW
+LUEUR
+BRILLO
+PARLAMA
+POŚWIATA
+STÄRKE
+STRENGTH
+INTENSITÉ
+INTENSIDAD
+GÜÇ
+SIŁA
+ANDERE BLASSER
+FADE OTHERS
+AUTRES PÂLES
+OTRAS TENUES
+DİĞERLERİ SOLUK
+BLEDSZE INNE
+ÜBERBLENDEN
+FADE
+FONDU
+FUNDIDO
+SOLMA
+PRZENIKANIE
+ZOOM
+ZOOM
+ZOOM
+ZOOM
+YAKINLAŞMA
+ZOOM
+TIPPEN
+TYPING
+FRAPPE
+ESCRIBIR
+YAZMA
+PISANIE
+VON DER SEITE
+FROM THE SIDE
+DE CÔTÉ
+DESDE EL LADO
+YANDAN
+Z BOKU
+TEMPO
+SPEED
+VITESSE
+VELOCIDAD
+HIZ
+TEMPO
+IN PAUSEN
+IN BREAKS
+PENDANT PAUSE
+EN PAUSAS
+ARALARDA
+W PRZERWACH
+NOTE
+NOTE
+NOTE
+NOTA
+NOTA
+NUTA
+PUNKTE
+DOTS
+POINTS
+PUNTOS
+NOKTALAR
+KROPKI
+NICHTS
+NOTHING
+RIEN
+NADA
+HİÇBİR ŞEY
+NIC
+TITEL AM ANFANG
+TITLE AT START
+TITRE AU DÉBUT
+TÍTULO AL INICIO
+BAŞTA ŞARKI ADI
+TYTUŁ NA POCZĄTKU
+SIE STEHT
+ITS POSITION
+SA POSITION
+SU POSICIÓN
+KONUMU
+JEGO POZYCJA
+OBEN
+TOP
+EN HAUT
+ARRIBA
+ÜSTTE
+U GÓRY
+IN DER MITTE
+CENTER
+AU CENTRE
+EN EL CENTRO
+ORTADA
+NA ŚRODKU
+UNTEN
+BOTTOM
+EN BAS
+ABAJO
+ALTTA
+NA DOLE
+BREITE
+WIDTH
+LARGEUR
+ANCHO
+GENİŞLİK
+SZEROKOŚĆ
+ZEILENABSTAND
+LINE SPACING
+INTERLIGNE
+INTERLINEADO
+SATIR ARALIĞI
+ODSTĘP WIERSZY
+SPIEL ZUERST DAS LIED AB, DAS DU ÄNDERN WILLST.
+PLAY THE SONG YOU WANT TO CHANGE FIRST.
+LANCE D'ABORD LE TITRE À MODIFIER.
+PRIMERO REPRODUCE LA CANCIÓN QUE QUIERES CAMBIAR.
+ÖNCE DEĞİŞTİRMEK İSTEDİĞİN ŞARKIYI ÇAL.
+NAJPIERW WŁĄCZ PIOSENKĘ, KTÓRĄ CHCESZ ZMIENIĆ.
+Text für dieses Lied
+Lyrics for this song
+Paroles pour ce titre
+Letra para esta canción
+Bu şarkının sözleri
+Tekst tej piosenki
+SUCHEN
+SEARCH
+CHERCHER
+BUSCAR
+ARA
+SZUKAJ
+SUCHT …
+SEARCHING …
+RECHERCHE …
+BUSCANDO …
+ARANIYOR …
+SZUKAM …
+OFFLINE
+OFFLINE
+HORS LIGNE
+SIN CONEXIÓN
+ÇEVRİMDIŞI
+OFFLINE
+VON SELBST WÄHLEN
+CHOOSE AUTOMATICALLY
+CHOIX AUTOMATIQUE
+ELEGIR AUTOMÁTICAMENTE
+OTOMATİK SEÇ
+WYBIERZ AUTOMATYCZNIE
+KEINEN TEXT ZEIGEN
+SHOW NO LYRICS
+NE PAS AFFICHER DE PAROLES
+NO MOSTRAR LETRA
+SÖZ GÖSTERME
+NIE POKAZUJ TEKSTU
+BISHERIGE WAHL
+PREVIOUS CHOICE
+CHOIX PRÉCÉDENT
+ELECCIÓN ANTERIOR
+ÖNCEKİ SEÇİM
+POPRZEDNI WYBÓR
+OHNE ZEITEN
+NO TIMING
+SANS MINUTAGE
+SIN TIEMPOS
+ZAMANSIZ
+BEZ CZASÓW
+VERSATZ FÜR DIESES LIED
+OFFSET FOR THIS SONG
+DÉCALAGE POUR CE TITRE
+DESFASE PARA ESTA CANCIÓN
+BU ŞARKI İÇİN KAYDIRMA
+PRZESUNIĘCIE DLA TEJ PIOSENKI";
 }
 
 // ================================================================ Einstellungen
@@ -5530,6 +5830,7 @@ class Settings
                 case "kiprojekt": Chats.Project = val; break;
                 case "kilink": Chats.AddLink(val); break;
                 case "songtexte": ReadLyrics(val); break;
+                case "songtext": LyricsData.AddPick(val); break;
                 case "farbenan": s.ColorsOn = val == "1"; break;
                 case "startanimationimmer": s.IntroAlways = val == "1"; break;
                 case "animationen": if (int.TryParse(val, out n)) s.Motion = Clamp(n, 0, 2); break;
@@ -5640,6 +5941,7 @@ class Settings
         if (Chats.Project.Length > 0) sb.Append("KiProjekt=" + Chats.Project + "\r\n");
         foreach (var l in Chats.Links) sb.Append("KiLink=" + l.Line + "\r\n");
         if (LyricsData.Ready) sb.Append("Songtexte=" + (LyricsData.Online ? 1 : 0) + "|" + LyricsData.Folder + "\r\n");
+        foreach (var l in LyricsData.PickLines) sb.Append("Songtext=" + l + "\r\n");
         sb.Append("FarbenAn=" + (ColorsOn ? 1 : 0) + "\r\n");
         sb.Append("StartanimationImmer=" + (IntroAlways ? 1 : 0) + "\r\n");
         sb.Append("Animationen=" + Motion + "\r\n");
@@ -11065,7 +11367,8 @@ class SceneItem
     public int Chat;                        // KI: Verlauf zeigen, 0 = aus, 1 bis 3 = klein, mittel, groß
     public int Form, Frame, Grain = 5;      // dort: Form und Rahmen der Flächen; Grain = Rundung oder Pixelgröße, 1 bis 10
 
-    public int Lines = 2, Align = 1, Shift;  // Songtext: Nummer in LyricsPainter.Counts, 0 = links bis 2 = rechts, Zehntelsekunden früher; Form = Hervorhebung, Range = gleitend
+    public int Lines = 2, Align = 1, Shift;  // Songtext: Nummer in LyricsPainter.Counts, 0 = links bis 2 = rechts, Zehntelsekunden früher; Form = Hervorhebung, Range = mit Übergang
+    public LyricsLook Look = new LyricsLook();           // Songtext: alles Weitere
 
     public const double MinSize = 0.015, MaxSize = 0.6;
 
@@ -11077,7 +11380,7 @@ class SceneItem
             var f = new List<string>
             {
                 Names[(int)Kind], Whole(X), Whole(Y), Whole(Size), ItemPainter.FontKey(Font) + (Font2 < 0 ? "" : ";" + ItemPainter.FontKey(Font2)), Scene.Hex(Fore), Scene.Hex(Back), b(ShowPlace),
-                Agents || Notices ? (Clear + (Bubbles ? 1000 : 0) + Form * 10000 + Grain * 100000 + Frame * 10000000 + Chat * 100000000).ToString() : Lyrics ? (Form + 10 * (Shift + 50)).ToString() : b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : Lyrics ? Lines.ToString() : b(Icon), Clock ? Date.ToString() : Lyrics ? Align.ToString() : b(Words), b(Range), b(Wind)
+                Agents || Notices ? (Clear + (Bubbles ? 1000 : 0) + Form * 10000 + Grain * 100000 + Frame * 10000000 + Chat * 100000000).ToString() : Lyrics ? (Form + 10 * (Shift + 50)).ToString() : b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : Lyrics ? Lines.ToString() : b(Icon), Clock ? Date.ToString() : Lyrics ? Align.ToString() : b(Words), b(Range), Lyrics ? Look.Line : b(Wind)
             };
             if (Place != null) f.AddRange(new[] { Uri.EscapeDataString(Place.Name), Place.Num(Place.Lat), Place.Num(Place.Lon), Uri.EscapeDataString(Place.Zone) });
             return string.Join("|", f.ToArray());
@@ -11122,6 +11425,7 @@ class SceneItem
         }
         i.Range = f[11] == "1";
         i.Wind = f[12] == "1";
+        if (i.Lyrics) i.Look = LyricsLook.Parse(f[12]);
         if (f.Length == 17)
         {
             var p = new Place();
@@ -11545,7 +11849,7 @@ static class ItemPainter
     }
 
     // Fehlt eine Schrift auf diesem PC, kommt die moderne
-    static FontFamily Family(int font)
+    internal static FontFamily Family(int font)
     {
         FontFamily f;
         if (families.TryGetValue(font, out f)) return f;
@@ -11555,7 +11859,7 @@ static class ItemPainter
     }
 
     // manche Schriften gibt es nur fett oder nur kursiv
-    static FontStyle Style(FontFamily f)
+    internal static FontStyle Style(FontFamily f)
     {
         foreach (var s in new[] { FontStyle.Regular, FontStyle.Bold, FontStyle.Italic }) if (f.IsStyleAvailable(s)) return s;
         return FontStyle.Bold | FontStyle.Italic;
@@ -11881,6 +12185,7 @@ static class ItemPainter
     // hot = Knopf unter der Maus
     public static void Draw(Graphics g, SceneItem it, Block block, string hot)
     {
+        if (it.Lyrics) { LyricsPainter.Draw(g, it, block); return; }
         g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
         g.SmoothingMode = SmoothingMode.AntiAlias;
         g.PixelOffsetMode = PixelOffsetMode.Half;
@@ -11889,7 +12194,7 @@ static class ItemPainter
             foreach (var p in block.Parts)
             {
                 if (p.Kind == 'I') { WeatherIcon(g, p.Text[0] - '0', p.Text[1] == 'd', new RectangleF(p.X, p.Y + p.Em * (Ascent(p.Font) - 0.97f), p.Em * 1.1f, p.Em * 1.1f), it.Fore); continue; }
-                if (p.Kind != 'T' && p.Kind != 'D') { if (it.Music) DrawMusic(g, it, block, p, brush, hot); else if (it.Lyrics) LyricsPainter.Draw(g, it, p); else Feed.Draw(g, it, p, brush, hot); continue; }
+                if (p.Kind != 'T' && p.Kind != 'D') { if (it.Music) DrawMusic(g, it, block, p, brush, hot); else Feed.Draw(g, it, p, brush, hot); continue; }
                 var font = Get(p.Font, p.Em);
                 float x = p.X, y = p.Y + Lift(p.Font) * p.Em;
                 if (p.Kind == 'T') { g.DrawString(p.Text, font, brush, x, y, Tight); continue; }
@@ -12060,6 +12365,34 @@ class Cover
             g.DrawImage(source, new Rectangle(0, 0, side, side), part.X, part.Y, part.Width, part.Height, GraphicsUnit.Pixel, edge);
         }
         return b;
+    }
+
+    // die kräftigste Farbe des Bildes, leer = grau. Nur vom Fenster aus aufrufen
+    Color? accent;
+    public Color Accent
+    {
+        get
+        {
+            if (accent.HasValue) return accent.Value;
+            var weight = new double[12];
+            var sum = new double[12, 3];
+            const int Side = 32;
+            using (var small = Scale(image, new Rectangle(0, 0, image.Width, image.Height), Side))
+                for (int i = 0; i < Side * Side; i++)
+                {
+                    var c = small.GetPixel(i % Side, i / Side);
+                    double max = Math.Max(c.R, Math.Max(c.G, c.B)), much = max - Math.Min(c.R, Math.Min(c.G, c.B));
+                    if (much < 30) continue;
+                    double w = much * much * max;
+                    int hue = (int)(c.GetHue() / 30) % 12;
+                    weight[hue] += w;
+                    sum[hue, 0] += c.R * w; sum[hue, 1] += c.G * w; sum[hue, 2] += c.B * w;
+                }
+            int best = 0;
+            for (int i = 1; i < 12; i++) if (weight[i] > weight[best]) best = i;
+            accent = weight[best] <= 0 ? Color.Empty : Color.FromArgb(255, (int)(sum[best, 0] / weight[best]), (int)(sum[best, 1] / weight[best]), (int)(sum[best, 2] / weight[best]));
+            return accent.Value;
+        }
     }
 
     // merkt sich die letzte Größe; nur vom Fenster aus aufrufen
@@ -12346,7 +12679,7 @@ class Stage : Control
         if (still) return;
         int finest = 0;
         foreach (var i in scene.Items) if (i.Clock) finest = Math.Max(finest, i.Precision);
-        timer.Interval = finest >= 4 ? 15 : finest == 3 || Moving || scene.Items.Exists(i => i.Lyrics && i.Range) ? 40 : 100;
+        timer.Interval = finest >= 4 ? 15 : finest == 3 || Moving || scene.Items.Exists(LyricsPainter.Lively) ? 40 : 100;
         timer.Enabled = Visible && IsHandleCreated;
         atomic = finest >= 2;
         if (timer.Enabled && atomic) AtomTime.Refresh();
@@ -14172,27 +14505,109 @@ class SceneForm : TermForm
         LookRows(p, l, "SCHRIFT TEXT", 132);
     }
 
+    static readonly string[] Steps = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10" };
+
+    // Regler mit Zahl und Balken, 46 hoch
+    void Slider(Panel p, List<Action<SceneItem>> load, string label, int y, int lo, int hi, Func<int, string> format, Func<SceneItem, int> get, Action<SceneItem, int> set)
+    {
+        var v = new TermValue(label, null, 0, 0, y, Side, 46);
+        v.SetRange(lo, hi, lo);
+        v.Format = format;
+        v.ValueChanged += (s, e) => Change(label, i => set(i, v.Value));
+        load.Add(i => v.Value = get(i));
+        p.Controls.Add(v);
+    }
+
+    void Colors(Panel p, List<Action<SceneItem>> load, string label, bool none, int y, Func<SceneItem, Color> get, Action<SceneItem, Color> set)
+    {
+        var v = new TermColors(label, none, 0, y, Side);
+        v.ValueChanged += (s, e) => Change(label, i => set(i, v.Value));
+        load.Add(i => v.Value = get(i));
+        p.Controls.Add(v);
+    }
+
     void BuildLyrics()
     {
         var p = lyrics;
         var l = loadLyrics;
+        p.Height += Theme.Px(24);
         p.Controls.Add(Theme.MakeLabel("> SONGTEXT", Theme.Fg, 0, 0));
-        p.Controls.Add(new TermLeader("QUELLE", 0, 22, 144, 24));
-        var source = new TermButton("", 150, 22, Side - 150, 24);
+        var styles = new TermButton("FERTIGE STILE …", 150, 0, Side - 150, 24);
+        var menu = new TermMenu();
+        for (int n = 0; n < LyricsLook.StyleNames.Length; n++)
+        {
+            int style = n;
+            menu.Items.Add(Lang.T(LyricsLook.StyleNames[n]), null, delegate { Change("stil" + marks.Count, i => LyricsLook.Style(i, style)); LoadValues(); });
+        }
+        menu.Style();
+        styles.Click += (s, e) => menu.Show(styles, new Point(0, styles.Height));
+        Disposed += delegate { menu.Dispose(); };
+        p.Controls.Add(styles);
+        var source = new TermButton("", 0, 28, 166, 24);
         source.Click += (s, e) => PickLyrics();
-        l.Add(i => source.Text = !LyricsData.Ready ? Lang.T("WÄHLEN …") : (LyricsData.Online ? "LRCLIB" : "") + (LyricsData.Online && LyricsData.Folder.Length > 0 ? " + " : "") + (LyricsData.Folder.Length > 0 ? Lang.T("ORDNER") : ""));
+        l.Add(i => source.Text = Lang.T("QUELLE") + ": " + (!LyricsData.Ready ? Lang.T("KEINE") : (LyricsData.Online ? "LRCLIB" : "") + (LyricsData.Online && LyricsData.Folder.Length > 0 ? " + " : "") + (LyricsData.Folder.Length > 0 ? Lang.T("ORDNER") : "")));
         p.Controls.Add(source);
-        Choice(p, l, "ZEILEN", Array.ConvertAll(LyricsPainter.Counts, n => n.ToString()), 47, i => i.Lines, (i, v) => i.Lines = v);
-        Choice(p, l, "AUSRICHTUNG", new[] { "LINKS", "MITTE", "RECHTS" }, 71, i => i.Align, (i, v) => i.Align = v);
-        Choice(p, l, "AKTUELLE ZEILE", new[] { "GRÖSSER", "HELLER", "WIE ALLE" }, 95, i => i.Form, (i, v) => i.Form = v);
-        Choice(p, l, "WECHSEL", new[] { "SPRINGEND", "GLEITEND" }, 119, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
-        var shift = new TermValue("VERSATZ", null, 0, 0, 143, Side, 46);
-        shift.SetRange(-50, 50, 0);
-        shift.Format = v => (v > 0 ? "+" : "") + (v / 10.0).ToString("0.0", Lang.Culture) + " s";
-        shift.ValueChanged += (s, e) => Change("versatz", i => i.Shift = -shift.Value);
-        l.Add(i => shift.Value = -i.Shift);
-        p.Controls.Add(shift);
-        LookRows(p, l, "ANDERE ZEILEN", 195);
+        var other = new TermButton("FALSCHER TEXT? …", 174, 28, Side - 174, 24);
+        other.Click += (s, e) => OtherLyrics();
+        p.Controls.Add(other);
+
+        var pages = new Panel[4];
+        var tabs = new TermTabs(new[] { "SCHRIFT", "FARBE", "ABLAUF", "AUFBAU" }, 0, 58, Side, 24);
+        for (int n = 0; n < pages.Length; n++)
+        {
+            pages[n] = new Panel { Location = new Point(0, 88), Size = new Size(Side, 322), BackColor = Theme.Bg, Visible = n == 0 };
+            p.Controls.Add(pages[n]);
+        }
+        tabs.SelectedChanged += (s, e) => { for (int n = 0; n < pages.Length; n++) pages[n].Visible = n == tabs.Selected; };
+        p.Controls.Add(tabs);
+        Func<int, string> percent = v => v + " %";
+
+        var q = pages[0];
+        FontRow(q, l, "SCHRIFT", false, 0);
+        FontRow(q, l, "ANDERE ZEILEN", true, 27);
+        Slider(q, l, "GRÖSSE", 56, 15, 600, v => (v / 10.0).ToString("0.0", Lang.Culture) + " %", i => (int)Math.Round(i.Size * 1000), (i, v) => i.Size = v / 1000.0);
+        Choice(q, l, "FETT", OffOn, 106, i => i.Look.Bold ? 1 : 0, (i, v) => i.Look.Bold = v == 1);
+        Choice(q, l, "KURSIV", OffOn, 131, i => i.Look.Italic ? 1 : 0, (i, v) => i.Look.Italic = v == 1);
+        Choice(q, l, "GROSSBUCHSTABEN", OffOn, 156, i => i.Look.Caps ? 1 : 0, (i, v) => i.Look.Caps = v == 1);
+        Slider(q, l, "LAUFWEITE", 183, 0, 50, percent, i => i.Look.Letters, (i, v) => i.Look.Letters = v);
+
+        q = pages[1];
+        Colors(q, l, "SCHRIFTFARBE", false, 0, i => i.Fore, (i, v) => i.Fore = v);
+        Colors(q, l, "AKTUELLE ZEILE", true, 48, i => i.Look.Now, (i, v) => i.Look.Now = v);
+        Choice(q, l, "FARBEN AUS COVER", OffOn, 97, i => i.Look.Cover ? 1 : 0, (i, v) => i.Look.Cover = v == 1);
+        Choice(q, l, "FARBVERLAUF", new[] { "AUS", "RUHIG", "WANDERND" }, 122, i => i.Look.Fill, (i, v) => i.Look.Fill = v);
+        Colors(q, l, "ZWEITE FARBE", false, 148, i => i.Look.Second, (i, v) => i.Look.Second = v);
+        Choice(q, l, "EFFEKT", new[] { "KEINER", "KONTUR", "SCHATTEN", "LEUCHTEN" }, 198, i => i.Look.Edge, (i, v) => i.Look.Edge = v);
+        Choice(q, l, "STÄRKE", Steps, 223, i => i.Look.Strength - 1, (i, v) => i.Look.Strength = v + 1);
+        Slider(q, l, "ANDERE BLASSER", 250, 0, 100, percent, i => i.Look.Pale, (i, v) => i.Look.Pale = v);
+
+        q = pages[2];
+        Choice(q, l, "WECHSEL", new[] { "SPRINGEND", "GLEITEND", "ÜBERBLENDEN", "ZOOM", "TIPPEN", "VON DER SEITE" }, 0, i => i.Range ? i.Look.Move + 1 : 0, (i, v) => { i.Range = v > 0; if (v > 0) i.Look.Move = v - 1; });
+        Choice(q, l, "TEMPO", Steps, 25, i => i.Look.Tempo - 1, (i, v) => i.Look.Tempo = v + 1);
+        Choice(q, l, "KARAOKE", OffOn, 50, i => i.Look.Karaoke ? 1 : 0, (i, v) => i.Look.Karaoke = v == 1);
+        Choice(q, l, "IN PAUSEN", new[] { "NOTE", "PUNKTE", "NICHTS" }, 75, i => i.Look.Pause, (i, v) => i.Look.Pause = v);
+        Choice(q, l, "TITEL AM ANFANG", OffOn, 100, i => i.Look.Title ? 1 : 0, (i, v) => i.Look.Title = v == 1);
+        Slider(q, l, "VERSATZ", 127, -50, 50, v => (v > 0 ? "+" : "") + (v / 10.0).ToString("0.0", Lang.Culture) + " s", i => -i.Shift, (i, v) => i.Shift = -v);
+
+        q = pages[3];
+        Choice(q, l, "ZEILEN", Array.ConvertAll(LyricsPainter.Counts, n => n.ToString()), 0, i => i.Lines, (i, v) => i.Lines = v);
+        Choice(q, l, "AUSRICHTUNG", new[] { "LINKS", "MITTE", "RECHTS" }, 24, i => i.Align, (i, v) => i.Align = v);
+        Choice(q, l, "AKTUELLE ZEILE", new[] { "GRÖSSER", "HELLER", "WIE ALLE" }, 48, i => i.Form, (i, v) => i.Form = v);
+        Choice(q, l, "SIE STEHT", new[] { "OBEN", "IN DER MITTE", "UNTEN" }, 72, i => i.Look.Focus, (i, v) => i.Look.Focus = v);
+        Slider(q, l, "BREITE", 98, 8, 50, v => v.ToString(), i => i.Look.Wide, (i, v) => i.Look.Wide = v);
+        Slider(q, l, "ZEILENABSTAND", 146, 0, 200, percent, i => i.Look.Gap, (i, v) => i.Look.Gap = v);
+        Colors(q, l, "HINTERGRUND", true, 194, i => i.Back, (i, v) => i.Back = v);
+        Slider(q, l, "DURCHSICHTIG", 242, 0, 100, percent, i => i.Look.Clear, (i, v) => i.Look.Clear = v);
+        Choice(q, l, "RUNDUNG", new[] { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10" }, 290, i => i.Look.Round, (i, v) => i.Look.Round = v);
+    }
+
+    // anderer Text oder Versatz für das Lied, das gerade läuft
+    void OtherLyrics()
+    {
+        var now = Media.Get();
+        if (now == null || !LyricsData.Ready) { hint.Text = Lang.T(now == null ? "SPIEL ZUERST DAS LIED AB, DAS DU ÄNDERN WILLST." : "WÄHLE RECHTS EINE QUELLE, SONST BLEIBT DAS FELD LEER."); return; }
+        using (var f = new LyricsPickForm(now)) f.ShowDialog(this);
+        stage.Changed();
     }
 
     void PickLyrics()

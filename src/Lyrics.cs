@@ -21,7 +21,8 @@ namespace ScreenMoon
 // Ein Songtext. Ohne Zeiten (Timed = false) läuft er gleichmäßig mit.
 class Song
 {
-    public struct Row { public double At; public string Text; }
+    // Words = wann welches Wort beginnt (Zeichen in Text, Sekunde), null = unbekannt
+    public struct Row { public double At; public string Text; public List<KeyValuePair<int, double>> Words; }
     public readonly List<Row> Rows = new List<Row>();
     public bool Timed;
 
@@ -51,8 +52,10 @@ class Song
                 int ms;
                 if (tag.Success) { if (tag.Groups[1].Value.ToLowerInvariant() == "offset" && int.TryParse(tag.Groups[2].Value.Trim(), out ms)) shift = ms / 1000.0; continue; }
             }
-            line = Clean(Regex.Replace(line, @"<[0-9]{1,3}:[0-9]{1,2}(?:[.:][0-9]{1,3})?>\s*", ""));      // Zeiten einzelner Wörter
-            foreach (double t in times) if (song.Rows.Count < MaxRows) song.Rows.Add(new Row { At = t, Text = line });
+            var words = times.Count == 1 ? WordTimes(line) : null;
+            line = Clean(Regex.Replace(line, WordTime, ""));
+            if (words != null && words[words.Count - 1].Key > line.Length) words = null;        // gekürzt
+            foreach (double t in times) if (song.Rows.Count < MaxRows) song.Rows.Add(new Row { At = t, Text = line, Words = words });
             if (times.Count == 0 && plain.Count < MaxRows) plain.Add(line);
         }
         song.Timed = song.Rows.Count > 0;
@@ -60,7 +63,7 @@ class Song
         {
             // gleiche Zeiten bleiben in der Reihenfolge der Datei
             var order = new List<KeyValuePair<int, Row>>();
-            foreach (var r in song.Rows) order.Add(new KeyValuePair<int, Row>(order.Count, new Row { At = Math.Max(0, r.At - shift), Text = r.Text }));
+            foreach (var r in song.Rows) order.Add(new KeyValuePair<int, Row>(order.Count, new Row { At = Math.Max(0, r.At - shift), Text = r.Text, Words = r.Words == null ? null : r.Words.ConvertAll(w => new KeyValuePair<int, double>(w.Key, w.Value - shift)) }));
             order.Sort((a, b) => a.Value.At != b.Value.At ? a.Value.At.CompareTo(b.Value.At) : a.Key.CompareTo(b.Key));
             song.Rows.Clear();
             foreach (var o in order) song.Rows.Add(o.Value);
@@ -72,6 +75,23 @@ class Song
             foreach (var l in plain) song.Rows.Add(new Row { Text = l });
         }
         return song.Rows.Exists(r => r.Text.Length > 0) ? song : null;
+    }
+
+    const string WordTime = @"<([0-9]{1,3}):([0-9]{1,2}(?:[.:][0-9]{1,3})?)>\s*";
+
+    // <mm:ss.xx>Wort <mm:ss.xx>Wort. null = keine
+    static List<KeyValuePair<int, double>> WordTimes(string line)
+    {
+        List<KeyValuePair<int, double>> list = null;
+        int cut = 0;
+        foreach (Match m in Regex.Matches(line, WordTime))
+        {
+            double at = int.Parse(m.Groups[1].Value) * 60 + double.Parse(m.Groups[2].Value.Replace(':', '.'), System.Globalization.CultureInfo.InvariantCulture);
+            if (list == null) list = new List<KeyValuePair<int, double>>();
+            if (list.Count == 0 || at >= list[list.Count - 1].Value) list.Add(new KeyValuePair<int, double>(m.Index - cut, at));
+            cut += m.Length;
+        }
+        return list;
     }
 
     static string Clean(string s)
@@ -86,18 +106,62 @@ class Song
     // Die Zeiten einer anderen Aufnahme passen nicht, der Text schon
     public Song WithoutTimes() { var s = new Song(); s.Rows.AddRange(Rows); return s; }
 
-    // Welche Zeile dran ist, dazwischen gleitend. -1 = noch vor der ersten
-    public double Place(double time, double length, bool glide)
+    // Beginnt der Gesang erst später, zählt die Zeit davor als Pause
+    Song led;
+    public Song WithLead()
+    {
+        if (led != null) return led;
+        if (!Timed || Rows[0].At < 4 || Rows[0].Text.Length == 0) return led = this;
+        led = new Song { Timed = true };
+        led.Rows.Add(new Row { At = 0, Text = "" });
+        led.Rows.AddRange(Rows);
+        return led;
+    }
+
+    // so lange darf der Wechsel zu dieser Zeile dauern: nie länger als die Zeilen davor und danach
+    double Span(int i, double way)
+    {
+        if (i > 0) way = Math.Min(way, Rows[i].At - Rows[i - 1].At);
+        if (i + 1 < Rows.Count) way = Math.Min(way, Rows[i + 1].At - Rows[i].At);
+        return Math.Max(0.02, way);
+    }
+
+    // Welche Zeile dran ist, dazwischen gleitend. way = Dauer des Wechsels, die Hälfte davon liegt vor der Zeit, 0 = springt. -1 = noch vor der ersten
+    public double Place(double time, double length, double way)
     {
         if (!Timed) return length <= 0 ? 0 : SceneItem.Within(time / length, 0, 1) * (Rows.Count - 1);
-        const double Way = 0.4;                                    // so lange dauert der Wechsel, die Hälfte davon vor der Zeit
-        double t = glide ? time + Way / 2 : time;
+        double t = time + way / 2;
         int lo = 0, hi = Rows.Count;                               // erste Zeile, die später kommt
         while (lo < hi) { int mid = (lo + hi) / 2; if (Rows[mid].At <= t) lo = mid + 1; else hi = mid; }
         int now = lo - 1;
-        if (!glide || now < 0) return now;
-        double u = Math.Min(1, (t - Rows[now].At) / Way);
+        if (way <= 0) return now;
+        while (now >= 0 && Rows[now].At - Span(now, way) / 2 > time) now--;
+        if (now < 0) return -1;
+        double span = Span(now, way), u = SceneItem.Within((time - Rows[now].At) / span + 0.5, 0, 1);
         return now - 1 + u * u * (3 - 2 * u);
+    }
+
+    // Wie viel der Zeile schon gesungen ist, 0 bis 1. Ohne Zeiten der Wörter geschätzt: nach der Länge des Textes, höchstens bis kurz vor der nächsten Zeile
+    public double Sung(int i, double time, double length)
+    {
+        var r = Rows[i];
+        if (r.Text.Length == 0 || time <= r.At) return 0;
+        double end = i + 1 < Rows.Count ? Rows[i + 1].At : length > r.At ? length : r.At + 5;
+        double guess = Math.Min((end - r.At) * 0.92, 0.8 + r.Text.Length * 0.13);
+        if (r.Words == null) return SceneItem.Within((time - r.At) / Math.Max(0.1, guess), 0, 1);
+        int w = r.Words.FindLastIndex(k => k.Value <= time);
+        if (w < 0) return 0;
+        bool last = w + 1 == r.Words.Count;
+        int from = Math.Min(r.Words[w].Key, r.Text.Length), to = last ? r.Text.Length : Math.Min(r.Words[w + 1].Key, r.Text.Length);
+        double until = last ? Math.Min(end, r.Words[w].Value + 0.3 + (to - from) * 0.1) : r.Words[w + 1].Value;
+        return (from + (to - from) * SceneItem.Within((time - r.Words[w].Value) / Math.Max(0.05, until - r.Words[w].Value), 0, 1)) / r.Text.Length;
+    }
+
+    // Wie weit die Pause ist, 0 bis 1
+    public double Rest(int i, double time, double length)
+    {
+        double end = i + 1 < Rows.Count ? Rows[i + 1].At : length > Rows[i].At ? length : Rows[i].At + 5;
+        return SceneItem.Within((time - Rows[i].At) / Math.Max(0.1, end - Rows[i].At), 0, 1);
     }
 }
 
@@ -129,6 +193,78 @@ static class LyricsData
         lock (slots) { online = ask; folder = path ?? ""; slots.Clear(); files = null; }
     }
 
+    // ---------- von Hand gewählter Text und Versatz, je Lied. Steht in der ScreenMoon.ini, der Text selbst nicht
+    public const string Auto = "", Nothing = "nichts", Id = "id:", FileOf = "datei:";
+    public class Pick { public string Song, From = Auto; public int Shift; public string Line { get { return Song + "|" + Shift + "|" + From; } } }
+    const int MostPicks = 300;
+    static readonly List<Pick> picks = new List<Pick>();
+
+    static string SongKey(string title, string artist) { return Plain(artist) + "/" + Plain(title); }
+    public static Pick Picked(NowPlaying m) { lock (slots) return picks.Find(p => p.Song == SongKey(m.Title, m.Artist)); }
+    public static List<string> PickLines { get { lock (slots) return picks.ConvertAll(p => p.Line); } }
+
+    // Zehntelsekunden, positiv = später
+    public static void Choose(NowPlaying m, string from, int shift)
+    {
+        lock (slots)
+        {
+            string song = SongKey(m.Title, m.Artist);
+            picks.RemoveAll(p => p.Song == song);
+            if (from != Auto || shift != 0) picks.Add(new Pick { Song = song, From = from, Shift = shift });
+            if (picks.Count > MostPicks) picks.RemoveAt(0);
+            slots.Remove(m.Artist + "\n" + m.Title);
+        }
+    }
+
+    // eine Zeile aus der ScreenMoon.ini
+    public static void AddPick(string line)
+    {
+        var f = line.Split(new[] { '|' }, 3);
+        int shift;
+        if (f.Length != 3 || f[0].Length < 2 || !int.TryParse(f[1], out shift)) return;
+        if (f[2] != Auto && f[2] != Nothing && !f[2].StartsWith(FileOf) && !Regex.IsMatch(f[2], @"\Aid:[0-9]{1,12}\z")) return;
+        lock (slots) if (picks.Count < MostPicks && !picks.Exists(p => p.Song == f[0])) picks.Add(new Pick { Song = f[0], Shift = (int)SceneItem.Within(shift, -300, 300), From = f[2] });
+    }
+
+    static Song FromPick(string from, bool ask)
+    {
+        if (from.StartsWith(FileOf)) return Read(from.Substring(FileOf.Length));
+        if (!ask || !from.StartsWith(Id)) return null;
+        var r = new System.Web.Script.Serialization.JavaScriptSerializer { MaxJsonLength = 20000000 }.DeserializeObject(Fetch("https://lrclib.net/api/get/" + from.Substring(Id.Length))) as Dictionary<string, object>;
+        return r == null ? null : Song.Parse(Str(r, "syncedLyrics")) ?? Song.Parse(Str(r, "plainLyrics"));
+    }
+
+    static string Str(Dictionary<string, object> r, string key) { object v; return r.TryGetValue(key, out v) ? v as string ?? "" : ""; }
+
+    // Auswahl für ein Lied: Treffer bei LRCLIB und passende Dateien aus dem Ordner. Wirft bei Netzwerkfehlern.
+    public class Hit { public string From, Name; public double Length; public bool Timed; }
+    public static List<Hit> Hits(string words)
+    {
+        var list = new List<Hit>();
+        string where = folder;
+        if (where.Length > 0)
+            try
+            {
+                var parts = new List<string>(Regex.Split(words, @"\s+")).ConvertAll(Plain);
+                parts.RemoveAll(p => p.Length == 0);
+                lock (reading)
+                    foreach (var f in Index(where))
+                        if (parts.Count > 0 && list.Count < 50 && parts.TrueForAll(p => f.Key.Contains(p)) && !list.Exists(h => h.From == FileOf + f.Value)) list.Add(new Hit { From = FileOf + f.Value, Name = Path.GetFileName(f.Value), Timed = true });
+            }
+            catch (Exception) { }        // Ordner weg oder gesperrt
+        if (!Online) return list;
+        var all = new System.Web.Script.Serialization.JavaScriptSerializer { MaxJsonLength = 20000000 }.DeserializeObject(Fetch("https://lrclib.net/api/search?q=" + Uri.EscapeDataString(words))) as object[];
+        foreach (var o in all ?? new object[0])
+        {
+            var r = o as Dictionary<string, object>;
+            object id, d;
+            if (r == null || !r.TryGetValue("id", out id) || !(id is int || id is long) || (Str(r, "syncedLyrics") + Str(r, "plainLyrics")).Length == 0) continue;
+            string name = Str(r, "artistName") + " – " + Str(r, "trackName");
+            list.Add(new Hit { From = Id + id, Name = Preset.Printable(name) ? name : "?", Timed = Str(r, "syncedLyrics").Length > 0, Length = r.TryGetValue("duration", out d) && d != null ? Convert.ToDouble(d, System.Globalization.CultureInfo.InvariantCulture) : 0 });
+        }
+        return list;
+    }
+
     public static Slot Get(NowPlaying m)
     {
         lock (slots)
@@ -147,11 +283,16 @@ static class LyricsData
             bool ask = Online;
             string where = folder, title = m.Title, artist = m.Artist;
             double length = m.Length;
+            var pick = picks.Find(p => p.Song == SongKey(title, artist));
+            string from = pick == null ? Auto : pick.From;
             ThreadPool.QueueUserWorkItem(delegate
             {
                 Song found = null;
                 bool failed = false;
-                try { if (where.Length > 0) found = FromFolder(where, title, artist); } catch (Exception) { }     // Ordner weg oder gesperrt
+                if (from == Nothing) where = "";
+                try { if (from != Auto && from != Nothing) found = FromPick(from, ask); } catch (Exception) { }          // gibt es nicht mehr: wieder von selbst suchen
+                if (from == Nothing) ask = false;
+                try { if (found == null && where.Length > 0) found = FromFolder(where, title, artist); } catch (Exception) { }     // Ordner weg oder gesperrt
                 try { if (found == null && ask) found = FromWeb(title, artist, length); } catch (Exception) { failed = true; }
                 lock (slots)
                 {
@@ -217,15 +358,7 @@ static class LyricsData
     {
         lock (reading)
         {
-            var index = files;
-            if (index == null || filesOf != where || unchecked(Environment.TickCount - filesAt) > 300000)
-            {
-                index = new Dictionary<string, string>();
-                Collect(new DirectoryInfo(where), index, 0);
-                files = index;
-                filesOf = where;
-                filesAt = Environment.TickCount;
-            }
+            var index = Index(where);
             foreach (var g in Guesses(title, artist))
                 foreach (var name in new[] { g[1] + g[0], g[0] + g[1] })
                 {
@@ -239,6 +372,18 @@ static class LyricsData
             }
             return null;
         }
+    }
+
+    static Dictionary<string, string> Index(string where)
+    {
+        var index = files;
+        if (index != null && filesOf == where && unchecked(Environment.TickCount - filesAt) <= 300000) return index;
+        index = new Dictionary<string, string>();
+        Collect(new DirectoryInfo(where), index, 0);
+        files = index;
+        filesOf = where;
+        filesAt = Environment.TickCount;
+        return index;
     }
 
     static void Collect(DirectoryInfo d, Dictionary<string, string> index, int depth)
@@ -315,119 +460,6 @@ static class LyricsData
     }
 }
 
-// Zeichnet das Element: in der Mitte die aktuelle Zeile, darüber und darunter die anderen, zum Rand hin blasser
-static class LyricsPainter
-{
-    public static readonly int[] Counts = { 1, 3, 5, 7, 9 };
-    public const int Bigger = 0, Brighter = 1, Same = 2;       // SceneItem.Form
-    const float Wide = 22, Gap = 0.35f, Small = 0.72f;         // Breite und Abstand in Teilen der Schriftgröße
-
-    // eigene Beispielzeilen, für die Vorschau
-    static readonly string[] Example = { "So sieht dein Songtext aus", "Jede Zeile kommt im richtigen Moment", "Schrift, Farbe und Größe wählst du", "Links, rechts oder in der Mitte", "Und nach dem letzten Ton ist Ruhe" };
-    static readonly System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew();
-
-    // example = Vorschau: Statt nichts steht dort ein Beispiel oder woran es liegt. still = ohne Bewegung
-    public static ItemPainter.Block Build(SceneItem it, Size stage, NowPlaying m, bool example, bool still)
-    {
-        var block = new ItemPainter.Block();
-        bool real = m != null && !m.Sample;
-        Song song = null;
-        double at = 0, length = 0;
-        if (real)
-        {
-            var slot = LyricsData.Get(m);
-            song = slot.Song;
-            at = m.Position + it.Shift / 10.0;
-            length = m.Length;
-            if (song == null)
-            {
-                if (!example) return block;
-                string why = slot.State == LyricsData.State.Off ? "Noch keine Quelle gewählt" : slot.State == LyricsData.State.Searching ? "Songtext wird gesucht …"
-                    : slot.State == LyricsData.State.Failed ? "Keine Verbindung zu LRCLIB" : "Kein Songtext gefunden";
-                song = new Song { Timed = true };
-                song.Rows.Add(new Song.Row { Text = Lang.T(why) });
-                at = 9;
-            }
-        }
-        else
-        {
-            if (!example) return block;
-            song = new Song { Timed = true };
-            for (int i = 0; i < Example.Length; i++) song.Rows.Add(new Song.Row { At = i * 2.5, Text = Lang.T(Example[i]) });
-            at = still ? 7 : 1 + clock.Elapsed.TotalSeconds % (Example.Length * 2.5);
-        }
-
-        if (length <= 0 && real && song.Timed && LyricsData.Get(m).Song == song) song = song.WithoutTimes();      // das Programm verrät die Stelle nicht
-        int count = Counts[it.Lines];
-        float em = (float)(it.Size * Math.Min(stage.Height, stage.Width / 1.6)), w = em * Wide;
-        int other = it.SmallFont;
-        float line = Math.Max(ItemPainter.LineHeight(it.Font), ItemPainter.LineHeight(other));
-        float high = em * (count == 1 ? 2 * line : (line + Gap) * (1 + (count - 1) * (it.Form == Bigger ? Small + 0.05f : 1)));
-        double place = song.Place(at, length, it.Range && !still);
-        place = Math.Round(place * 30) / 30;                    // sonst wird ständig neu gezeichnet
-        if (count == 1 && !song.Timed) place = Math.Round(place);
-
-        // Höhe jeder Zeile in der Nähe: lange werden umgebrochen, die aktuelle ist größer
-        int first = Math.Max(0, (int)Math.Floor(place) - count - 1), last = Math.Min(song.Rows.Count - 1, (int)Math.Ceiling(place) + count + 1);
-        var rows = new List<string>[Math.Max(0, last - first + 1)];
-        var size = new float[rows.Length];
-        var font = new int[rows.Length];
-        var middle = new float[rows.Length];
-        float sum = 0;
-        for (int i = 0; i < rows.Length; i++)
-        {
-            string text = song.Rows[first + i].Text;
-            double near = song.Timed ? Math.Max(0, 1 - Math.Abs(first + i - place)) : 0;
-            font[i] = near >= 0.5 ? it.Font : other;
-            float fit = 1;
-            rows[i] = Feed.Wrap(text.Length == 0 ? "♪" : text, font[i], Wide);
-            while (count == 1 && rows[i].Count > 2 && fit < 4) { fit *= 1.2f; rows[i] = Feed.Wrap(text, font[i], Wide * fit); }        // passt sonst nicht ins Feld
-            float part = it.Form == Bigger && count > 1 ? Small + (1 - Small) * (float)near : 1 / fit;
-            size[i] = em * (float)Math.Round(part * 50) / 50;
-            float h = rows[i].Count * size[i] * line + em * Gap;
-            middle[i] = sum + h / 2;
-            sum += h;
-        }
-        float focus = 0;
-        if (rows.Length > 0)
-        {
-            double p = place - first;
-            int a = (int)Math.Floor(p);
-            float before = a < 0 ? middle[0] - em * (line + Gap) : middle[Math.Min(a, rows.Length - 1)], after = middle[Math.Min(Math.Max(0, a + 1), rows.Length - 1)];
-            focus = before + (after - before) * (float)(p - a);
-        }
-
-        float cx = (float)(it.X * stage.Width), cy = (float)(it.Y * stage.Height), left = cx - w / 2, pad = em * (it.Back.A > 0 ? 0.4f : 0.1f);
-        block.Box = new RectangleF(left - pad, cy - high / 2 - pad, w + 2 * pad, high + 2 * pad);
-        for (int i = 0; i < rows.Length; i++)
-        {
-            double away = Math.Abs(first + i - place), near = song.Timed ? Math.Max(0, 1 - away) : 1;
-            float y = cy + middle[i] - focus - rows[i].Count * size[i] * line / 2;
-            // zum Rand hin ausblenden; bei einer einzigen Zeile gibt es nur die aktuelle
-            float edge = high / 2 - Math.Abs(middle[i] - focus) + em * 0.3f;
-            double shown = count == 1 ? Math.Max(0, 1 - 2 * away) : Math.Min(1, edge / (em * 1.4)) * (it.Form == Same || !song.Timed ? 1 : 0.45 + 0.55 * near);
-            if (shown <= 0.02) continue;
-            foreach (var raw in rows[i])
-            {
-                string text = raw.TrimEnd();
-                float tw = size[i] * ItemPainter.TextWidth(font[i], text);
-                if (y >= block.Box.Top - 1 && y + size[i] * line <= block.Box.Bottom + 1)
-                    block.Parts.Add(new ItemPainter.Part { Kind = 'L', Text = text, Em = size[i], Font = font[i], Value = shown, X = it.Align == 0 ? left : it.Align == 1 ? cx - tw / 2 : left + w - tw, Y = y, W = tw });
-                y += size[i] * line;
-            }
-        }
-        block.Key = place + "|";
-        foreach (var p in block.Parts) block.Key += p.Text + "\n";
-        return block;
-    }
-
-    public static void Draw(Graphics g, SceneItem it, ItemPainter.Part p)
-    {
-        using (var b = new SolidBrush(Color.FromArgb((int)(255 * SceneItem.Within(p.Value, 0, 1)), it.Fore)))
-            g.DrawString(p.Text, ItemPainter.Get(p.Font, p.Em), b, p.X, p.Y + ItemPainter.Lift(p.Font) * p.Em, ItemPainter.Tight);
-    }
-}
-
 // Woher die Songtexte kommen
 class LyricsForm : TermForm
 {
@@ -480,6 +512,109 @@ class LyricsForm : TermForm
         CancelButton = cancel;
         ActiveControl = web != null ? (Control)web : pick;
         Finish();
+    }
+}
+
+// Falscher Text? Einen anderen Treffer wählen und den Versatz für dieses eine Lied einstellen
+class LyricsPickForm : TermForm
+{
+    readonly TermList list;
+    readonly TermField search;
+    readonly TermButton go;
+    readonly List<LyricsData.Hit> hits = new List<LyricsData.Hit>();
+    int asked;
+
+    public LyricsPickForm(NowPlaying song) : base("Text für dieses Lied", 640, 470)
+    {
+        ShowInTaskbar = false;
+        StartPosition = FormStartPosition.CenterParent;
+        string name = song.Artist.Length > 0 ? song.Artist + " – " + song.Title : song.Title;
+        var head = Theme.MakeLabel("", Theme.Green, 24, 46);
+        head.Text = name.Length > 74 ? name.Substring(0, 73) + "…" : name;
+        Controls.Add(head);
+        string who = LyricsData.Who(song.Artist), bare = LyricsData.Bare(song.Title);
+        search = new TermField((bare.IndexOf(" - ") > 0 ? "" : who + " ") + bare, 24, 74, 460, 28);
+        search.Box.AccessibleName = Lang.T("SUCHE");
+        search.Box.MaxLength = 120;
+        Controls.Add(search);
+        go = new TermButton("SUCHEN", 496, 74, 120, 28);
+        go.Click += (s, e) => Look();
+        Controls.Add(go);
+        list = new TermList(24, 112, 592, 218) { Checks = false };
+        list.AccessibleName = Lang.T("Text für dieses Lied");
+        Controls.Add(list);
+        var pick = LyricsData.Picked(song);
+        hits.Add(new LyricsData.Hit { From = LyricsData.Auto, Name = Lang.T("VON SELBST WÄHLEN") });
+        hits.Add(new LyricsData.Hit { From = LyricsData.Nothing, Name = Lang.T("KEINEN TEXT ZEIGEN") });
+        if (pick != null && pick.From != LyricsData.Auto && pick.From != LyricsData.Nothing) hits.Add(new LyricsData.Hit { From = pick.From, Name = Lang.T("BISHERIGE WAHL") });
+        Fill(pick == null ? LyricsData.Auto : pick.From);
+        var shift = new TermValue("VERSATZ FÜR DIESES LIED", null, 0, 24, 342, 592, 46);
+        shift.SetRange(-150, 150, pick == null ? 0 : pick.Shift);
+        shift.Format = v => (v > 0 ? "+" : "") + (v / 10.0).ToString("0.0", Lang.Culture) + " s";
+        Controls.Add(shift);
+        var cancel = new TermButton("ABBRECHEN", 368, 420, 120, 28);
+        cancel.DialogResult = DialogResult.Cancel;
+        var ok = new TermButton("OK", 496, 420, 120, 28);
+        ok.Primary = true;
+        ok.Click += (s, e) =>
+        {
+            LyricsData.Choose(song, hits[Math.Max(0, list.Selected)].From, shift.Value);
+            Chats.Chosen();
+            DialogResult = DialogResult.OK;
+        };
+        list.EditRequested += (s, e) => ok.PerformClick();
+        Controls.Add(cancel);
+        Controls.Add(ok);
+        CancelButton = cancel;
+        ActiveControl = list;
+        Finish();
+        Shown += (s, e) => Look();
+    }
+
+    // Eingabe im Suchfeld sucht, sonst übernimmt sie
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if (keyData == Keys.Enter && search.Box.Focused) { Look(); return true; }
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+
+    void Fill(string chosen)
+    {
+        list.Items.Clear();
+        foreach (var h in hits)
+        {
+            var t = TimeSpan.FromSeconds((int)h.Length);
+            string end = (h.Length > 0 ? "  " + (int)t.TotalMinutes + ":" + t.Seconds.ToString("00") : "") + (h.From.StartsWith(LyricsData.Id) && !h.Timed ? "  " + Lang.T("OHNE ZEITEN") : "");
+            int room = 76 - end.Length;
+            list.Items.Add(new Entry(true, (h.Name.Length > room ? h.Name.Substring(0, room - 1) + "…" : h.Name) + end));
+        }
+        list.Selected = Math.Max(0, hits.FindIndex(h => h.From == chosen));
+        list.Invalidate();
+    }
+
+    void Look()
+    {
+        string words = search.Box.Text.Trim();
+        if (words.Length == 0 || !LyricsData.Ready) return;
+        int mine = ++asked;
+        go.Text = Lang.T("SUCHT …");
+        ThreadPool.QueueUserWorkItem(delegate
+        {
+            List<LyricsData.Hit> found = null;
+            try { found = LyricsData.Hits(words); } catch (Exception) { }
+            try { BeginInvoke((MethodInvoker)delegate { if (!IsDisposed && mine == asked) Show(found); }); }
+            catch (InvalidOperationException) { }       // Fenster schon zu
+        });
+    }
+
+    void Show(List<LyricsData.Hit> found)
+    {
+        go.Text = Lang.T(found == null ? "OFFLINE" : "SUCHEN");
+        if (found == null) return;
+        string chosen = hits[Math.Max(0, list.Selected)].From;
+        hits.RemoveAll(h => h.From.Length > 0 && h.From != LyricsData.Nothing && h.From != chosen);
+        foreach (var h in found) { hits.RemoveAll(o => o.From == h.From); hits.Add(h); }
+        Fill(chosen);
     }
 }
 
