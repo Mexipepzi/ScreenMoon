@@ -1027,7 +1027,7 @@ static class KiTest
     {
         var f = new SettingsForm(s, null) { Quiet = true, TopMost = true };
         f.Show();
-        Field<TermTabs>(f, "tabs").Selected = 6;
+        Field<TermNav>(f, "tabs").Selected = 6;
         Wait(0.8);
         return f;
     }

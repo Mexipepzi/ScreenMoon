@@ -81,7 +81,7 @@ foreach($m in 1,2){
 $lc=(T 'Local').GetField('Culture',$f);$was=$lc.GetValue($null);"Uhrzeit wie in Windows: $((T 'Local').GetMethod('Time',$f).Invoke($null,@([DateTime]'2026-12-22 18:30',$was.Invoke()))) ($($was.Invoke().Name))"
 Add-Type -TypeDefinition 'using System;using System.Globalization;public static class Region{public static string N;public static Func<CultureInfo> F=()=>new CultureInfo(N,false);}'
 $lc.SetValue($null,[Region]::F)
-foreach($r in 'en-US','de-DE','en-GB'){[Region]::N=$r;$form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null));$form.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=3
+foreach($r in 'en-US','de-DE','en-GB'){[Region]::N=$r;$form=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@([Activator]::CreateInstance((T 'Settings')),$null));$form.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=4
   for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $form "uhrzeit-$r").Dispose();(Still $form).Close();$form.Dispose();"$r : $((T 'Local').GetMethod('Time',$f).Invoke($null,@([DateTime]'2026-12-22 18:30',[Region]::F.Invoke())))"}
 $lc.SetValue($null,$was)
 # Reiter in allen Sprachen und die Rückfrage, beides nur anzeigen. Die Auflösung wird nirgends umgestellt.
@@ -131,12 +131,12 @@ foreach($l in 'de','en','fr','es','tr','pl'){
   $set=(T 'SettingsForm').GetField('S',$f).GetValue($form);$set.DimLevel=10;$set.Night=$true;$set.PauseMinutes=180;$set.IntroAlways=$true;$old=(T 'SettingsForm').GetField('Before',$f).GetValue($form)
   $u=[Activator]::CreateInstance((T 'UnsavedForm'),[object[]]@(,[string[]](T 'SettingsForm').GetMethod('Changes',$f).Invoke($form,@($old,$set))));$u.Show();for($k=0;$k -lt 5;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $u "ungespeichert-$l").Dispose();$u.Close();$u.Dispose()
   $form.Show()
-  (T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=4
+  (T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=2
   for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
   (Shot $form "aufloesung-$l").Dispose()
-  $set=(T 'SettingsForm').GetField('S',$f).GetValue($form);$set.ConfirmModes=$false;$q=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@($set,$null));$q.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($q).Selected=4
+  $set=(T 'SettingsForm').GetField('S',$f).GetValue($form);$set.ConfirmModes=$false;$q=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@($set,$null));$q.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($q).Selected=2
   for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $q "sofort-$l").Dispose();(Still $q).Close();$q.Dispose()
-  foreach($t in 2,5,6,7,8){(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=$t;for($k=0;$k -lt 30;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $form "reiter$t-$l").Dispose()}
+  foreach($t in 0,1,3,4,5,6,7,8){(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=$t;for($k=0;$k -lt 30;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $form "reiter$t-$l").Dispose()}
   (Still $form).Close();$form.Dispose()
   $forms=[ordered]@{
     menue=[Activator]::CreateInstance((T 'ModeForm'),[object[]]@('AUFLÖSUNG 2',$modes,$now,$now,$true))

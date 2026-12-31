@@ -508,6 +508,24 @@ Personnaliser les autres écrans
 Diseñar las otras pantallas
 Diğer ekranları tasarla
 Wygląd innych ekranów
+ZEIT
+TIME
+HEURE
+HORA
+ZAMAN
+CZAS
+ELEMENTE
+ELEMENTS
+ÉLÉMENTS
+ELEMENTOS
+ÖĞELER
+ELEMENTY
+PROGRAMM
+APP
+APPLICATION
+APLICACIÓN
+UYGULAMA
+APLIKACJA
 BILDSCHIRMSCHONER
 SCREENSAVER
 ÉCRAN DE VEILLE
@@ -8519,6 +8537,95 @@ class TermTabs : TermControl
     }
 }
 
+// Leiste links in den Einstellungen: Gruppen mit Überschrift, der gewählte Reiter ist gefüllt, Pfeil hoch/runter wechselt
+class TermNav : TermControl
+{
+    readonly string[] heads;            // Überschriften
+    readonly List<string> names = new List<string>();
+    readonly List<int> group = new List<int>();         // zu welcher Überschrift ein Reiter gehört
+    int selected, hot = -1;
+    public event EventHandler SelectedChanged;
+
+    // je Gruppe zuerst die Überschrift, dann die Reiter
+    public TermNav(string[][] groups, int x, int y, int w, int h) : base(x, y, w, h)
+    {
+        heads = new string[groups.Length];
+        for (int i = 0; i < groups.Length; i++)
+        {
+            var t = Lang.T(groups[i]);
+            heads[i] = t[0];
+            for (int k = 1; k < t.Length; k++) { names.Add(t[k]); group.Add(i); }
+        }
+    }
+
+    public int Selected
+    {
+        get { return selected; }
+        set
+        {
+            selected = (value + names.Count) % names.Count;
+            Invalidate();
+            if (SelectedChanged != null) SelectedChanged(this, EventArgs.Empty);
+        }
+    }
+
+    const int RowH = 24, HeadH = 22, Gap = 10;
+
+    internal Rectangle Row(int i)
+    {
+        int y = i * RowH + (group[i] + 1) * HeadH + group[i] * Gap;
+        return new Rectangle(0, Theme.Px(y), Width, Theme.Px(y + RowH) - Theme.Px(y));
+    }
+
+    int RowAt(Point p)
+    {
+        for (int i = 0; i < names.Count; i++) if (Row(i).Contains(p)) return i;
+        return -1;
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        int left = Theme.Px(8), indent = Theme.Px(24);
+        using (var fill = new SolidBrush(Theme.Fg))
+            for (int i = 0; i < names.Count; i++)
+            {
+                var r = Row(i);
+                if (i == 0 || group[i] != group[i - 1])
+                    Theme.Write(g, heads[group[i]], Font, new Rectangle(left, r.Y - Theme.Px(HeadH), Width - left, Theme.Px(HeadH)), Theme.Muted, TextFormatFlags.Left);
+                bool on = i == selected;
+                if (on) g.FillRectangle(fill, r);
+                var color = on ? Theme.Bg : Theme.Fg;
+                if (i == hot || (on && Focused)) Theme.Write(g, ">", Font, new Rectangle(left, r.Y, indent, r.Height), color, TextFormatFlags.Left);
+                Theme.Write(g, names[i], Font, new Rectangle(indent, r.Y, Width - indent, r.Height), color, TextFormatFlags.Left);
+            }
+    }
+
+    void Hot(int i)
+    {
+        if (i == hot) return;
+        hot = i;
+        Cursor = i < 0 ? Cursors.Default : Cursors.Hand;
+        Invalidate();
+    }
+
+    protected override void OnMouseMove(MouseEventArgs e) { Hot(RowAt(e.Location)); base.OnMouseMove(e); }
+    protected override void OnMouseLeave(EventArgs e) { Hot(-1); base.OnMouseLeave(e); }
+    protected override void OnMouseDown(MouseEventArgs e)
+    {
+        base.OnMouseDown(e);
+        int i = RowAt(e.Location);
+        if (e.Button == MouseButtons.Left && i >= 0 && i != selected) Selected = i;
+    }
+    protected override bool IsInputKey(Keys k) { return k == Keys.Up || k == Keys.Down || base.IsInputKey(k); }
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e.KeyCode == Keys.Up) Selected = selected - 1;
+        else if (e.KeyCode == Keys.Down) Selected = selected + 1;
+    }
+}
+
 // Liste mit [X]-Häkchen
 class TermList : TermControl
 {
@@ -9180,7 +9287,7 @@ class TermIntro : TermControl
 }
 
 // ================================================================ Welle beim Reiterwechsel
-// Liegt kurz über dem Reiter: eine Welle aus Nullen wischt durch, dahinter ordnen sich die Zeichen zum neuen Inhalt
+// Liegt kurz über dem Reiter: eine Welle aus Nullen wischt von oben nach unten durch (zurück: von unten nach oben), dahinter ordnen sich die Zeichen zum neuen Inhalt
 class TermWave : TermControl
 {
     readonly bool light = Theme.Motion == 1;        // begrenzt: nur ein schmales, blasses Band
@@ -9193,7 +9300,7 @@ class TermWave : TermControl
     readonly Stopwatch watch = new Stopwatch();
     readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
     readonly GlyphArt art = new GlyphArt();
-    readonly bool forward;              // nach rechts
+    readonly bool forward;              // nach unten
     readonly Bitmap before;
     Bitmap after;
     bool[] filled;                      // Felder, in denen im neuen Reiter etwas steht
@@ -9254,8 +9361,8 @@ class TermWave : TermControl
         var g = e.Graphics;
         if (after == null) { g.DrawImageUnscaled(before, 0, 0); return; }
         double t = Clock(watch), k = GlyphArt.Clamp(t / Seconds);
-        int crest = Theme.Px(light ? 48 : 80), settle = light ? 0 : Theme.Px(190), swing = light ? 0 : Theme.Px(14);
-        double front = (Width + crest + settle + 2 * swing) * k - swing;     // Abstand vom Rand, an dem die Welle beginnt
+        int crest = Theme.Px(light ? 48 : 80), settle = light ? 0 : Theme.Px(130), swing = light ? 0 : Theme.Px(16);
+        double front = (Height + crest + settle + 2 * swing) * k - swing;     // Abstand vom Rand, an dem die Welle beginnt
         int tick = (int)(t / 0.045);        // so oft wechseln die Zeichen
 
         GlyphArt.Begin(g);
@@ -9263,14 +9370,14 @@ class TermWave : TermControl
         g.InterpolationMode = InterpolationMode.NearestNeighbor;
         for (int row = 0; row * ch < Height; row++)
         {
-            double edge = front + swing * Math.Sin(row * 0.55 + t * 9);
             int from = 0;
             Bitmap run = null;          // zusammenhängende Felder am Stück kopieren
             for (int col = 0; col <= cols; col++)
             {
                 Bitmap image = null;
                 double x = (col + 0.5) * cw, y = (row + 0.5) * ch;
-                double behind = edge - (forward ? x : Width - x);
+                double edge = front + swing * Math.Sin(col * 0.16 + t * 9);
+                double behind = edge - (forward ? y : Height - y);
                 int cell = row * 97 + col;
                 if (col < cols)
                 {
@@ -14993,7 +15100,8 @@ class SettingsForm : TermForm
     internal static readonly int[] IdleMinutes = { 0, 1, 2, 5, 10, 15, 30, 60 };
     internal static readonly string[] IdleNames = { "AUS", "1 MINUTE", "2 MINUTEN", "5 MINUTEN", "10 MINUTEN", "15 MINUTEN", "30 MINUTEN", "60 MINUTEN" };
 
-    const int W = 760, H = 646, PW = 712;      // Fenster, Breite eines Reiters
+    const int W = 956, H = 602, PW = 712;      // Fenster, Breite eines Reiters
+    const int NavW = 204, PageX = 220, PageY = 216;     // Leiste links bis zur Linie, Platz der Reiter
     const string ColorHint = "WIRD SOFORT ANGEZEIGT. GILT FÜR ALLE BILDSCHIRME.";
     const string OwnHint = "WIRD SOFORT ANGEZEIGT. GILT NUR FÜR DIESEN BILDSCHIRM.";
     const string MixedHint = "VERSCHIEDENE SÄTTIGUNG BRAUCHT MEHR STROM UND KANN LEICHT RUCKELN.";
@@ -15001,7 +15109,7 @@ class SettingsForm : TermForm
     const string Refused = "GEHT AUF DIESEM BILDSCHIRM NICHT (HDR AN?).";
 
     readonly List<Panel> pages = new List<Panel>();
-    readonly TermTabs tabs;
+    readonly TermNav tabs;
     TermLogo logo;
     int shown = -1;             // Reiter, der gerade zu sehen ist
     TermWave wave;
@@ -15041,15 +15149,21 @@ class SettingsForm : TermForm
         Text += "   " + Program.Version;
 
         BuildHeader();
-        tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "AUFLÖSUNG", "BILDSCHIRMSCHONER", "DESKTOP", "SYSTEM", "ÜBER" }, 24, 220, PW, 26);
+        tabs = new TermNav(new[]
+        {
+            new[] { "BILDSCHIRM", "HELLIGKEIT", "FARBEN", "AUFLÖSUNG" },
+            new[] { "ZEIT", "AUTOMATISCH", "UHRZEIT" },
+            new[] { "ELEMENTE", "BILDSCHIRMSCHONER", "DESKTOP" },
+            new[] { "PROGRAMM", "SYSTEM", "ÜBER" },
+        }, 12, 222, NavW - 24, H - 222 - 12);
         tabs.SelectedChanged += (s, e) => ShowPage();
         Controls.Add(tabs);
 
         BuildBrightness(NewPage());
-        BuildAutomatic(NewPage());
         BuildColors(NewPage());
-        BuildTimes(NewPage());
         BuildResolution(NewPage());
+        BuildAutomatic(NewPage());
+        BuildTimes(NewPage());
         BuildScene(NewPage());
         BuildDesk(NewPage());
         BuildSystem(NewPage());
@@ -15058,7 +15172,7 @@ class SettingsForm : TermForm
         Collect();                  // gerundete Werte zählen nicht als Änderung
         Before = S.Clone();
 
-        footer = Theme.MakeLabel("PFEILTASTEN = BEWEGEN   ENTER = WÄHLEN   ESC = ABBRECHEN", Theme.Muted, 24, H - 39);
+        footer = Theme.MakeLabel("PFEILTASTEN = BEWEGEN   ENTER = WÄHLEN   ESC = ABBRECHEN", Theme.Muted, PageX, H - 39);
         Controls.Add(footer);
         var cancel = new TermButton("ABBRECHEN", W - 260, H - 44, 114, 28);
         cancel.DialogResult = DialogResult.Cancel;
@@ -15077,14 +15191,20 @@ class SettingsForm : TermForm
         FormClosed += (s, e) => Credits.Changed -= changed;
     }
 
-    const int ResolutionPage = 4, SystemPage = 7, AboutPage = 8;
+    const int ResolutionPage = 2, SystemPage = 7, AboutPage = 8;
 
     // Kleiner Bildschirm (z. B. 1366 x 768 mit 125 %): Kopf mit Logo und Farbtest weglassen, damit alles draufpasst
     internal static bool ForceCompact = false;      // für Tests (ohne "= false" warnt der Compiler, und Add-Type bricht ab)
     void FitScreen()
     {
-        if (!ForceCompact && Height <= Screen.FromPoint(Cursor.Position).WorkingArea.Height) return;
-        int bar = Theme.Px(31), head = Theme.Px(215), shift = Theme.Px(176);
+        var area = Screen.FromPoint(Cursor.Position).WorkingArea;
+        if (Width > area.Width)         // links und rechts fällt dann nur der leere Rand weg
+        {
+            StartPosition = FormStartPosition.Manual;
+            Location = new Point(area.X + (area.Width - Width) / 2, area.Y + Math.Max(0, (area.Height - Height) / 2));
+        }
+        if (!ForceCompact && Height <= area.Height) return;
+        int bar = Theme.Px(31), head = Theme.Px(PageY - 10), shift = Theme.Px(PageY - 44);
         foreach (Control c in Controls)
         {
             if (c.Top < bar) continue;                  // Titelzeile
@@ -15092,6 +15212,12 @@ class SettingsForm : TermForm
             else c.Top -= shift;
         }
         Height -= shift;
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        base.OnPaint(e);
+        using (var p = new Pen(Theme.Fg)) e.Graphics.DrawLine(p, Theme.Px(NavW), Theme.Px(30), Theme.Px(NavW), ClientSize.Height);
     }
 
     protected override void CreditClicked()
@@ -15114,8 +15240,8 @@ class SettingsForm : TermForm
         logo = new TermLogo(12, 34, 184, 182, true);
         logo.Click += (s, e) => ToggleDim();
         Controls.Add(logo);
-        Controls.Add(Theme.MakeLabel("◆", Theme.Green, 214, 80));
-        Controls.Add(Theme.MakeLabel("SCREENMOON LÄUFT", Theme.Fg, 232, 80));
+        Controls.Add(Theme.MakeLabel("◆", Theme.Green, PageX, 80));
+        Controls.Add(Theme.MakeLabel("SCREENMOON LÄUFT", Theme.Fg, PageX + 18, 80));
         Controls.Add(new ColorTest(W - 24 - 300, 60, 300, 130));
         // gefundene Bildschirme und wie sie gedimmt werden können
         int y = 108;
@@ -15123,7 +15249,7 @@ class SettingsForm : TermForm
         {
             if (y > 180) break;
             int cut = line.LastIndexOf('.') + 1;
-            Controls.Add(Theme.MakeLabel(line.Substring(0, cut) + Lang.T(line.Substring(cut)), Theme.Muted, 214, y));
+            Controls.Add(Theme.MakeLabel(line.Substring(0, cut) + Lang.T(line.Substring(cut)), Theme.Muted, PageX, y));
             y += 18;
         }
     }
@@ -15166,7 +15292,7 @@ class SettingsForm : TermForm
     Panel NewPage()
     {
         var p = new Panel();
-        p.Location = new Point(24, 260);
+        p.Location = new Point(PageX, PageY);
         p.Size = new Size(PW, 330);
         p.BackColor = Theme.Bg;
         pages.Add(p);
