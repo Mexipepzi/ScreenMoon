@@ -35,8 +35,8 @@ foreach($case in 'set','compact','lang'){
   if($case -eq 'set'){
     $wf=(T 'SettingsForm').GetField('wave',$f);$tabs=(T 'SettingsForm').GetField('tabs',$f).GetValue($form);$wreal=(T 'TermWave').GetField('Clock',$f).GetValue($null)
     (T 'TermWave').GetField('Clock',$f).SetValue($null,[Uhr]::F)
-    $q=[Diagnostics.Stopwatch]::StartNew();while((T 'SettingsForm').GetField('prepared',$f).GetValue($form) -lt 8 -and $q.Elapsed.TotalSeconds -lt 10){Start-Sleep -Milliseconds 5;[Windows.Forms.Application]::DoEvents()};"Reiter vorab angelegt nach $([math]::Round($q.Elapsed.TotalMilliseconds)) ms"
-    foreach($p in 1,2,3,4,5,6,7,0){[Uhr]::Jetzt=0;$q=[Diagnostics.Stopwatch]::StartNew();$tabs.Selected=$p;$ms=$q.Elapsed.TotalMilliseconds;$w=$wf.GetValue($form)
+    $q=[Diagnostics.Stopwatch]::StartNew();while((T 'SettingsForm').GetField('prepared',$f).GetValue($form) -lt 9 -and $q.Elapsed.TotalSeconds -lt 10){Start-Sleep -Milliseconds 5;[Windows.Forms.Application]::DoEvents()};"Reiter vorab angelegt nach $([math]::Round($q.Elapsed.TotalMilliseconds)) ms"
+    foreach($p in 1,2,3,4,5,6,7,8,0){[Uhr]::Jetzt=0;$q=[Diagnostics.Stopwatch]::StartNew();$tabs.Selected=$p;$ms=$q.Elapsed.TotalMilliseconds;$w=$wf.GetValue($form)
       $n=0;$q.Restart();for($t=0.02;$t -lt 0.38;$t+=0.03){[Uhr]::Jetzt=$t;$w.Refresh();$n++};$fr=$q.Elapsed.TotalMilliseconds/$n
       foreach($t in 0.1,0.18,0.26,0.379){[Uhr]::Jetzt=$t;(Shot $w "welle$p-$t").Dispose()}
       [Uhr]::Jetzt=9;for($k=0;$k -lt 6;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()}
@@ -108,7 +108,7 @@ foreach($d in (T 'Hardware').GetMethod('DetectReal',$f).Invoke($null,@())){$dt=$
 "Laptop-Helligkeit: $((T 'Brightness').GetMethod('Get',$f).Invoke($null,@()))"
 $aw=(T 'BlackScreen').GetField('KeepAwake',$f).GetValue($null);$aw.Invoke($true);$aw.Invoke($false);'Wachhalten: ein und aus ok'
 $hk=[Activator]::CreateInstance((T 'HotkeyWindow'));$keys=[Activator]::CreateInstance((T 'Settings')).Keys
-foreach($i in 5,6){"Taste $((T 'HotkeyWindow').GetMethod('Describe',$f,$null,[type[]]@((T 'Hotkey')),$null).Invoke($null,@($keys[$i]))) frei: $($hk.Register($i,$keys[$i]))"};$hk.UnregisterAll()
+foreach($i in 5,6,7){"Taste $((T 'HotkeyWindow').GetMethod('Describe',$f,$null,[type[]]@((T 'Hotkey')),$null).Invoke($null,@($keys[$i]))) frei: $($hk.Register($i,$keys[$i]))"};$hk.UnregisterAll()
 $bf=[Activator]::CreateInstance((T 'BlackForm'),[object[]]@([Drawing.Rectangle]::new(100,100,600,160),$null))
 (T 'BlackForm').GetField('hint',$f).SetValue($bf,[string[]]@('DER PC ARBEITET WEITER.','ZURÜCK: ALTGR + F5, ESC ODER KLICK'))
 $bi=New-Object Drawing.Bitmap 600,160;$bf.DrawToBitmap($bi,[Drawing.Rectangle]::new(0,0,600,160));$bi.Save("$PSScriptRoot\bilder\schwarz.png");$bi.Dispose();$bf.Dispose()
@@ -136,7 +136,7 @@ foreach($l in 'de','en','fr','es','tr','pl'){
   (Shot $form "aufloesung-$l").Dispose()
   $set=(T 'SettingsForm').GetField('S',$f).GetValue($form);$set.ConfirmModes=$false;$q=[Activator]::CreateInstance((T 'SettingsForm'),[object[]]@($set,$null));$q.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($q).Selected=4
   for($k=0;$k -lt 40;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $q "sofort-$l").Dispose();(Still $q).Close();$q.Dispose()
-  foreach($t in 2,5,6,7){(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=$t;for($k=0;$k -lt 30;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $form "reiter$t-$l").Dispose()}
+  foreach($t in 2,5,6,7,8){(T 'SettingsForm').GetField('tabs',$f).GetValue($form).Selected=$t;for($k=0;$k -lt 30;$k++){Start-Sleep -Milliseconds 20;[Windows.Forms.Application]::DoEvents()};(Shot $form "reiter$t-$l").Dispose()}
   (Still $form).Close();$form.Dispose()
   $forms=[ordered]@{
     menue=[Activator]::CreateInstance((T 'ModeForm'),[object[]]@('AUFLÖSUNG 2',$modes,$now,$now,$true))

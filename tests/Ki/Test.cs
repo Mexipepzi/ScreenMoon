@@ -84,8 +84,10 @@ static class KiTest
             if (only == "serve") { Serve(); return 0; }
             if (only == "chat") { RealChat(); return bad; }
             if (only == "songtext") { SongLogic(); SongPictures(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
+            if (only == "desktop") { DeskTexts(); DeskLogic(); DeskReal(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
+            if (only == "desktop-fenster") { DeskTexts(); DeskLogic(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
             if (only == "ziehen") { Drag(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
-            Texts(); Reading(); SongLogic(); SongPictures(); SongWindows(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Chatting(); Editor(); Drag();
+            Texts(); Reading(); SongLogic(); SongPictures(); SongWindows(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Chatting(); Editor(); Drag(); DeskTexts(); DeskLogic(); DeskReal();
         }
         catch (Exception e) { bad++; Console.WriteLine("FAIL " + e); }
         foreach (var p in Process.GetProcessesByName("claude")) try { p.Kill(); } catch (Exception) { }
@@ -873,6 +875,176 @@ static class KiTest
         }
         Application.ThreadException -= caught;
     }
+
+    // ---------- Elemente auf dem Desktop
+    static SettingsForm DeskTab(Settings s)
+    {
+        var f = new SettingsForm(s, null) { Quiet = true, TopMost = true };
+        f.Show();
+        Field<TermTabs>(f, "tabs").Selected = 6;
+        Wait(0.8);
+        return f;
+    }
+
+    static string MainId { get { return Hardware.IdOf(Screen.PrimaryScreen.DeviceName) ?? Screen.PrimaryScreen.DeviceName; } }
+
+    static Settings DeskSample()
+    {
+        var s = new Settings { DeskOn = true };
+        var d = new Scene(); d.Items.Clear();
+        d.Items.Add(new SceneItem { X = 0.15, Y = 0.12, Size = 0.07, Font = ItemPainter.Digital, Precision = 2, Fore = Color.White });
+        d.Items.Add(new SceneItem { Kind = ItemKind.Music, X = 0.8, Y = 0.15, Size = 0.03, Wind = true });
+        s.DeskScenes[MainId] = d;
+        return s;
+    }
+
+    static void DeskTexts()
+    {
+        var missing = new List<string>();
+        foreach (var l in new[] { "en", "fr", "es", "tr", "pl", "de" })
+        {
+            Lang.Set(l);
+            Lang.Missing = t => { if (!missing.Contains(t)) missing.Add(t); };
+            using (var f = DeskTab(DeskSample())) Shot("desktop-reiter-" + l);
+            var s = DeskSample();
+            using (var f = SceneForm.ForDesk(s.Desk(MainId), null, Screen.PrimaryScreen, Scene.Preset(1)))
+            {
+                f.TopMost = true; f.Show();
+                var st = Field<EditStage>(f, "stage");
+                st.Pick(1); Wait(0.4); Shot("desktop-gestalten-" + l);
+                int before = st.Scene.Items.Count;
+                foreach (Control c in f.Controls) if (c.Text == Lang.T("AUS BILDSCHIRMSCHONER")) ((TermButton)c).PerformClick();
+                Check(st.Scene.Items.Count == before + Scene.Preset(1).Items.Count, "Elemente aus dem Bildschirmschoner geholt");
+                Check(DeskLayer.Only(f.Result).File == "" && DeskLayer.Only(f.Result).Items.Count == st.Scene.Items.Count, "Bild vom Desktop wird nicht mitgespeichert");
+                f.DialogResult = DialogResult.OK;
+            }
+            Lang.Missing = null;
+        }
+        Lang.Set("de");
+        var real = missing.FindAll(t => System.Text.RegularExpressions.Regex.IsMatch(t, "ELEMENT|DESKTOP|FENSTER|MAUS|VOLLBILD|SCREENSHOT|BEDIENEN|KLICK|LAGE|STRG|ANORDNUNG", System.Text.RegularExpressions.RegexOptions.IgnoreCase));
+        Check(real.Count == 0, "Desktop: Übersetzungen vollständig " + string.Join(" / ", real.ToArray()));
+    }
+
+    static void DeskLogic()
+    {
+        var s = DeskSample();
+        s.DeskBehind = s.DeskSecret = true; s.DeskAvoid = s.DeskSkipFullscreen = false; s.DeskHold = 2;
+        var r = Settings.Parse(s.Text().Split('\n'));
+        Check(r.DeskOn && r.DeskBehind && r.DeskSecret && !r.DeskAvoid && !r.DeskSkipFullscreen && r.DeskHold == 2 && r.HasDesk && r.Desk(MainId).Text == s.Desk(MainId).Text, "Desktop: Einstellungen gespeichert und gelesen");
+        var plain = Settings.Parse(new[] { "Sprache=de", "TasteFarben=3,123" });
+        Check(!plain.DeskOn && !plain.HasDesk && plain.Keys[7].Key == 0, "alte Einstellungen: Desktop aus, belegte Taste bleibt frei");
+        var c = s.Clone(); c.DeskScenes[MainId].Items.Clear();
+        Check(s.HasDesk && !c.HasDesk, "Desktop: Kopie ist unabhängig");
+    }
+
+    [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr h, uint what);
+    [DllImport("user32.dll")] static extern bool GetWindowDisplayAffinity(IntPtr h, out uint how);
+
+    // liegt a vor b?
+    static bool Above(IntPtr a, IntPtr b)
+    {
+        for (var h = GetWindow(a, 2); h != IntPtr.Zero; h = GetWindow(h, 2)) if (h == b) return true;
+        return false;
+    }
+
+    static int White(Rectangle r)
+    {
+        int n = 0;
+        using (var b = new Bitmap(r.Width, r.Height))
+        {
+            using (var g = Graphics.FromImage(b)) g.CopyFromScreen(r.Location, Point.Empty, r.Size);
+            for (int x = 0; x < r.Width; x += 2) for (int y = 0; y < r.Height; y += 2) if (b.GetPixel(x, y).GetBrightness() > 0.9f) n++;
+        }
+        return n;
+    }
+
+    static void DeskReal()
+    {
+        var realRead = Media.Read; var realSend = Media.Send;
+        bool full = false, held = false;
+        var sent = new List<string>();
+        Media.Read = () => { var m = Song("Mond", "Test", 200, 30); m.CanToggle = m.CanNext = m.CanPrevious = true; return m; };
+        Media.Send = w => { lock (sent) sent.Add(w); };
+        DeskLayer.Pressed = k => held;
+        var realFull = DimmerContext.IsFullscreen;
+        DimmerContext.IsFullscreen = () => full;
+        var s = DeskSample();
+        var screen = Screen.PrimaryScreen.Bounds;
+        int clicks = 0;
+        using (var layer = new DeskLayer())
+        using (var f = new Form { Text = "Dahinter", StartPosition = FormStartPosition.Manual, Bounds = screen, FormBorderStyle = FormBorderStyle.None, BackColor = Color.DarkBlue })
+        {
+            f.MouseDown += (o, e) => clicks++;
+            f.Show(); f.Activate(); Wait(0.3);
+            Move(screen.Width / 2, screen.Height / 2);
+            layer.Show(s);
+            Check(Until(() => layer.Boards.Count == 1 && layer.Boards[0].Windows[1].Shown, 5), "Uhr und Musik sind da");
+            var clock = layer.Boards[0].Windows[0]; var music = layer.Boards[0].Windows[1];
+            Wait(0.5); Shot("desktop-vorne");
+            var middle = new Point(clock.Area.X + clock.Area.Width / 2, clock.Area.Y + clock.Area.Height / 2);
+            Check(White(clock.Area) > 100, "Uhr ist über dem Fenster zu sehen: " + White(clock.Area));
+            Check(Form.ActiveForm == f, "Fenster dahinter behält den Fokus");
+            bool through = true;
+            for (int x = clock.Area.X; x < clock.Area.Right; x += 6) for (int y = clock.Area.Y; y < clock.Area.Bottom; y += 6) through &= WindowFromPoint(new Point(x, y)) == f.Handle;
+            Check(through, "jeder Punkt der Uhr führt zum Fenster dahinter");
+            Click(middle.X, middle.Y);
+            Check(clicks == 1, "Klick auf die Uhr landet dahinter: " + clicks);
+            Check(Until(() => clock.Alpha < 60, 2), "Uhr weicht der Maus aus"); Shot("desktop-ausweichen");
+            Move(screen.Width / 2, screen.Height / 2);
+            Check(Until(() => clock.Alpha == 255, 2), "und kommt wieder");
+
+            // Knöpfe nur mit gehaltenen Tasten
+            var blocks = Field<ItemPainter.Block[]>(layer.Boards[0], "blocks");
+            var key = blocks[1].Parts.Find(p => p.Id == ItemPainter.Toggle);
+            Check(key != null, "Musik hat Knöpfe");
+            int kx = (int)(key.X + key.W / 2) + screen.X, ky = (int)(key.Y + key.H / 2) + screen.Y;
+            Click(kx, ky);
+            Check(sent.Count == 0 && clicks == 2, "ohne Tasten geht auch der Knopf durch");
+            held = true; Wait(0.4);
+            Move(kx, ky); Wait(0.3); Shot("desktop-bedienen");
+            Check(WindowFromPoint(middle) == f.Handle, "Uhr bleibt auch mit Tasten durchklickbar");
+            Click(kx, ky);
+            Check(Until(() => sent.Count == 1, 3) && clicks == 2, "mit Tasten wirkt der Knopf: " + sent.Count);
+            Check(Form.ActiveForm == f, "auch danach behält das Fenster den Fokus");
+            held = false; Wait(0.4);
+            Click(kx, ky);
+            Check(sent.Count == 1 && clicks == 3, "losgelassen: wieder durchklickbar");
+            Move(screen.Width / 2, screen.Height / 2);
+
+            full = true; Check(Until(() => !clock.Shown, 2), "bei Vollbild weg"); full = false;
+            Check(Until(() => clock.Shown, 2), "danach wieder da");
+            layer.Hidden = true; Check(!clock.Shown && !music.Shown, "im Bildschirmschoner weg"); layer.Hidden = false;
+            Check(Until(() => clock.Shown, 2), "und wieder da");
+
+            var me = Process.GetCurrentProcess(); double cpu = me.TotalProcessorTime.TotalMilliseconds; var q = Stopwatch.StartNew(); Wait(5); me.Refresh();
+            Console.WriteLine("Rechenzeit Uhr mit Sekunden und Musik: " + ((me.TotalProcessorTime.TotalMilliseconds - cpu) / q.ElapsedMilliseconds * 100).ToString("0.0") + " % eines Kerns, GDI-Objekte " + GetGuiResources(me.Handle, 0));
+
+            // Screenshots
+            s.DeskSecret = true; layer.Show(s); clock = layer.Boards[0].Windows[0]; Wait(0.7);
+            uint how; GetWindowDisplayAffinity(clock.Handle, out how);
+            Check(clock.Shown && White(clock.Area) == 0, "fehlt im Screenshot (Schutz " + how.ToString("x") + "): " + White(clock.Area)); Shot("desktop-geheim");
+            s.DeskSecret = false;
+
+            // hinter den Fenstern
+            s.DeskBehind = true; layer.Show(s); clock = layer.Boards[0].Windows[0]; Wait(0.7);
+            var desk = DeskLayer.Desktop();
+            Console.WriteLine("Desktop-Fenster: " + desk);
+            Check(White(clock.Area) == 0 && Above(f.Handle, clock.Handle), "liegt hinter dem Fenster");
+            if (desk != IntPtr.Zero)
+            {
+                Check(Above(clock.Handle, desk), "aber vor dem Desktop");
+                f.WindowState = FormWindowState.Minimized; Wait(0.8); Shot("desktop-hinten");
+                Check(White(clock.Area) > 100, "auf dem leeren Desktop zu sehen: " + White(clock.Area));
+                f.WindowState = FormWindowState.Normal; Wait(0.5);
+                dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("Shell.Application"));
+                shell.ToggleDesktop(); Wait(1.5); Shot("desktop-win-d");
+                Check(White(clock.Area) > 100 && Above(clock.Handle, DeskLayer.Desktop()), "auch nach Win + D zu sehen: " + White(clock.Area));
+                shell.ToggleDesktop(); Wait(1);
+            }
+        }
+        Media.Read = realRead; Media.Send = realSend; DimmerContext.IsFullscreen = realFull;
+    }
+    [DllImport("user32.dll")] static extern int GetGuiResources(IntPtr process, int kind);
 
     static bool Shown(Control c, string text)
     {

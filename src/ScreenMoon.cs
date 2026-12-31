@@ -5182,6 +5182,126 @@ RETIRER
 QUITAR
 KALDIR
 USUŃ
+DESKTOP
+DESKTOP
+BUREAU
+ESCRITORIO
+MASAÜSTÜ
+PULPIT
+> ELEMENTE AUS DEM BILDSCHIRMSCHONER IMMER AUF DEM DESKTOP
+> SCREENSAVER ELEMENTS ALWAYS ON THE DESKTOP
+> ÉLÉMENTS DE L'ÉCRAN DE VEILLE TOUJOURS SUR LE BUREAU
+> ELEMENTOS DEL SALVAPANTALLAS SIEMPRE EN EL ESCRITORIO
+> EKRAN KORUYUCU ÖGELERİ HER ZAMAN MASAÜSTÜNDE
+> ELEMENTY WYGASZACZA ZAWSZE NA PULPICIE
+ELEMENTE AUF DEM DESKTOP
+ELEMENTS ON THE DESKTOP
+ÉLÉMENTS SUR LE BUREAU
+ELEMENTOS EN EL ESCRITORIO
+MASAÜSTÜNDEKİ ÖGELER
+ELEMENTY NA PULPICIE
+Elemente auf dem Desktop
+Elements on the desktop
+Éléments sur le bureau
+Elementos en el escritorio
+Masaüstündeki ögeler
+Elementy na pulpicie
+TASTE: EIN- UND AUSBLENDEN
+KEY: SHOW AND HIDE
+TOUCHE : AFFICHER ET MASQUER
+TECLA: MOSTRAR Y OCULTAR
+TUŞ: GÖSTER VE GİZLE
+KLAWISZ: POKAŻ I UKRYJ
+KLICKS GEHEN DURCH DIE ELEMENTE HINDURCH ZU DEM, WAS DAHINTER LIEGT.
+CLICKS GO THROUGH THE ELEMENTS TO WHATEVER IS BEHIND THEM.
+LES CLICS TRAVERSENT LES ÉLÉMENTS JUSQU'À CE QUI EST DERRIÈRE.
+LOS CLICS ATRAVIESAN LOS ELEMENTOS HASTA LO QUE HAY DETRÁS.
+TIKLAMALAR ÖGELERİN İÇİNDEN GEÇİP ARKADAKİNE ULAŞIR.
+KLIKNIĘCIA PRZECHODZĄ PRZEZ ELEMENTY DO TEGO, CO JEST ZA NIMI.
+> ANORDNUNG
+> LAYOUT
+> DISPOSITION
+> DISPOSICIÓN
+> YERLEŞİM
+> UKŁAD
+LAGE
+POSITION
+POSITION
+POSICIÓN
+KONUM
+POŁOŻENIE
+VOR DEN FENSTERN
+IN FRONT OF WINDOWS
+DEVANT LES FENÊTRES
+ANTE LAS VENTANAS
+PENCERELERİN ÖNÜNDE
+PRZED OKNAMI
+HINTER DEN FENSTERN
+BEHIND WINDOWS
+DERRIÈRE LES FENÊTRES
+TRAS LAS VENTANAS
+PENCERELERİN ARDINDA
+ZA OKNAMI
+UNTER DER MAUS
+UNDER THE MOUSE
+SOUS LA SOURIS
+BAJO EL RATÓN
+FARE ÜZERİNDEYKEN
+POD MYSZĄ
+BEI VOLLBILD
+IN FULL SCREEN
+EN PLEIN ÉCRAN
+EN PANTALLA COMPLETA
+TAM EKRANDA
+NA PEŁNYM EKRANIE
+IN SCREENSHOTS
+IN SCREENSHOTS
+DANS LES CAPTURES
+EN CAPTURAS
+EKRAN GÖRÜNTÜSÜNDE
+NA ZRZUTACH EKRANU
+BEDIENEN MIT
+USE WITH
+UTILISER AVEC
+USAR CON
+KULLANMA TUŞU
+OBSŁUGA Z
+STRG + UMSCHALT
+CTRL + SHIFT
+CTRL + MAJ
+CTRL + MAYÚS
+CTRL + SHIFT
+CTRL + SHIFT
+STRG + ALT
+CTRL + ALT
+CTRL + ALT
+CTRL + ALT
+CTRL + ALT
+CTRL + ALT
+AUS BILDSCHIRMSCHONER
+FROM SCREENSAVER
+DEPUIS L'ÉCRAN DE VEILLE
+DESDE SALVAPANTALLAS
+EKRAN KORUYUCUDAN
+Z WYGASZACZA
+AUF DEM DESKTOP TESTEN
+TEST ON THE DESKTOP
+TESTER SUR LE BUREAU
+PROBAR EN ESCRITORIO
+MASAÜSTÜNDE DENE
+TEST NA PULPICIE
+KLICKS GEHEN HINDURCH. KNÖPFE GEHEN MIT DEN TASTEN, DIE IM REITER DESKTOP STEHEN.
+CLICKS GO THROUGH. BUTTONS WORK WITH THE KEYS SET IN THE DESKTOP TAB.
+LES CLICS TRAVERSENT. LES BOUTONS MARCHENT AVEC LES TOUCHES DE L'ONGLET BUREAU.
+LOS CLICS ATRAVIESAN. LOS BOTONES VAN CON LAS TECLAS DE LA PESTAÑA ESCRITORIO.
+TIKLAMALAR İÇİNDEN GEÇER. DÜĞMELER MASAÜSTÜ SEKMESİNDEKİ TUŞLARLA ÇALIŞIR.
+KLIKNIĘCIA PRZECHODZĄ DALEJ. PRZYCISKI DZIAŁAJĄ Z KLAWISZAMI Z KARTY PULPIT.
+SENDEN
+SEND
+ENVOYER
+ENVIAR
+GÖNDER
+WYŚLIJ
 Kein Songtext gefunden
 No lyrics found
 Aucune parole trouvée
@@ -5213,8 +5333,9 @@ class Settings
     public int DimLevel = 3;            // Helligkeit gedimmt, %
     public int Boost = 0;               // Aufhellen, wenn nicht gedimmt, %
     public int IntervalMs = 400;
-    // Dimmen an/aus = AltGr+F8, heller = AltGr+F9, dunkler = AltGr+F7, Auflösung = AltGr+F10, Farben = AltGr+F11
-    public Hotkey[] Keys = { new Hotkey(3, 0x77), new Hotkey(3, 0x78), new Hotkey(3, 0x76), new Hotkey(3, 0x79), new Hotkey(3, 0x7A), new Hotkey(3, 0x75), new Hotkey(3, 0x74) };
+    // Dimmen an/aus = AltGr+F8, heller = AltGr+F9, dunkler = AltGr+F7, Auflösung = AltGr+F10, Farben = AltGr+F11,
+    // Pause = AltGr+F6, schwarz = AltGr+F5, Elemente auf dem Desktop = AltGr+F12
+    public Hotkey[] Keys = { new Hotkey(3, 0x77), new Hotkey(3, 0x78), new Hotkey(3, 0x76), new Hotkey(3, 0x79), new Hotkey(3, 0x7A), new Hotkey(3, 0x75), new Hotkey(3, 0x74), new Hotkey(3, 0x7B) };
     public bool Autostart = !Program.Store;      // aus dem Store nur, wenn der Nutzer es selbst einschaltet
     public string Language = "de";
     public bool IgnoreSaver = false;    // auch im Energiesparmodus von selbst dimmen
@@ -5258,6 +5379,12 @@ class Settings
     public int SceneOthers = 0;         // was die anderen Bildschirme dabei zeigen, siehe OtherNames
     public Scene OtherScene;            // eigene Gestaltung dafür, null = noch keine
     public string ScenePass = "";       // Prüfwert des Passworts zum Beenden, siehe Password; leer = keins
+    // Elemente dauerhaft auf dem Desktop, siehe DeskLayer
+    public bool DeskOn, DeskBehind, DeskAvoid = true, DeskSkipFullscreen = true, DeskSecret;
+    public int DeskHold = 1;            // Tasten, mit denen sie sich bedienen lassen, siehe DeskLayer.Held
+    public Dictionary<string, Scene> DeskScenes = new Dictionary<string, Scene>();      // je Bildschirm-Id, nur Elemente ohne Hintergrund
+    public Scene Desk(string id) { Scene v; return id != null && DeskScenes.TryGetValue(id, out v) ? v : new Scene(); }
+    public bool HasDesk { get { foreach (var d in DeskScenes.Values) if (d.Items.Count > 0) return true; return false; } }
     public bool BlackKnown;             // weiß der Nutzer schon, wie man aus "Bildschirm schwarz" herauskommt?
     public bool ColorsOn = true;        // per Taste abschaltbar, die Werte bleiben gespeichert
     public bool HasColors
@@ -5306,6 +5433,8 @@ class Settings
         c.Keys = (Hotkey[])Keys.Clone();
         c.Scene = Scene.Clone();
         if (OtherScene != null) c.OtherScene = OtherScene.Clone();
+        c.DeskScenes = new Dictionary<string, Scene>();
+        foreach (var d in DeskScenes) c.DeskScenes[d.Key] = d.Value.Clone();
         c.Levels = new Dictionary<string, int[]>();
         foreach (var l in Levels) c.Levels[l.Key] = (int[])l.Value.Clone();
         c.ProvenModes = new List<string>(ProvenModes);
@@ -5340,7 +5469,7 @@ class Settings
     internal static Settings Parse(IEnumerable<string> lines)
     {
         var s = new Settings();
-        bool sawEntries = false, pauseKey = false, blackKey = false;
+        bool sawEntries = false, pauseKey = false, blackKey = false, deskKey = false;
         Scene scene = null;
         foreach (var raw in lines)
         {
@@ -5373,6 +5502,20 @@ class Settings
                 case "tastefarben": ReadKey(val, ref s.Keys[4]); break;
                 case "tastepause": ReadKey(val, ref s.Keys[5]); pauseKey = true; break;
                 case "tasteschwarz": ReadKey(val, ref s.Keys[6]); blackKey = true; break;
+                case "tastedesktop": ReadKey(val, ref s.Keys[7]); deskKey = true; break;
+                case "desktop": s.DeskOn = val == "1"; break;
+                case "desktoplage": s.DeskBehind = val == "hinten"; break;
+                case "desktopausweichen": s.DeskAvoid = val == "1"; break;
+                case "desktopvollbildausnahme": s.DeskSkipFullscreen = val == "1"; break;
+                case "desktopgeheim": s.DeskSecret = val == "1"; break;
+                case "desktoptasten": if (int.TryParse(val, out n)) s.DeskHold = Clamp(n, 0, 2); break;
+                case "desktopelement":
+                    int end = val.IndexOf('|');
+                    if (end <= 0) break;
+                    Scene desk;
+                    if (!s.DeskScenes.TryGetValue(val.Substring(0, end), out desk)) s.DeskScenes[val.Substring(0, end)] = desk = new Scene();
+                    desk.Add(SceneItem.Parse(val.Substring(end + 1)));
+                    break;
                 case "pausenminuten": if (int.TryParse(val, out n)) s.PauseMinutes = Clamp(n, 1, PauseTime.Max); break;
                 case "schwarzbekannt": s.BlackKnown = val == "1"; break;
                 case "schwarzzeigt": s.BlackShowsScene = val == "schoner"; break;
@@ -5440,6 +5583,7 @@ class Settings
         if (scene != null) s.Scene = scene;
         if (!pauseKey) s.FreeKey(5);
         if (!blackKey) s.FreeKey(6);
+        if (!deskKey) s.FreeKey(7);
         if (s.TrayName.Length == 0 || s.TrayName == "Dimmer") s.TrayName = "ScreenMoon";      // so hieß das Programm früher
         return s;
     }
@@ -5471,6 +5615,7 @@ class Settings
         sb.Append("TasteFarben=" + Keys[4].Mods + "," + Keys[4].Key + "\r\n");
         sb.Append("TastePause=" + Keys[5].Mods + "," + Keys[5].Key + "\r\n");
         sb.Append("TasteSchwarz=" + Keys[6].Mods + "," + Keys[6].Key + "\r\n");
+        sb.Append("TasteDesktop=" + Keys[7].Mods + "," + Keys[7].Key + "\r\n");
         sb.Append("PausenMinuten=" + PauseMinutes + "\r\n");
         sb.Append("SchwarzBekannt=" + (BlackKnown ? 1 : 0) + "\r\n");
         sb.Append("SchwarzZeigt=" + (BlackShowsScene ? "schoner" : "schwarz") + "\r\n");
@@ -5484,6 +5629,13 @@ class Settings
             foreach (var i in OtherScene.Items) sb.Append("SchonerElement2=" + i.Line + "\r\n");
         }
         if (ScenePass.Length > 0) sb.Append("SchonerPasswort=" + ScenePass + "\r\n");
+        sb.Append("Desktop=" + (DeskOn ? 1 : 0) + "\r\n");
+        sb.Append("DesktopLage=" + (DeskBehind ? "hinten" : "vorne") + "\r\n");
+        sb.Append("DesktopAusweichen=" + (DeskAvoid ? 1 : 0) + "\r\n");
+        sb.Append("DesktopVollbildAusnahme=" + (DeskSkipFullscreen ? 1 : 0) + "\r\n");
+        sb.Append("DesktopGeheim=" + (DeskSecret ? 1 : 0) + "\r\n");
+        sb.Append("DesktopTasten=" + DeskHold + "\r\n");
+        foreach (var d in DeskScenes) foreach (var i in d.Value.Items) sb.Append("DesktopElement=" + d.Key + "|" + i.Line + "\r\n");
         if (Chats.Source.Length > 0) sb.Append("KiQuelle=" + Chats.Source + "\r\n");
         if (Chats.Project.Length > 0) sb.Append("KiProjekt=" + Chats.Project + "\r\n");
         foreach (var l in Chats.Links) sb.Append("KiLink=" + l.Line + "\r\n");
@@ -12212,10 +12364,13 @@ class Stage : Control
     }
 
     // jede Elementart, auch beim Einrasten in EditStage
-    protected ItemPainter.Block Build(SceneItem i, long now, NowPlaying music)
+    protected ItemPainter.Block Build(SceneItem i, long now, NowPlaying music) { return Make(i, ClientSize, now, music, i.Agents || i.Notices ? Feed : null, Example, still); }
+
+    // auch für die Elemente auf dem Desktop
+    public static ItemPainter.Block Make(SceneItem i, Size size, long now, NowPlaying music, FeedView feed, bool example, bool still)
     {
-        if (i.Lyrics) return LyricsPainter.Build(i, ClientSize, music, Example, still);
-        return i.Agents || i.Notices ? ScreenMoon.Feed.Build(i, ClientSize, Feed) : ItemPainter.Build(i, ClientSize, now, music);
+        if (i.Lyrics) return LyricsPainter.Build(i, size, music, example, still);
+        return i.Agents || i.Notices ? ScreenMoon.Feed.Build(i, size, feed) : ItemPainter.Build(i, size, now, music);
     }
 
     protected NowPlaying Music()
@@ -13774,10 +13929,11 @@ class SceneForm : TermForm
     bool loading;
 
     // so groß, wie der Bildschirm es zulässt, im Format des Bildschirms, für den gestaltet wird
-    static Size StageSize(bool others)
+    static Size StageSize(bool others) { return StageSize(Array.Find(Screen.AllScreens, s => s.Primary != others)); }
+    static Size StageSize(Screen shown)
     {
         var screen = Screen.FromPoint(Cursor.Position);
-        var shown = Array.Find(Screen.AllScreens, s => s.Primary != others) ?? screen;
+        shown = shown ?? screen;
         double shape = SceneItem.Within(shown.Bounds.Width / (double)shown.Bounds.Height, 0.5, 3.6);
         double w = SceneItem.Within(screen.WorkingArea.Width / Theme.Scale - Side - 92, 560, 960), h = w / shape, most = Math.Max(340, screen.WorkingArea.Height / Theme.Scale - 196);
         if (h > most) { h = most; w = h * shape; }
@@ -13787,8 +13943,17 @@ class SceneForm : TermForm
     // others = für die anderen Bildschirme statt für den Hauptbildschirm
     public SceneForm(Scene scene, Icon icon, bool others) : this(scene, icon, StageSize(others)) { if (others) Text = Lang.T("Andere Bildschirme gestalten"); }
 
-    internal SceneForm(Scene scene, Icon icon, Size view) : base("Bildschirmschoner gestalten", Math.Max(560, view.Width) + Side + 72, Math.Max(340, view.Height) + 166)
+    internal SceneForm(Scene scene, Icon icon, Size view) : this(scene, icon, view, null, "Bildschirmschoner gestalten") { }
+
+    // Elemente für den Desktop dieses Bildschirms. Der Hintergrund ist nur zur Ansicht da, siehe DeskLayer.Preview und Only.
+    public static SceneForm ForDesk(Scene items, Icon icon, Screen screen, Scene saver) { return new SceneForm(DeskLayer.Preview(items), icon, StageSize(screen), saver, "Elemente auf dem Desktop"); }
+
+    readonly bool desk;
+
+    // saver = Bildschirmschoner, aus dem sich Elemente holen lassen; null = dieses Fenster gestaltet ihn selbst
+    SceneForm(Scene scene, Icon icon, Size view, Scene saver, string title) : base(title, Math.Max(560, view.Width) + Side + 72, Math.Max(340, view.Height) + 166)
     {
+        desk = saver != null;
         Icon = icon;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
@@ -13854,14 +14019,15 @@ class SceneForm : TermForm
         BuildGround();
 
         int bottom = high + 122;
-        var presets = new TermButton("VORLAGEN …", 24, bottom, 150, 28);
+        var presets = new TermButton(desk ? "AUS BILDSCHIRMSCHONER" : "VORLAGEN …", 24, bottom, desk ? 230 : 150, 28);
         presets.Click += (s, e) =>
         {
+            if (desk) { Take(saver); return; }
             using (var f = new GalleryForm())
                 if (f.ShowDialog(this) == DialogResult.OK) { Mark("vorlage" + marks.Count); stage.Selected = -1; stage.Scene = Scene.Preset(f.Chosen); ShowSelected(); }
         };
         Controls.Add(presets);
-        var test = new TermButton("IM VOLLBILD TESTEN", 182, bottom, 190, 28);
+        var test = new TermButton(desk ? "AUF DEM DESKTOP TESTEN" : "IM VOLLBILD TESTEN", desk ? 262 : 182, bottom, desk ? 230 : 190, 28);
         test.Click += (s, e) => { if (Test != null) Test(stage.Scene.Clone()); };
         Controls.Add(test);
         var share = new TermButton("TEILEN", 380, bottom, 116, 28);
@@ -13870,6 +14036,7 @@ class SceneForm : TermForm
         var paste = new TermButton("CODE EINFÜGEN", 504, bottom, 150, 28);
         paste.Click += (s, e) => Paste();
         Controls.Add(paste);
+        share.Visible = paste.Visible = !desk;
         int right = left + Side + 48;
         var cancel = new TermButton("ABBRECHEN", right - 260, bottom, 126, 28);
         cancel.DialogResult = DialogResult.Cancel;
@@ -14222,7 +14389,7 @@ class SceneForm : TermForm
         lyrics.Visible = it != null && it.Lyrics;
         notices.Visible = it != null && it.Notices;
         agents.Visible = it != null && it.Agents;
-        ground.Visible = it == null;
+        ground.Visible = it == null && !desk;
         copy.Enabled = delete.Enabled = it != null;
         ShowHint();
     }
@@ -14232,6 +14399,7 @@ class SceneForm : TermForm
         var it = Current;
         hint.Text = Lang.T(it == null ? "KLICKE AUF EIN ELEMENT, UM ES ZU ÄNDERN."
             : it.Weather ? "WETTERDATEN: OPEN-METEO.COM (CC BY 4.0). DORTHIN GEHEN NUR DIE KOORDINATEN DES ORTES."
+            : desk && (it.Music || it.Agents) ? "KLICKS GEHEN HINDURCH. KNÖPFE GEHEN MIT DEN TASTEN, DIE IM REITER DESKTOP STEHEN."
             : it.Music ? "ZEIGT, WAS IN WINDOWS LÄUFT, SONST NICHTS. KLICK NEBEN DIE KNÖPFE BEENDET."
             : it.Lyrics ? (LyricsData.Ready ? "ZEIGT DEN TEXT ZUM LIED, DAS IN WINDOWS LÄUFT. KOMMT ER ZU FRÜH ODER ZU SPÄT, VERSCHIEB IHN." : "WÄHLE RECHTS EINE QUELLE, SONST BLEIBT DAS FELD LEER.")
             : it.Notices ? (Notices.State == Notices.Access.Denied ? "WINDOWS LÄSST SCREENMOON DIE BENACHRICHTIGUNGEN NICHT LESEN. KLICKE RECHTS AUF ZUGRIFF."
@@ -14259,6 +14427,17 @@ class SceneForm : TermForm
         stage.Changed();
         stage.Pick(stage.Scene.Items.Count - 1);
         stage.Focus();
+    }
+
+    // Elemente aus dem Bildschirmschoner dazuholen
+    void Take(Scene from)
+    {
+        if (from.Items.Count == 0) return;
+        if (stage.Scene.Items.Count + from.Items.Count > 40) { hint.Text = Lang.T("MEHR ALS 40 ELEMENTE GEHEN NICHT."); return; }
+        Mark("schoner" + marks.Count);
+        foreach (var i in from.Items) stage.Scene.Add(SceneItem.Parse(i.Line));
+        stage.Changed();
+        stage.Pick(stage.Scene.Items.Count - 1);
     }
 
     void Duplicate()
@@ -14344,7 +14523,7 @@ class SceneForm : TermForm
     {
         bool byUser = e.CloseReason == CloseReason.None || e.CloseReason == CloseReason.UserClosing;
         if (byUser && DialogResult != DialogResult.OK && stage.Scene.Text != before)
-            using (var ask = new UnsavedForm(new[] { Lang.T("BILDSCHIRMSCHONER") + ": " + Lang.T("BISHER") + " → *" + Lang.T("GEÄNDERT") + "*" }))
+            using (var ask = new UnsavedForm(new[] { Lang.T(desk ? "DESKTOP" : "BILDSCHIRMSCHONER") + ": " + Lang.T("BISHER") + " → *" + Lang.T("GEÄNDERT") + "*" }))
             {
                 var answer = ask.ShowDialog(this);
                 if (answer == DialogResult.Yes) DialogResult = DialogResult.OK;
@@ -14443,7 +14622,7 @@ class SettingsForm : TermForm
         Text += "   " + Program.Version;
 
         BuildHeader();
-        tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "AUFLÖSUNG", "BILDSCHIRMSCHONER", "SYSTEM", "ÜBER" }, 24, 220, PW, 26);
+        tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "AUFLÖSUNG", "BILDSCHIRMSCHONER", "DESKTOP", "SYSTEM", "ÜBER" }, 24, 220, PW, 26);
         tabs.SelectedChanged += (s, e) => ShowPage();
         Controls.Add(tabs);
 
@@ -14453,6 +14632,7 @@ class SettingsForm : TermForm
         BuildTimes(NewPage());
         BuildResolution(NewPage());
         BuildScene(NewPage());
+        BuildDesk(NewPage());
         BuildSystem(NewPage());
         BuildAbout(NewPage());
         ShowPage();
@@ -14478,7 +14658,7 @@ class SettingsForm : TermForm
         FormClosed += (s, e) => Credits.Changed -= changed;
     }
 
-    const int ResolutionPage = 4, SystemPage = 6, AboutPage = 7;
+    const int ResolutionPage = 4, SystemPage = 7, AboutPage = 8;
 
     // Kleiner Bildschirm (z. B. 1366 x 768 mit 125 %): Kopf mit Logo und Farbtest weglassen, damit alles draufpasst
     internal static bool ForceCompact = false;      // für Tests (ohne "= false" warnt der Compiler, und Add-Type bricht ab)
@@ -15196,6 +15376,81 @@ class SettingsForm : TermForm
         }
     }
 
+    // ---------- Reiter: Desktop
+    public Action<Settings> TestDesk;       // zeigt die Elemente mit diesen Werten, ohne zu speichern
+    const string DeskHint = "KLICKS GEHEN DURCH DIE ELEMENTE HINDURCH ZU DEM, WAS DAHINTER LIEGT.";
+    internal static readonly string[] DeskPlaces = { "VOR DEN FENSTERN", "HINTER DEN FENSTERN" }, HideNames = { "ZEIGEN", "VERBERGEN" }, DeskKeys = { "AUS", "STRG + UMSCHALT", "STRG + ALT" };
+    TermValue deskOn, deskScreen;
+    Label deskHint;
+    Stage deskPreview;
+    readonly List<KeyValuePair<string, Screen>> deskScreens = new List<KeyValuePair<string, Screen>>();
+
+    void BuildDesk(Panel p)
+    {
+        p.Controls.Add(Theme.MakeLabel("> ELEMENTE AUS DEM BILDSCHIRMSCHONER IMMER AUF DEM DESKTOP", Theme.Fg, 0, 0));
+        deskOn = Choice(p, "ELEMENTE AUF DEM DESKTOP", OffOn, S.DeskOn ? 1 : 0, 0, 24, PW);
+        deskOn.ValueChanged += (s, e) => S.DeskOn = deskOn.Value == 1;
+        p.Controls.Add(new TermLeader("TASTE: EIN- UND AUSBLENDEN", 0, 52, 460, 26));
+        KeyButton(p, 7, 52);
+        deskHint = Theme.MakeLabel(DeskHint, Theme.Muted, 0, 82);
+        p.Controls.Add(deskHint);
+
+        var names = new List<string>();
+        foreach (var screen in Screen.AllScreens)
+        {
+            string id = Hardware.IdOf(screen.DeviceName) ?? screen.DeviceName, name = "MONITOR " + (names.Count + 1);
+            foreach (var s in screens) if (s.Key == id) name = s.Value;          // gleicher Name wie im Reiter HELLIGKEIT
+            deskScreens.Add(new KeyValuePair<string, Screen>(id, screen));
+            names.Add(name);
+        }
+        p.Controls.Add(Theme.MakeLabel("> ANORDNUNG", Theme.Fg, 0, 112));
+        deskPreview = new Stage(new Scene(), false) { Location = new Point(0, 138), Size = new Size(340, 191), Cursor = Cursors.Hand, Framed = true };
+        deskPreview.Click += (s, e) => EditDesk();
+        p.Controls.Add(deskPreview);
+        const int X = 364, CW = PW - X;
+        deskScreen = Choice(p, "BILDSCHIRM", names.ToArray(), 0, X, 138, CW);
+        deskScreen.ValueChanged += (s, e) => ShowDesk();
+        var edit = new TermButton("GESTALTEN …", X, 166, CW, 30) { Primary = true };
+        edit.Click += (s, e) => EditDesk();
+        p.Controls.Add(edit);
+        var place = Choice(p, "LAGE", DeskPlaces, S.DeskBehind ? 1 : 0, X, 206, CW);
+        place.ValueChanged += (s, e) => S.DeskBehind = place.Value == 1;
+        var avoid = Choice(p, "UNTER DER MAUS", HideNames, S.DeskAvoid ? 1 : 0, X, 230, CW);
+        avoid.ValueChanged += (s, e) => S.DeskAvoid = avoid.Value == 1;
+        var full = Choice(p, "BEI VOLLBILD", HideNames, S.DeskSkipFullscreen ? 1 : 0, X, 254, CW);
+        full.ValueChanged += (s, e) => S.DeskSkipFullscreen = full.Value == 1;
+        var secret = Choice(p, "IN SCREENSHOTS", HideNames, S.DeskSecret ? 1 : 0, X, 278, CW);
+        secret.ValueChanged += (s, e) => S.DeskSecret = secret.Value == 1;
+        var hold = Choice(p, "BEDIENEN MIT", DeskKeys, S.DeskHold, X, 302, CW);
+        hold.ValueChanged += (s, e) => S.DeskHold = hold.Value;
+        ShowDesk();
+    }
+
+    string DeskId { get { return deskScreens[deskScreen.Value].Key; } }
+    void ShowDesk() { deskPreview.Scene = DeskLayer.Preview(S.Desk(DeskId)); }
+
+    void EditDesk()
+    {
+        string id = DeskId;
+        using (var f = SceneForm.ForDesk(S.Desk(id), Icon, deskScreens[deskScreen.Value].Value, S.Scene))
+        {
+            f.Test = scene =>
+            {
+                var draft = S.Clone();
+                draft.DeskOn = true;
+                draft.DeskScenes[id] = DeskLayer.Only(scene);
+                if (TestDesk != null) TestDesk(draft);
+            };
+            if (f.ShowDialog(this) != DialogResult.OK) return;
+            var made = DeskLayer.Only(f.Result);
+            if (made.Text == S.Desk(id).Text) return;
+            if (made.Items.Count > 0) S.DeskScenes[id] = made; else S.DeskScenes.Remove(id);
+            if (made.Items.Count > 0) deskOn.Value = 1;         // wer etwas gestaltet, will es auch sehen
+            ShowDesk();
+            deskHint.Text = Lang.T("ÜBERNOMMEN. JETZT NOCH SPEICHERN.");
+        }
+    }
+
     // ---------- Reiter: System
     void BuildSystem(Panel p)
     {
@@ -15352,9 +15607,9 @@ class SettingsForm : TermForm
     }
 
     // ---------- Tastenkürzel aufnehmen
-    readonly TermButton[] hotButtons = new TermButton[7];
+    readonly TermButton[] hotButtons = new TermButton[8];
     int capturing = -1;      // welches Kürzel gerade aufgenommen wird
-    Label KeyHint { get { return capturing == 3 ? modeHint : capturing == 4 ? colorHint : capturing == 6 ? sceneHint : hotHint; } }
+    Label KeyHint { get { return capturing == 3 ? modeHint : capturing == 4 ? colorHint : capturing == 6 ? sceneHint : capturing == 7 ? deskHint : hotHint; } }
 
     void StartCapture(int slot)
     {
@@ -15368,7 +15623,7 @@ class SettingsForm : TermForm
     {
         if (capturing < 0) return;
         hotButtons[capturing].Text = HotkeyWindow.Describe(S.Keys[capturing]).ToUpperInvariant();
-        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = Lang.T(capturing == 3 ? ModeHint : capturing == 6 ? BlackHint : PauseHint);
+        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = Lang.T(capturing == 3 ? ModeHint : capturing == 6 ? BlackHint : capturing == 7 ? DeskHint : PauseHint);
         capturing = -1;
     }
 
@@ -15527,6 +15782,16 @@ class SettingsForm : TermForm
         if (wasOther != isOther) add(t("ANDERE BILDSCHIRME") + ", " + t("EIGENE GESTALTUNG"), t("BISHER"), t("GEÄNDERT"));
         add(t("PASSWORT"), on(a.ScenePass.Length > 0), a.ScenePass.Length > 0 && b.ScenePass.Length > 0 && a.ScenePass != b.ScenePass ? t("GEÄNDERT") : on(b.ScenePass.Length > 0));
 
+        // Desktop
+        string desk = t("DESKTOP") + ", ";
+        add(t("ELEMENTE AUF DEM DESKTOP"), on(a.DeskOn), on(b.DeskOn));
+        add(desk + t("LAGE"), t(DeskPlaces[a.DeskBehind ? 1 : 0]), t(DeskPlaces[b.DeskBehind ? 1 : 0]));
+        add(desk + t("UNTER DER MAUS"), t(HideNames[a.DeskAvoid ? 1 : 0]), t(HideNames[b.DeskAvoid ? 1 : 0]));
+        add(desk + t("BEI VOLLBILD"), t(HideNames[a.DeskSkipFullscreen ? 1 : 0]), t(HideNames[b.DeskSkipFullscreen ? 1 : 0]));
+        add(desk + t("IN SCREENSHOTS"), t(HideNames[a.DeskSecret ? 1 : 0]), t(HideNames[b.DeskSecret ? 1 : 0]));
+        add(desk + t("BEDIENEN MIT"), t(DeskKeys[a.DeskHold]), t(DeskKeys[b.DeskHold]));
+        foreach (var id in Ids(a.DeskScenes.Keys, b.DeskScenes.Keys)) if (a.Desk(id).Text != b.Desk(id).Text) add(desk + ScreenName(id), t("BISHER"), t("GEÄNDERT"));
+
         // System
         add("SPRACHE / LANGUAGE", Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, a.Language))], Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, b.Language))]);
         add(t("MIT WINDOWS STARTEN"), on(a.Autostart), on(b.Autostart));
@@ -15534,7 +15799,7 @@ class SettingsForm : TermForm
         add(t(Updater.CheckLabel), on(a.UpdateCheck), on(b.UpdateCheck));
         add(t("ANIMATIONEN"), t(MotionNames[a.Motion]), t(MotionNames[b.Motion]));
         add(t("STARTANIMATION"), t(IntroNames[a.IntroAlways ? 1 : 0]), t(IntroNames[b.IntroAlways ? 1 : 0]));
-        string[] keys = { "DIMMEN AN / AUS", "HELLER", "DUNKLER", "AUFLÖSUNG", "FARBEN", "PAUSE", "BILDSCHIRM SCHWARZ" };
+        string[] keys = { "DIMMEN AN / AUS", "HELLER", "DUNKLER", "AUFLÖSUNG", "FARBEN", "PAUSE", "BILDSCHIRM SCHWARZ", "DESKTOP" };
         for (int i = 0; i < keys.Length; i++)
             add(t("TASTE") + " " + t(keys[i]), HotkeyWindow.Describe(a.Keys[i]).ToUpperInvariant(), HotkeyWindow.Describe(b.Keys[i]).ToUpperInvariant());
         add(t("PAUSE (STD:MIN)"), PauseTime.Write(a.PauseMinutes), PauseTime.Write(b.PauseMinutes));
@@ -16124,6 +16389,7 @@ class DimmerContext : ApplicationContext
     Icon normalIcon, dimIcon;
     readonly OverlaySet overlay = new OverlaySet();
     readonly LevelPopup popup = new LevelPopup();
+    readonly DeskLayer desk = new DeskLayer();
     LanguageForm languageForm;
     WelcomeForm welcome;
     readonly Control ui = new Control();     // bringt Antworten aus dem Hintergrund-Thread zurück
@@ -16202,6 +16468,7 @@ class DimmerContext : ApplicationContext
             else if (slot == 3) SwitchResolution();
             else if (slot == 4) ToggleColors();
             else if (slot == 5) PauseByKey();
+            else if (slot == 7) ToggleDesk();
             else Nudge(slot == 1 ? 1 : -1);
         };
         timer.Tick += delegate { UpdateDim(); };
@@ -16219,6 +16486,7 @@ class DimmerContext : ApplicationContext
             screenTimer.Stop();
             Hardware.Rescan();
             if (black != null) { black.Cover(); screensChanged = true; return; }
+            desk.Again();
             ApplyLevel(dimmed || saverTouched);
             if (!saver) saverTouched = false;
         };
@@ -16398,7 +16666,7 @@ class DimmerContext : ApplicationContext
 
         var taken = new List<string>();
         for (int i = 0; i < settings.Keys.Length; i++)
-            if (!hotkey.Register(i, (i == 3 && settings.Modes.Count == 0) || (i == 4 && !settings.HasColors) ? new Hotkey(0, 0) : settings.Keys[i])) taken.Add(HotkeyWindow.Describe(settings.Keys[i]));
+            if (!hotkey.Register(i, (i == 3 && settings.Modes.Count == 0) || (i == 4 && !settings.HasColors) || (i == 7 && !settings.HasDesk) ? new Hotkey(0, 0) : settings.Keys[i])) taken.Add(HotkeyWindow.Describe(settings.Keys[i]));
         if (taken.Count > 0)
             Balloon(Lang.T("Schon von einem anderen Programm belegt: {0}. Bitte in den Einstellungen unter SYSTEM eine andere Taste wählen.", string.Join(", ", taken.ToArray())),
                 ToolTipIcon.Warning, false);
@@ -16408,6 +16676,7 @@ class DimmerContext : ApplicationContext
         UpdateSaver();
         ApplyLevel(true);
         UpdateTray();
+        desk.Show(settings);
     }
 
     string link;                // angeklickter Link, der noch auf ein freies Fenster wartet
@@ -16461,6 +16730,7 @@ class DimmerContext : ApplicationContext
                 settingsForm.Pause = PauseInSettings;
                 settingsForm.GoBlack = ToggleBlack;
                 settingsForm.TestScene = (scene, others) => StartBlack(scene, others, false, "");      // beim Gestalten ohne Passwort
+                settingsForm.TestDesk = desk.Show;
                 settingsForm.Dimmed = dimmed;
                 settingsForm.BeforeScreensOff = BeforeScreensOff;
                 settingsForm.AfterScreens = AfterScreens;
@@ -16570,10 +16840,12 @@ class DimmerContext : ApplicationContext
             if (settingsForm != null) settingsForm.S.BlackKnown = true;
         }
         var key = settingsForm != null ? settingsForm.S.Keys[6] : settings.Keys[6];
-        if (scene != null) RunAgents(scene, others);
+        if (scene != null) RunAgents(scene, others, false);
+        desk.Hidden = true;
         black = new BlackScreen(key, explain, scene == null && mode != "overlay", scene, others, auto, pass, () =>
         {
             black = null;
+            desk.Hidden = false;
             RunAgents();
             var next = afterBlack;
             afterBlack = null;
@@ -16583,11 +16855,11 @@ class DimmerContext : ApplicationContext
     }
 
     // Rückfragen von Claude Code nimmt ScreenMoon nur an, wenn ein KI-Feld sie auch zeigt
-    void RunAgents(Scene scene, Scene others)
+    void RunAgents(Scene scene, Scene others, bool onDesk)
     {
-        Agents.Run((scene != null && scene.Items.Exists(i => i.Agents)) || (others != null && others.Items.Exists(i => i.Agents)));
+        Agents.Run((onDesk && settings.DeskOn && new List<Scene>(settings.DeskScenes.Values).Exists(d => d.Items.Exists(i => i.Agents))) || (scene != null && scene.Items.Exists(i => i.Agents)) || (others != null && others.Items.Exists(i => i.Agents)));
     }
-    void RunAgents() { RunAgents(settings.Scene, settings.ForOthers()); }
+    void RunAgents() { RunAgents(settings.Scene, settings.ForOthers(), true); }
 
     void EndBlack() { if (black != null) black.Close(); }
 
@@ -16776,6 +17048,16 @@ class DimmerContext : ApplicationContext
         popup.Display("FARBEN", settings.ColorsOn ? "AN" : "AUS");
     }
 
+    // Tastenkürzel: Elemente auf dem Desktop ein- und ausblenden
+    void ToggleDesk()
+    {
+        settings.DeskOn = !settings.DeskOn;
+        settings.Save();
+        desk.Show(settings);
+        RunAgents();
+        popup.Display("DESKTOP", settings.DeskOn ? "AN" : "AUS");
+    }
+
     // Tastenkürzel heller / dunkler: verstellt den Zustand, der gerade zu sehen ist
     void Nudge(int direction)
     {
@@ -16878,6 +17160,7 @@ class DimmerContext : ApplicationContext
         updateTimer.Stop();
         if (keepForm != null) keepForm.Answer(false);
         resolution.Restore();
+        desk.Dispose();
         RestoreNormal();
         hotkey.UnregisterAll();
         tray.Visible = false;
