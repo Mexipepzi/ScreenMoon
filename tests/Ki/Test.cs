@@ -1078,7 +1078,9 @@ static class KiTest
         var r = Settings.Parse(s.Text().Split('\n'));
         Check(r.DeskOn && r.DeskBehind && r.DeskSecret && !r.DeskAvoid && !r.DeskSkipFullscreen && r.DeskHold == 2 && r.HasDesk && r.Desk(MainId).Text == s.Desk(MainId).Text, "Desktop: Einstellungen gespeichert und gelesen");
         var plain = Settings.Parse(new[] { "Sprache=de", "TasteFarben=3,123" });
-        Check(!plain.DeskOn && !plain.HasDesk && plain.Keys[7].Key == 0, "alte Einstellungen: Desktop aus, belegte Taste bleibt frei");
+        Check(!plain.DeskOn && !plain.HasDesk && plain.Keys[7].Key == 123 && plain.Keys[7].Mods == 7 && plain.Keys[4].Mods == 3, "alte Einstellungen: AltGr+F12 vergeben, also mit Umschalt");
+        Check(Settings.Parse(new[] { "Sprache=de" }).Keys[7].Mods == 3, "alte Einstellungen: sonst AltGr+F12");
+        Check(Settings.Parse(new[] { "TasteDesktop=0,0" }).Keys[7].Key == 0, "keine Taste gewählt: bleibt so");
         var c = s.Clone(); c.DeskScenes[MainId].Items.Clear();
         Check(s.HasDesk && !c.HasDesk, "Desktop: Kopie ist unabhängig");
     }
