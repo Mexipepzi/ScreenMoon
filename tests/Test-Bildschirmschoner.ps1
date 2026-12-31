@@ -102,7 +102,7 @@ foreach($l in 'de','en','fr'){
   $e.Show();Wait 800;Shot $e "gestalten-$l";"Gestalten $l : $($e.Size)"
   $st=(T 'SceneForm').GetField('stage',$f).GetValue($e);$st.Pick(4);Wait 200;Shot $e "gestalten-wetter-$l";$st.Scene.Items.Add($s.Items[1]);$st.Changed();$st.Pick($st.Scene.Items.Count-1);Wait 200;Shot $e "gestalten-musik-$l";$st.Pick(-1);Wait 200;Shot $e "gestalten-hintergrund-$l";$e.Dispose()
   $sf=New 'SettingsForm' @([Activator]::CreateInstance((T 'Settings')),$null);$sf.Show();(T 'SettingsForm').GetField('tabs',$f).GetValue($sf).Selected=5;Wait 900;Shot $sf "reiter-$l"
-  (T 'SettingsForm').GetField('tabs',$f).GetValue($sf).Selected=6;Wait 900;Shot $sf "system-$l";(T 'SettingsForm').GetField('Quiet',$f).SetValue($sf,$true);$sf.Dispose()
+  (T 'SettingsForm').GetField('tabs',$f).GetValue($sf).Selected=7;Wait 900;Shot $sf "system-$l";(T 'SettingsForm').GetField('Quiet',$f).SetValue($sf,$true);$sf.Dispose()
   $v=New 'PasswordForm' @($true);$v.Show();Wait 300;Shot $v "passwort-$l";$v.Dispose()
   $v=New 'ExportForm' @($full,$null);$v.Show();Wait 400;Shot $v "export-$l";$v.Dispose()
   $sf=New 'SettingsForm' @([Activator]::CreateInstance((T 'Settings')),$null);$list=[Delegate]::CreateDelegate((T 'ImportForm').GetConstructors($f)[0].GetParameters()[2].ParameterType,$sf,(T 'SettingsForm').GetMethod('Changes',$f))

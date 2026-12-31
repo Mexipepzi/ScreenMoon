@@ -1,4 +1,4 @@
-// Prüft die Felder "KI" und "Benachrichtigungen" unter Windows, auch im echten Vollbild mit simulierter Maus.
+﻿// Prüft die Felder "KI" und "Benachrichtigungen" unter Windows, auch im echten Vollbild mit simulierter Maus.
 // Nur für ein Wegwerf-Windows (GitHub Actions). Aufruf: KiTest.exe Pfad\zur\ScreenMoon.exe Ordner\für\Bilder
 using System;
 using System.Collections.Generic;
@@ -84,8 +84,11 @@ static class KiTest
             if (only == "serve") { Serve(); return 0; }
             if (only == "chat") { RealChat(); return bad; }
             if (only == "songtext") { SongLogic(); SongPictures(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
+            if (only == "desktop") { DeskTexts(); DeskLogic(); DeskReal(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
+            if (only == "desktop-fenster") { DeskTexts(); DeskLogic(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
+            if (only == "tasten") { Keyboard(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
             if (only == "ziehen") { Drag(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
-            Texts(); Reading(); SongLogic(); SongPictures(); SongWindows(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Chatting(); Editor(); Drag();
+            Texts(); Reading(); SongLogic(); SongPictures(); SongWindows(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Chatting(); Editor(); Drag(); Keyboard(); DeskTexts(); DeskLogic(); DeskReal();
         }
         catch (Exception e) { bad++; Console.WriteLine("FAIL " + e); }
         foreach (var p in Process.GetProcessesByName("claude")) try { p.Kill(); } catch (Exception) { }
@@ -157,6 +160,10 @@ static class KiTest
         Chats.Source = "";
         using (var f = new LinksForm()) { f.Show(); Wait(0.2); }
         using (var f = new LyricsForm()) { f.Show(); Wait(0.2); }
+        LyricsData.Choose(Song("Lied", "Band", 70, 0), "datei:x.lrc", 5);
+        using (var f = new LyricsPickForm(Song("Lied", "Band", 70, 0))) { f.Show(); Wait(0.2); }
+        LyricsData.Choose(Song("Lied", "Band", 70, 0), LyricsData.Auto, 0);
+        foreach (var t in new[] { "SUCHT …", "OFFLINE", "OHNE ZEITEN", "SPIEL ZUERST DAS LIED AB, DAS DU ÄNDERN WILLST." }) Lang.T(t);
         LyricsPainter.Build(new SceneItem { Kind = ItemKind.Lyrics }, new Size(1600, 900), null, true, false);
         Lang.Missing = null;
         Lang.Set("de");
@@ -207,10 +214,10 @@ static class KiTest
     {
         var s = ScreenMoon.Song.Parse(Lrc);
         Check(s.Timed && string.Join("|", s.Rows.ConvertAll(r => r.At.ToString(System.Globalization.CultureInfo.InvariantCulture) + r.Text).ToArray()) == "1Erste Zeile|10Kommt zweimal|15Mit Wortzeiten|18|20Kommt zweimal|60Schluss", "LRC gelesen");
-        Check(s.Place(0, 70, false) == -1 && s.Place(1, 70, false) == 0 && s.Place(16, 70, false) == 2 && s.Place(69, 70, false) == 5, "richtige Zeile zur Zeit");
+        Check(s.Place(0, 70, 0) == -1 && s.Place(1, 70, 0) == 0 && s.Place(16, 70, 0) == 2 && s.Place(69, 70, 0) == 5, "richtige Zeile zur Zeit");
         double before = -1; bool forward = true;
-        for (double t = 0; t < 70; t += 0.01) { double p = s.Place(t, 70, true); forward &= p >= before - 1e-9 && p - before < 0.2; before = p; }
-        Check(forward && Math.Abs(s.Place(10, 70, true) - 0.5) < 0.01 && before == 5, "gleitet ohne Sprung");
+        for (double t = 0; t < 70; t += 0.01) { double p = s.Place(t, 70, 0.4); forward &= p >= before - 1e-9 && p - before < 0.2; before = p; }
+        Check(forward && Math.Abs(s.Place(10, 70, 0.4) - 0.5) < 0.01 && before == 5, "gleitet ohne Sprung");
         Check(!ScreenMoon.Song.Parse("nur\n\nText").Timed && ScreenMoon.Song.Parse("[ti:x]\n \n") == null && ScreenMoon.Song.Parse("") == null, "ohne Zeiten, leer");
         foreach (var c in new[] { "Lied (Official Video)|Lied", "Lied [Remastered 2011]|Lied", "Lied - Remastered 2011|Lied", "Lied (feat. Wer)|Lied", "Lied feat. Wer|Lied", "Lied (Teil 2)|Lied (Teil 2)", "Lied (Within)|Lied (Within)", "(Official Video)|(Official Video)" })
             Check(LyricsData.Bare(c.Split('|')[0]) == c.Split('|')[1], "Titel: " + c + " -> " + LyricsData.Bare(c.Split('|')[0]));
@@ -220,6 +227,24 @@ static class KiTest
         var back = SceneItem.Parse(it.Line);
         Check(back.Line == it.Line && back.Lyrics && back.Lines == 4 && back.Align == 2 && back.Form == 1 && back.Shift == -23 && !back.Range, "Element gespeichert: " + it.Line);
         Check(SceneItem.Parse("songtext|5000|5000|500|1|FFFFFF|-|0|99999|77|-3|1|0") != null, "kaputte Werte werden begrenzt");
+
+        // Aussehen: gespeichert, begrenzt, für ältere Versionen lesbar
+        var names = typeof(LyricsLook).GetFields();
+        var random = new Random(1);
+        bool same = true;
+        for (int n0 = 0; n0 < 300; n0++)
+        {
+            var l = new LyricsLook { Fill = random.Next(3), Edge = random.Next(4), Strength = random.Next(1, 11), Cover = random.Next(2) == 1, Bold = random.Next(2) == 1, Italic = random.Next(2) == 1, Caps = random.Next(2) == 1, Karaoke = random.Next(2) == 1, Title = random.Next(2) == 1, Letters = random.Next(51), Move = random.Next(5), Tempo = random.Next(1, 11), Wide = random.Next(8, 51), Gap = random.Next(201), Focus = random.Next(3), Pale = random.Next(101), Pause = random.Next(3), Clear = random.Next(101), Round = random.Next(11), Now = random.Next(2) == 1 ? Color.Empty : Color.FromArgb(255, 1, 2, random.Next(256)), Second = Color.FromArgb(255, random.Next(256), 0, 9) };
+            var again = LyricsLook.Parse(l.Line);
+            foreach (var f in names) if (!f.IsStatic && !(f.FieldType == typeof(Color) ? ((Color)f.GetValue(l)).ToArgb() == ((Color)f.GetValue(again)).ToArgb() : f.GetValue(l).Equals(f.GetValue(again)))) { same = false; Console.WriteLine(f.Name + ": " + l.Line); }
+            same &= l.Line.StartsWith("0") && l.Line.IndexOf('|') < 0;
+        }
+        Check(same && new LyricsLook().Line == "0" && LyricsLook.Parse("1").Line == "0" && LyricsLook.Parse("0,s99,w-3,m9,Nxx,q1,,z").Line == "0,s10,m4", "Aussehen gespeichert: " + LyricsLook.Parse("0,s99,w-3,m9,Nxx,q1,,z").Line);
+        // Karaoke: mit Zeiten der Wörter genau, sonst geschätzt
+        var kara = ScreenMoon.Song.Parse("[00:10.00]<00:10.00>eins <00:12.00>zwei <00:13.00>drei\n[00:20.00]Ohne Wortzeiten\n[00:24.00]");
+        Check(kara.Rows[0].Text == "eins zwei drei" && kara.Sung(0, 9, 30) == 0 && Math.Abs(kara.Sung(0, 12, 30) - 5 / 14.0) < 0.001 && Math.Abs(kara.Sung(0, 12.5, 30) - 7.5 / 14) < 0.001 && kara.Sung(0, 19, 30) == 1, "Karaoke nach Wörtern");
+        Check(kara.Sung(1, 20, 30) == 0 && kara.Sung(1, 21, 30) > 0.2 && kara.Sung(1, 23.9, 30) == 1 && Math.Abs(kara.Rest(2, 27, 30) - 0.5) < 0.001, "Karaoke geschätzt, Pause gemessen");
+        Check(kara.WithLead().Rows.Count == 4 && kara.WithLead().Place(5, 30, 0) == 0 && s.WithLead() == s, "Vorspiel zählt als Pause");
 
         // Internet nachgestellt
         var asked = new List<string>();
@@ -246,12 +271,40 @@ static class KiTest
         LyricsData.Patience = 60000; LyricsData.Use(true, ""); n = asked.Count; LyricsData.Get(Song("Lied", "Band", 70, 0)); Wait(0.2);
         Check(asked.Count == n, "kurz angespielte Lieder lösen keine Anfrage aus"); LyricsData.Patience = 0;
 
+        // anderer Text und Versatz, für dieses Lied gemerkt
+        var lied = Song("Lied", "Band", 70, 0); var anderes = Song("Anderes", "Band", 70, 0);
+        LyricsData.Use(true, ""); answer = AgentJson.Write(new object[] { Map("id", 77, "trackName", "Lied", "artistName", "Band", "duration", 95.0, "syncedLyrics", Lrc, "plainLyrics", ""), Map("id", 78, "trackName", "Leer", "artistName", "Band", "syncedLyrics", null, "plainLyrics", null) });
+        var hits = LyricsData.Hits("Lied Band");
+        Check(hits.Count == 1 && hits[0].From == "id:77" && hits[0].Timed && hits[0].Length == 95 && asked[asked.Count - 1] == "https://lrclib.net/api/search?q=Lied%20Band", "Treffer zur Auswahl: " + asked[asked.Count - 1]);
+        answer = AgentJson.Write(Map("id", 77, "syncedLyrics", "[00:02.00]Der andere Text", "plainLyrics", ""));
+        LyricsData.Choose(lied, "id:77", 15);
+        got = Search(lied);
+        Check(got.State == LyricsData.State.Found && got.Song.Timed && got.Song.Rows[0].Text == "Der andere Text" && asked[asked.Count - 1] == "https://lrclib.net/api/get/77" && LyricsData.Picked(Song("Lied", "Band", 3, 0)).Shift == 15 && LyricsData.Picked(anderes) == null, "gewählter Treffer gilt nur für dieses Lied");
+        var kept = new Settings { Scene = new Scene() };
+        string withPick = Package.Write("x", kept, Part.All);
+        Check(kept.Text().Contains("Songtext=" + LyricsData.PickLines[0] + "\r\n"), "Wahl gespeichert: " + LyricsData.PickLines[0]);
+        n = asked.Count; LyricsData.Choose(lied, LyricsData.Nothing, 0);
+        Check(Search(lied).State == LyricsData.State.None && asked.Count == n, "kein Text gewünscht: nichts gesucht");
+        string saved = LyricsData.PickLines[0];
+        LyricsData.Choose(lied, LyricsData.Auto, 0);
+        Check(LyricsData.PickLines.Count == 0, "von selbst: nichts mehr gemerkt");
+        Check(Package.Write("x", kept, Part.All) == withPick, "Wahl steht nicht im geteilten Paket");
+        foreach (var l in new[] { saved, saved, "x", "a/b|x|", "ab|5|id:1/../x", "cd|9999|" }) LyricsData.AddPick(l);
+        Check(LyricsData.PickLines.Count == 2 && LyricsData.PickLines[1] == "cd|300|", "gemerkte Wahl gelesen, Unsinn weggelassen: " + string.Join(" ", LyricsData.PickLines.ToArray()));
+        LyricsData.Choose(lied, LyricsData.Auto, 0);
+
         // eigener Ordner
         string dir = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "songtexte", "Band")).Parent.FullName;
         File.WriteAllText(Path.Combine(dir, "Band", "03 - Bänd - Lied.lrc"), "[00:01.00]Aus dem Ordner");
         LyricsData.Use(false, dir); n = asked.Count;
         got = Search(Song("Lied (Official Audio)", "Band", 70, 0));
         Check(got.State == LyricsData.State.Found && got.Song.Rows[0].Text == "Aus dem Ordner" && asked.Count == n, "aus dem Ordner, ohne Internet");
+
+        hits = LyricsData.Hits("lied BAND");
+        Check(hits.Count == 1 && hits[0].Name == "03 - Bänd - Lied.lrc" && LyricsData.Hits("Mond").Count == 0, "Dateien zur Auswahl");
+        LyricsData.Choose(anderes, hits[0].From, 0);
+        Check(Search(anderes).Song.Rows[0].Text == "Aus dem Ordner", "gewählte Datei");
+        LyricsData.Choose(anderes, LyricsData.Auto, 0);
 
         // Einstellungen: gespeichert, aber nicht im geteilten Paket
         LyricsData.Use(true, dir);
@@ -287,7 +340,7 @@ static class KiTest
                 Search(m);
                 var b = LyricsPainter.Build(it, size, m, false, false);
                 bool inside = b.Parts.Count > 0 || (k == 2 && what == "8");      // einzelne Zeile, mitten im Wechsel
-                foreach (var p in b.Parts) inside &= p.X >= b.Box.Left - 1 && p.X + p.W <= b.Box.Right + 1 && p.Y >= b.Box.Top - 2 && p.Y + p.Em <= b.Box.Bottom + 2;
+                foreach (var p in b.Parts) inside &= p.X >= b.Box.Left - 1 && p.X + p.W <= b.Box.Right + 1 && p.Y >= b.Box.Top - p.Em * 0.35 && p.Y + p.Em <= b.Box.Bottom + p.Em * 0.35;
                 Check(inside && b.Box.Size == LyricsPainter.Build(it, size, null, true, true).Box.Size, "Songtext " + k + " bei " + what + ": " + b.Parts.Count + " Zeilen, alles im Feld");
                 using (var pic = new Bitmap(size.Width, size.Height))
                 {
@@ -297,8 +350,84 @@ static class KiTest
             }
             k++;
         }
+        SongLooks(dir);
         Check(LyricsPainter.Build(new SceneItem { Kind = ItemKind.Lyrics }, size, Song("Unbekannt", "Test", 30, 1), false, false).Parts.Count == 0, "kein Text gefunden: nichts zu sehen");
         Check(LyricsPainter.Build(new SceneItem { Kind = ItemKind.Lyrics }, size, null, false, false).Parts.Count == 0, "keine Musik: nichts zu sehen");
+    }
+
+    static int Hash(Bitmap b)
+    {
+        var d = b.LockBits(new Rectangle(0, 0, b.Width, b.Height), System.Drawing.Imaging.ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+        var all = new int[b.Width * b.Height];
+        System.Runtime.InteropServices.Marshal.Copy(d.Scan0, all, 0, all.Length);
+        b.UnlockBits(d);
+        int h = 17;
+        foreach (int i in all) h = unchecked(h * 31 + i);
+        return h;
+    }
+
+    // jeder Stil, jeder Übergang und jeder Effekt über das ganze Lied: im Feld bleiben, und jede sichtbare Änderung muss im Schlüssel stehen
+    static void SongLooks(string dir)
+    {
+        File.WriteAllText(Path.Combine(dir, "Test - Look.lrc"), "[00:06.00]Der Mond geht über den Dächern auf\n[00:09.00]<00:09.00>und <00:09.40>jedes <00:10.00>Fenster <00:11.00>wird langsam leise\n[00:12.00]\n[00:15.00]Ich drehe das Licht ein kleines Stück herunter und höre noch eine ganze Weile zu\n[00:18.00]Gute Nacht");
+        LyricsData.Use(false, dir);
+        var tries = new List<KeyValuePair<string, SceneItem>>();
+        Action<string, Action<SceneItem>> add = (name, set) => { var it = new SceneItem { Kind = ItemKind.Lyrics, Size = 0.07, Font = 1, Range = true }; set(it); tries.Add(new KeyValuePair<string, SceneItem>(name, SceneItem.Parse(it.Line))); };
+        for (int i = 0; i < LyricsLook.StyleNames.Length; i++) { int n = i; add("stil-" + LyricsLook.StyleNames[i].ToLowerInvariant().Replace(' ', '-'), it => LyricsLook.Style(it, n)); }
+        foreach (var n in new[] { "gleiten", "blenden", "zoom", "tippen", "seite" }) { int move = Array.IndexOf(new[] { "gleiten", "blenden", "zoom", "tippen", "seite" }, n); add("wechsel-" + n, it => { it.Look.Move = move; it.Look.Tempo = 2; it.Look.Pause = LyricsLook.Dots; }); }
+        add("karaoke-ohne-farbe", it => it.Look.Karaoke = true);
+        add("springend", it => it.Range = false);
+        add("verlauf", it => { it.Look.Fill = LyricsLook.Gradient; it.Look.Edge = LyricsLook.Outline; it.Look.Strength = 10; it.Look.Italic = true; });
+        add("eine-zeile", it => { it.Lines = 0; it.Look.Karaoke = true; it.Look.Letters = 30; it.Look.Wide = 14; it.Back = Color.DarkRed; it.Look.Round = 10; it.Look.Clear = 50; });
+        add("oben", it => { it.Look.Focus = LyricsLook.Top; it.Lines = 2; it.Look.Gap = 0; });
+        add("unten", it => { it.Look.Focus = LyricsLook.Bottom; it.Lines = 2; it.Look.Gap = 120; it.Look.Pale = 0; });
+        var size = new Size(640, 360);
+        Cover cover;
+        using (var c = new Bitmap(64, 64)) using (var g = Graphics.FromImage(c)) { g.Clear(Color.Gray); g.FillRectangle(Brushes.Crimson, 0, 0, 64, 20); cover = new Cover(c); }
+        Check(cover.Accent.R > 180 && cover.Accent.G < 80, "Farbe aus dem Cover: " + cover.Accent);
+        foreach (var t in tries)
+        {
+            var it = t.Value;
+            string wrong = "";
+            var known = new Dictionary<string, int>();
+            int frames = 0;
+            using (var sheet = new Bitmap(size.Width * 4, size.Height * 2))
+            using (var all = Graphics.FromImage(sheet))
+            using (var pic = new Bitmap(size.Width, size.Height))
+            using (var g = Graphics.FromImage(pic))
+            {
+                var show = new List<double> { 1, 4.5, 8, 8.96, 10.4, 13.5, 15.1, 16.5 };
+                for (int step = 0; step <= 420; step++)
+                {
+                    double at = step * 0.05;
+                    bool shown = show.Exists(z => Math.Abs(z - at) < 0.03);
+                    if (step % 4 != 0 && !shown && (at < 8.5 || at > 9.6)) continue;
+                    var m = Song("Look", "Test", 24, at); m.Playing = false; m.Cover = cover;
+                    if (step == 0) Search(m);
+                    var b = LyricsPainter.Build(it, size, m, false, false);
+                    frames++;
+                    foreach (var p in b.Parts) if (p.Value > 0.02 && !(((it.Look.Move == LyricsLook.Side && it.Range) || (p.X >= b.Box.Left - 1 && p.X + p.W <= b.Box.Right + 1)) && p.Y >= b.Box.Top - p.Em * 0.35 && p.Y + p.Em <= b.Box.Bottom + p.Em * 0.35)) wrong = at + " s: außerhalb, " + p.Text;
+                    g.ResetClip(); g.Clear(Color.FromArgb(30, 60, 90));
+                    ItemPainter.Draw(g, it, b, null);
+                    var box = Rectangle.Ceiling(b.Box); box.Inflate(1, 1);
+                    var edge = Color.FromArgb(30, 60, 90).ToArgb();
+                    for (int x = 0; x < size.Width; x += 3) foreach (int y in new[] { box.Top - 1, box.Bottom + 1 }) if (y >= 0 && y < size.Height && pic.GetPixel(x, y).ToArgb() != edge) wrong = at + " s: neben dem Feld gezeichnet";
+                    int h = Hash(pic), old;
+                    if (known.TryGetValue(b.Key, out old) && old != h) wrong = at + " s: Bild anders, Schlüssel gleich";
+                    known[b.Key] = h;
+                    int cell = show.FindIndex(z => Math.Abs(z - at) < 0.03);
+                    if (cell >= 0) all.DrawImage(pic, cell % 4 * size.Width, cell / 4 * size.Height, size.Width - 4, size.Height - 4);
+                }
+                sheet.Save(Path.Combine(pictures, "songlook-" + t.Key + ".png"));
+            }
+            Check(wrong == "" && known.Count > 3, "Aussehen " + t.Key + ": " + frames + " Bilder, " + known.Count + " verschieden" + (wrong == "" ? "" : ", FALSCH bei " + wrong));
+        }
+    }
+
+    static T Find<T>(Control c) where T : Control
+    {
+        foreach (Control k in c.Controls) { var t = k as T ?? Find<T>(k); if (t != null) return t; }
+        return null;
     }
 
     static void SongWindows()
@@ -311,14 +440,25 @@ static class KiTest
             using (var f = new SceneForm(s, null, false))
             {
                 f.TopMost = true; f.Show(); Field<EditStage>(f, "stage").Pick(0); Wait(0.6); Shot("gestalten-songtext-" + l);
+                var tabs = Find<TermTabs>(Field<Panel>(f, "lyrics"));
+                for (int n = 1; n < 4; n++) { tabs.Selected = n; Wait(0.2); Shot("gestalten-songtext-" + l + "-" + n); }
+                // ein Regler auf jeder Seite wirkt auf das Element
+                var picked = Field<EditStage>(f, "stage").Scene.Items[0];
+                string old = picked.Line;
+                foreach (Control page in tabs.Parent.Controls) if (page is Panel) foreach (Control c in page.Controls) if (c is TermValue) { ((TermValue)c).Value += 1; break; }
+                Check(picked.Line != old && picked.Look.Letters + picked.Look.Pale + picked.Look.Wide != 0, "Einstellungen wirken: " + picked.Line);
             }
             using (var f = new LyricsForm()) { f.TopMost = true; f.Show(); Wait(0.3); Shot("songtext-quelle-" + l); }
+            using (var f = new LyricsPickForm(Song("Mond", "Test", 30, 0))) { f.TopMost = true; f.Show(); Wait(0.5); Shot("songtext-wahl-" + l); }
         }
         Lang.Set("de");
         // im Vollbild läuft der Text mit
         var began = Stopwatch.StartNew();
         Media.Read = () => { var m = Song("Mond", "Test", 30, 2 + began.Elapsed.TotalSeconds); m.Rate = 1; return m; };
         var full = new Scene(); full.Items.Clear(); full.Items.Add(new SceneItem { Kind = ItemKind.Lyrics, Size = 0.06, Font = 1 });
+        foreach (bool heavy in new[] { false, true })
+        {
+        if (heavy) { LyricsLook.Style(full.Items[0], 3); full.Items[0].Lines = 4; full.Items[0].Look.Karaoke = true; full.Items[0].Look.Caps = false; full.Items[0].Look.Fill = LyricsLook.Moving; began = Stopwatch.StartNew(); Until(() => { var m = Media.Get(); return m != null && m.Position < 5; }); }
         using (var f = new Form { FormBorderStyle = FormBorderStyle.None, WindowState = FormWindowState.Maximized, TopMost = true })
         {
             var st = new Stage(full, false) { Dock = DockStyle.Fill };
@@ -334,9 +474,18 @@ static class KiTest
                 return false;
             }, 8);
             me.Refresh();
-            Console.WriteLine("Verbrauch: " + Math.Round((me.TotalProcessorTime.TotalMilliseconds - cpu) / q.ElapsedMilliseconds * 100) + " % eines Kerns");
-            Shot("songtext-vollbild");
+            Console.WriteLine("Verbrauch" + (heavy ? " mit allen Effekten: " : ": ") + Math.Round((me.TotalProcessorTime.TotalMilliseconds - cpu) / q.ElapsedMilliseconds * 100) + " % eines Kerns");
+            // woran es liegt: ein Bild ohne Fenster
+            var block = LyricsPainter.Build(full.Items[0], st.Size, Song("Mond", "Test", 30, 9), false, false);
+            using (var pic = new Bitmap(st.Width, st.Height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb)) using (var g = Graphics.FromImage(pic))
+            {
+                ItemPainter.Draw(g, full.Items[0], block, null); var one = Stopwatch.StartNew();
+                for (int n = 0; n < 20; n++) ItemPainter.Draw(g, full.Items[0], block, null);
+                Console.WriteLine("Zeichnen: " + one.ElapsedMilliseconds / 20.0 + " ms bei " + st.Size);
+            }
+            Shot("songtext-vollbild" + (heavy ? "-effekte" : ""));
             Check(seen.Count >= 3 && seen[0].StartsWith("Der Mond") && seen[1].StartsWith("und jedes"), "läuft mit: " + string.Join(" / ", seen.ToArray()));
+        }
         }
         Media.Read = real;
     }
@@ -873,6 +1022,243 @@ static class KiTest
         }
         Application.ThreadException -= caught;
     }
+
+    // ---------- Einstellungen nur mit der Tastatur
+    static void Keyboard()
+    {
+        Lang.Set("de");
+        Theme.Motion = 0;
+        var made = new List<Settings>();
+        var f = new SettingsForm(new Settings { IdleMinutes = 0 }, null) { Quiet = true, TopMost = true };
+        f.Store = s => { made.Add(s); return true; };
+        f.Show(); f.Activate(); Wait(1.5);
+        var nav = Field<TermNav>(f, "tabs");
+        var pages = Field<List<Panel>>(f, "pages");
+        var foot = Field<Label>(f, "footer");
+        Action<string> type = all => { foreach (var k in all.Split(new[] { '}' }, StringSplitOptions.RemoveEmptyEntries)) { SendKeys.SendWait(k + "}"); Wait(0.12); } };
+        Func<TermControl> at = () => f.ActiveControl as TermControl;
+        Check(nav.Focused, "Tasten: beginnt links in der Leiste");
+        Shot("tasten-1-leiste");
+        type("{DOWN}"); Check(nav.Selected == 1, "Tasten: runter wechselt den Reiter");
+        type("{UP}"); Check(nav.Selected == 0 && nav.Focused, "Tasten: hoch wechselt zurück");
+        Wait(0.6);
+        type("{RIGHT}"); Check(at() == Field<TermValue>(f, "method") && foot.Text.Contains("BEWEGEN"), "Tasten: rechts geht zum obersten Feld");
+        Shot("tasten-2-feld");
+        type("{DOWN}{DOWN}"); var level = Field<TermValue>(f, "normalLevel");
+        Check(at() == level, "Tasten: runter geht Feld für Feld (" + (f.ActiveControl == null ? "" : f.ActiveControl.Text) + ")");
+        int was = level.Value;
+        type("{ENTER}"); Check(level.Opened, "Tasten: Enter öffnet"); Shot("tasten-3-offen");
+        type("{LEFT}{LEFT}{DOWN}"); Check(level.Value == was - 3 && at() == level, "Tasten: offen ändern die Pfeile den Wert");
+        type("{ESC}"); Check(!level.Opened && level.Value == was - 3 && at() == level, "Tasten: Esc schließt das Feld, der Wert bleibt");
+        type("{ESC}"); Check(nav.Focused && f.Visible, "Tasten: Esc geht zurück in die Leiste");
+        type("{ENTER}"); Check(!nav.Focused, "Tasten: Enter geht auch hinein");
+        type("{LEFT}"); Check(nav.Focused, "Tasten: links geht zurück in die Leiste");
+
+        // Speichern
+        type("{RIGHT}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}");
+        for (int i = 0; i < 3 && (at() == null || at().Text != "SPEICHERN"); i++) type("{RIGHT}");
+        Check(at() != null && at().Text == "SPEICHERN", "Tasten: SPEICHERN ist erreichbar");
+        type("{ENTER}");
+        Check(made.Count == 1 && made[0].NormalLevel == was - 3, "Speichern übergibt die Werte");
+        Check(f.Visible && f.DialogResult == DialogResult.None, "Speichern lässt das Fenster offen");
+        Check(foot.Text == "GESPEICHERT.", "Speichern zeigt die Meldung"); Shot("tasten-4-gespeichert");
+        Check(f.AskUnsaved() == DialogResult.No, "nach dem Speichern fragt es beim Schließen nicht");
+        Until(() => foot.Text != "GESPEICHERT.", 6); Check(foot.Text.Contains("ENTER"), "die Meldung verschwindet wieder");
+        type("{ESC}"); Check(nav.Focused, "Tasten: Esc von SPEICHERN in die Leiste");
+        type("{ESC}"); Check(f.DialogResult == DialogResult.Cancel, "Tasten: Esc in der Leiste schließt");
+        f.DialogResult = DialogResult.None;
+
+        // jedes Feld jedes Reiters mit den Pfeiltasten erreichbar
+        var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var go = typeof(TermForm).GetMethod("Go", flags); var targets = typeof(TermForm).GetMethod("Targets", flags); var enter = typeof(SettingsForm).GetMethod("EnterPage", flags);
+        for (int n = 0; n < pages.Count; n++)
+        {
+            nav.Selected = n; Wait(0.6); enter.Invoke(f, null);
+            var seen = new List<Control> { f.ActiveControl };
+            for (int i = 0; i < seen.Count; i++)
+                foreach (var k in new[] { Keys.Up, Keys.Down, Keys.Left, Keys.Right })
+                {
+                    f.ActiveControl = seen[i];
+                    go.Invoke(f, new object[] { k });
+                    if (!seen.Contains(f.ActiveControl)) seen.Add(f.ActiveControl);
+                }
+            var lost = ((List<Control>)targets.Invoke(f, new object[] { f })).FindAll(c => !seen.Contains(c)).ConvertAll(c => c.GetType().Name + " " + c.Text + " " + c.Bounds);
+            Check(lost.Count == 0, "Reiter " + n + ": alle " + seen.Count + " Felder mit Pfeiltasten erreichbar " + string.Join(" / ", lost.ToArray()));
+        }
+        f.Close(); f.Dispose();
+    }
+
+    // ---------- Elemente auf dem Desktop
+    static SettingsForm DeskTab(Settings s)
+    {
+        var f = new SettingsForm(s, null) { Quiet = true, TopMost = true };
+        f.Show();
+        Field<TermNav>(f, "tabs").Selected = 6;
+        Wait(0.8);
+        return f;
+    }
+
+    static string MainId { get { return Hardware.IdOf(Screen.PrimaryScreen.DeviceName) ?? Screen.PrimaryScreen.DeviceName; } }
+
+    static Settings DeskSample()
+    {
+        var s = new Settings { DeskOn = true };
+        var d = new Scene(); d.Items.Clear();
+        d.Items.Add(new SceneItem { X = 0.15, Y = 0.12, Size = 0.07, Font = ItemPainter.Digital, Precision = 2, Fore = Color.White });
+        d.Items.Add(new SceneItem { Kind = ItemKind.Music, X = 0.8, Y = 0.15, Size = 0.03, Wind = true });
+        s.DeskScenes[MainId] = d;
+        return s;
+    }
+
+    static void DeskTexts()
+    {
+        var missing = new List<string>();
+        foreach (var l in new[] { "en", "fr", "es", "tr", "pl", "de" })
+        {
+            Lang.Set(l);
+            Lang.Missing = t => { if (!missing.Contains(t)) missing.Add(t); };
+            using (var f = DeskTab(DeskSample())) Shot("desktop-reiter-" + l);
+            var s = DeskSample();
+            using (var f = SceneForm.ForDesk(s.Desk(MainId), null, Screen.PrimaryScreen, Scene.Preset(1)))
+            {
+                f.TopMost = true; f.Show();
+                var st = Field<EditStage>(f, "stage");
+                st.Pick(1); Wait(1.2); Shot("desktop-gestalten-" + l);
+                int before = st.Scene.Items.Count;
+                foreach (Control c in f.Controls) if (c.Text == Lang.T("AUS BILDSCHIRMSCHONER")) ((TermButton)c).PerformClick();
+                Check(st.Scene.Items.Count == before + Scene.Preset(1).Items.Count, "Elemente aus dem Bildschirmschoner geholt");
+                Check(DeskLayer.Only(f.Result).File == "" && DeskLayer.Only(f.Result).Items.Count == st.Scene.Items.Count, "Bild vom Desktop wird nicht mitgespeichert");
+                f.DialogResult = DialogResult.OK;
+            }
+            Lang.Missing = null;
+        }
+        Lang.Set("de");
+        var real = missing.FindAll(t => System.Text.RegularExpressions.Regex.IsMatch(t, "ELEMENT|DESKTOP|FENSTER|MAUS|VOLLBILD|SCREENSHOT|BEDIENEN|KLICK|LAGE|STRG|ANORDNUNG", System.Text.RegularExpressions.RegexOptions.IgnoreCase));
+        Check(real.Count == 0, "Desktop: Übersetzungen vollständig " + string.Join(" / ", real.ToArray()));
+    }
+
+    static void DeskLogic()
+    {
+        var s = DeskSample();
+        s.DeskBehind = s.DeskSecret = true; s.DeskAvoid = s.DeskSkipFullscreen = false; s.DeskHold = 2;
+        var r = Settings.Parse(s.Text().Split('\n'));
+        Check(r.DeskOn && r.DeskBehind && r.DeskSecret && !r.DeskAvoid && !r.DeskSkipFullscreen && r.DeskHold == 2 && r.HasDesk && r.Desk(MainId).Text == s.Desk(MainId).Text, "Desktop: Einstellungen gespeichert und gelesen");
+        var plain = Settings.Parse(new[] { "Sprache=de", "TasteFarben=3,123" });
+        Check(!plain.DeskOn && !plain.HasDesk && plain.Keys[7].Key == 123 && plain.Keys[7].Mods == 7 && plain.Keys[4].Mods == 3, "alte Einstellungen: AltGr+F12 vergeben, also mit Umschalt");
+        Check(Settings.Parse(new[] { "Sprache=de" }).Keys[7].Mods == 3, "alte Einstellungen: sonst AltGr+F12");
+        Check(Settings.Parse(new[] { "TasteDesktop=0,0" }).Keys[7].Key == 0, "keine Taste gewählt: bleibt so");
+        var c = s.Clone(); c.DeskScenes[MainId].Items.Clear();
+        Check(s.HasDesk && !c.HasDesk, "Desktop: Kopie ist unabhängig");
+    }
+
+    [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr h, uint what);
+    [DllImport("user32.dll")] static extern bool GetWindowDisplayAffinity(IntPtr h, out uint how);
+
+    // liegt a vor b?
+    static bool Above(IntPtr a, IntPtr b)
+    {
+        for (var h = GetWindow(a, 2); h != IntPtr.Zero; h = GetWindow(h, 2)) if (h == b) return true;
+        return false;
+    }
+
+    static int White(Rectangle r)
+    {
+        int n = 0;
+        using (var b = new Bitmap(r.Width, r.Height))
+        {
+            using (var g = Graphics.FromImage(b)) g.CopyFromScreen(r.Location, Point.Empty, r.Size);
+            for (int x = 0; x < r.Width; x += 2) for (int y = 0; y < r.Height; y += 2) if (b.GetPixel(x, y).GetBrightness() > 0.9f) n++;
+        }
+        return n;
+    }
+
+    static void DeskReal()
+    {
+        var realRead = Media.Read; var realSend = Media.Send;
+        bool full = false, held = false;
+        var sent = new List<string>();
+        Media.Read = () => { var m = Song("Mond", "Test", 200, 30); m.CanToggle = m.CanNext = m.CanPrevious = true; return m; };
+        Media.Send = w => { lock (sent) sent.Add(w); };
+        DeskLayer.Pressed = k => held;
+        var realFull = DimmerContext.IsFullscreen;
+        DimmerContext.IsFullscreen = () => full;
+        var s = DeskSample();
+        var screen = Screen.PrimaryScreen.Bounds;
+        int clicks = 0;
+        using (var layer = new DeskLayer())
+        using (var f = new Form { Text = "Dahinter", StartPosition = FormStartPosition.Manual, Bounds = screen, FormBorderStyle = FormBorderStyle.None, BackColor = Color.DarkBlue })
+        {
+            f.MouseDown += (o, e) => clicks++;
+            f.Show(); f.Activate(); Wait(0.3);
+            Move(screen.Width / 2, screen.Height / 2);
+            layer.Show(s);
+            Check(Until(() => layer.Boards.Count == 1 && layer.Boards[0].Windows[1].Shown, 5), "Uhr und Musik sind da");
+            var clock = layer.Boards[0].Windows[0]; var music = layer.Boards[0].Windows[1];
+            Wait(0.5); Shot("desktop-vorne");
+            var middle = new Point(clock.Area.X + clock.Area.Width / 2, clock.Area.Y + clock.Area.Height / 2);
+            Check(White(clock.Area) > 100, "Uhr ist über dem Fenster zu sehen: " + White(clock.Area));
+            Check(Form.ActiveForm == f, "Fenster dahinter behält den Fokus");
+            bool through = true;
+            for (int x = clock.Area.X; x < clock.Area.Right; x += 6) for (int y = clock.Area.Y; y < clock.Area.Bottom; y += 6) through &= WindowFromPoint(new Point(x, y)) == f.Handle;
+            Check(through, "jeder Punkt der Uhr führt zum Fenster dahinter");
+            Click(middle.X, middle.Y);
+            Check(clicks == 1, "Klick auf die Uhr landet dahinter: " + clicks);
+            Check(Until(() => clock.Alpha < 60, 2), "Uhr weicht der Maus aus"); Shot("desktop-ausweichen");
+            Move(screen.Width / 2, screen.Height / 2);
+            Check(Until(() => clock.Alpha == 255, 2), "und kommt wieder");
+
+            // Knöpfe nur mit gehaltenen Tasten
+            var blocks = Field<ItemPainter.Block[]>(layer.Boards[0], "blocks");
+            var key = blocks[1].Parts.Find(p => p.Id == ItemPainter.Toggle);
+            Check(key != null, "Musik hat Knöpfe");
+            int kx = (int)(key.X + key.W / 2) + screen.X, ky = (int)(key.Y + key.H / 2) + screen.Y;
+            Click(kx, ky);
+            Check(sent.Count == 0 && clicks == 2, "ohne Tasten geht auch der Knopf durch");
+            held = true; Wait(0.4);
+            Move(kx, ky); Wait(0.3); Shot("desktop-bedienen");
+            Check(WindowFromPoint(middle) == f.Handle, "Uhr bleibt auch mit Tasten durchklickbar");
+            Click(kx, ky);
+            Check(Until(() => sent.Count == 1, 3) && clicks == 2, "mit Tasten wirkt der Knopf: " + sent.Count);
+            Check(Form.ActiveForm == f, "auch danach behält das Fenster den Fokus");
+            held = false; Wait(0.4);
+            Click(kx, ky);
+            Check(sent.Count == 1 && clicks == 3, "losgelassen: wieder durchklickbar");
+            Move(screen.Width / 2, screen.Height / 2);
+
+            full = true; Check(Until(() => !clock.Shown, 2), "bei Vollbild weg"); full = false;
+            Check(Until(() => clock.Shown, 2), "danach wieder da");
+            layer.Hidden = true; Check(!clock.Shown && !music.Shown, "im Bildschirmschoner weg"); layer.Hidden = false;
+            Check(Until(() => clock.Shown, 2), "und wieder da");
+
+            var me = Process.GetCurrentProcess(); double cpu = me.TotalProcessorTime.TotalMilliseconds; var q = Stopwatch.StartNew(); Wait(5); me.Refresh();
+            Console.WriteLine("Rechenzeit Uhr mit Sekunden und Musik: " + ((me.TotalProcessorTime.TotalMilliseconds - cpu) / q.ElapsedMilliseconds * 100).ToString("0.0") + " % eines Kerns, GDI-Objekte " + GetGuiResources(me.Handle, 0));
+
+            // Screenshots
+            s.DeskSecret = true; layer.Show(s); clock = layer.Boards[0].Windows[0]; Wait(0.7);
+            uint how; GetWindowDisplayAffinity(clock.Handle, out how);
+            Check(clock.Shown && White(clock.Area) == 0, "fehlt im Screenshot (Schutz " + how.ToString("x") + "): " + White(clock.Area)); Shot("desktop-geheim");
+            s.DeskSecret = false;
+
+            // hinter den Fenstern
+            s.DeskBehind = true; layer.Show(s); clock = layer.Boards[0].Windows[0]; Wait(0.7);
+            var desk = DeskLayer.Desktop();
+            Console.WriteLine("Desktop-Fenster: " + desk);
+            Check(White(clock.Area) == 0 && Above(f.Handle, clock.Handle), "liegt hinter dem Fenster");
+            if (desk != IntPtr.Zero)
+            {
+                Check(Above(clock.Handle, desk), "aber vor dem Desktop");
+                f.WindowState = FormWindowState.Minimized; Wait(0.8); Shot("desktop-hinten");
+                Check(White(clock.Area) > 100, "auf dem leeren Desktop zu sehen: " + White(clock.Area));
+                f.WindowState = FormWindowState.Normal; Wait(0.5);
+                dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("Shell.Application"));
+                shell.ToggleDesktop(); Wait(1.5); Shot("desktop-win-d");
+                Check(White(clock.Area) > 100 && Above(clock.Handle, DeskLayer.Desktop()), "auch nach Win + D zu sehen: " + White(clock.Area));
+                shell.ToggleDesktop(); Wait(1);
+            }
+        }
+        Media.Read = realRead; Media.Send = realSend; DimmerContext.IsFullscreen = realFull;
+    }
+    [DllImport("user32.dll")] static extern int GetGuiResources(IntPtr process, int kind);
 
     static bool Shown(Control c, string text)
     {

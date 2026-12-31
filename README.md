@@ -27,7 +27,7 @@ All features listed here are included in the [latest version](../../releases/lat
 - Every font installed in Windows, and a second one for the date and the smaller texts. With the DIGITAL font, a date made of numbers looks like the clock
 - Design it with the mouse: drag everything anywhere in the preview, pull a corner to resize, everything snaps into place, undo with Ctrl + Z
 - Windows notifications, if you want: the latest one to six, with their text or only the name of the app
-- Lyrics of the current song, line by line in time with the music: 1 to 9 lines, any font, size and color, left, centered or right. They come from your own folder with .lrc files or, only if you switch it on, from [LRCLIB](https://lrclib.net/) (not in the Store version). The rights to the lyrics belong to their authors
+- Lyrics of the current song, line by line in time with the music: 1 to 9 lines, any font, size and color, left, centered or right. Karaoke fill, gradients, colors from the album cover, outline, shadow and glow, five transitions, a rounded see-through background and ready-made styles. If the lyrics are wrong, pick other ones or shift them, and ScreenMoon remembers it for that song. They come from your own folder with .lrc files or, only if you switch it on, from [LRCLIB](https://lrclib.net/) (not in the Store version). The rights to the lyrics belong to their authors
 - AI, if you want: read what Claude Code asks and answer it right there (allow, deny or pick an option), read its finished answers. Show the chat, scroll through the last messages, write back, and switch between AIs, projects and chats. Claude projects, ChatGPT and Gemini open as a small pop-up on top of the screensaver. An optional button brings the window of Claude, ChatGPT and others on top of the screensaver
 - Notifications and AI as cards or chat bubbles: round, square or in pixel style with the pixel size you like, and a background as transparent as you want
 - With a screensaver password, notifications and AI stay hidden until you enter it, unless you choose to show them. Answering and opening windows always needs the password
@@ -38,6 +38,15 @@ All features listed here are included in the [latest version](../../releases/lat
 - More than one monitor: the other screens show the same, only the background, black or their own design
 - Optional password of your own to end the screensaver. ScreenMoon stores only a salted hash. If you forget it, lock Windows and sign in. This keeps curious people out, but it does not replace the Windows lock (Win + L)
 - Clocks are set by an atomic clock over the internet (NTP, PTB in Germany). Windows measures time in steps of 100 nanoseconds, so the last two digits of the nanoseconds are estimated
+
+### Elements on the desktop
+
+- Keep any element of the screensaver on your desktop all the time, for example the lyrics at the top right or a clock on your second monitor. Each monitor has its own layout (Settings > Desktop)
+- Clicks go through to whatever is behind. Hold Ctrl + Shift (or Ctrl + Alt) to use the buttons of the music and AI elements
+- In front of all windows or behind them
+- If you want, elements fade while the mouse is over them, hide in full screen and stay out of screenshots and screen sharing (Windows 10 version 2004 or newer, older versions show a black area instead)
+- Show or hide everything with a hotkey (AltGr + F12)
+- Games in exclusive full screen cover the elements. In a borderless window they stay visible, if you switch off hiding in full screen
 
 ### Share settings
 
@@ -78,7 +87,7 @@ ScreenMoon loads [the list](presets/community.json) about once a day. If you tur
 
 ## Weather and time
 
-Weather and place search come from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). ScreenMoon only sends the coordinates of the places you chose and the text you type into the place search. It asks for the weather only while a screensaver with weather or its preview is on screen. While a clock with seconds is on screen, it asks a time server for the exact time, at most once an hour.
+Weather and place search come from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). ScreenMoon only sends the coordinates of the places you chose and the text you type into the place search. It asks for the weather only while a weather element is on screen, in the screensaver, its preview or on the desktop. While a clock with seconds is on screen, it asks a time server for the exact time, at most once an hour.
 
 ## Use at your own risk
 
@@ -129,8 +138,8 @@ ScreenMoon has no account, no ads and no usage statistics. The full [privacy pol
 | Service | When | What is sent | Turn it off |
 | --- | --- | --- | --- |
 | GitHub | About once a day: looks for a new version and the list of community presets. When you open the About tab: names and pictures of the contributors | Nothing about you or your settings, only the version of ScreenMoon | Settings > System, check for updates. Without it, the preset list is not loaded either |
-| [Open-Meteo](https://open-meteo.com/) | Only for a screensaver with weather and when you search for a place | The coordinates of the places you chose, the text of your search | Do not use weather |
-| [LRCLIB](https://lrclib.net/) | Only with the lyrics element and after you switched on lyrics from the internet, once per song. Not in the Store version | Title and artist of the current song, the version number | Lyrics element > Source |
+| [Open-Meteo](https://open-meteo.com/) | Only while a weather element is on screen (screensaver or desktop) and when you search for a place | The coordinates of the places you chose, the text of your search | Do not use weather |
+| [LRCLIB](https://lrclib.net/) | Only with the lyrics element and after you switched on lyrics from the internet, once per song and when you search for other lyrics yourself. Not in the Store version | Title and artist of the current song or what you typed into the search, the number of the lyrics you picked, the version number | Lyrics element > Source |
 | Time servers (PTB, Cloudflare, Microsoft) | Only while a clock with seconds is on screen, at most once an hour | A time request without personal data | Do not show seconds |
 
 Notifications and AI messages are only shown, never saved and never sent. With the chat history switched on, the screensaver also reads the latest chats that Claude Code keeps on your PC. A message you type there is handed to your own Claude Code (`claude --resume`), which sends it to Anthropic as usual. To ask you in the screensaver, ScreenMoon adds two hooks to the settings of Claude Code (`.claude/settings.json` in your user folder), only after you click Connect. Disconnect removes them again. If you use the version from the Microsoft Store, disconnect before you uninstall it.

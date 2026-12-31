@@ -508,6 +508,24 @@ Personnaliser les autres écrans
 Diseñar las otras pantallas
 Diğer ekranları tasarla
 Wygląd innych ekranów
+ZEIT
+TIME
+HEURE
+HORA
+ZAMAN
+CZAS
+ELEMENTE
+ELEMENTS
+ÉLÉMENTS
+ELEMENTOS
+ÖĞELER
+ELEMENTY
+PROGRAMM
+APP
+APPLICATION
+APLICACIÓN
+UYGULAMA
+APLIKACJA
 BILDSCHIRMSCHONER
 SCREENSAVER
 ÉCRAN DE VEILLE
@@ -2542,12 +2560,36 @@ SYSTÈME
 SISTEMA
 SİSTEM
 SYSTEM
-PFEILTASTEN = BEWEGEN   ENTER = WÄHLEN   ESC = ABBRECHEN
-ARROW KEYS = MOVE   ENTER = SELECT   ESC = CANCEL
-FLÈCHES = BOUGER   ENTRÉE = CHOISIR   ÉCHAP = ANNULER
-FLECHAS = MOVER   ENTER = ELEGIR   ESC = CANCELAR
-OK TUŞLARI = GEZİN   ENTER = SEÇ   ESC = İPTAL
-STRZAŁKI = RUCH   ENTER = WYBÓR   ESC = ANULUJ
+↑↓ = WECHSELN   → = HINEIN   ESC = SCHLIESSEN
+↑↓ = SWITCH   → = GO IN   ESC = CLOSE
+↑↓ = CHANGER   → = ENTRER   ÉCHAP = FERMER
+↑↓ = CAMBIAR   → = ENTRAR   ESC = CERRAR
+↑↓ = DEĞİŞTİR   → = İÇERİ GİR   ESC = KAPAT
+↑↓ = ZMIEŃ   → = WEJDŹ   ESC = ZAMKNIJ
+↑↓←→ = BEWEGEN   ENTER = ÖFFNEN   ESC = ZURÜCK
+↑↓←→ = MOVE   ENTER = OPEN   ESC = BACK
+↑↓←→ = BOUGER   ENTRÉE = OUVRIR   ÉCHAP = RETOUR
+↑↓←→ = MOVER   ENTER = ABRIR   ESC = VOLVER
+↑↓←→ = GEZİN   ENTER = AÇ   ESC = GERİ
+↑↓←→ = RUCH   ENTER = OTWÓRZ   ESC = WSTECZ
+←→ = ÄNDERN   ENTER / ESC = FERTIG
+←→ = CHANGE   ENTER / ESC = DONE
+←→ = MODIFIER   ENTRÉE / ÉCHAP = TERMINÉ
+←→ = CAMBIAR   ENTER / ESC = LISTO
+←→ = DEĞİŞTİR   ENTER / ESC = TAMAM
+←→ = ZMIEŃ   ENTER / ESC = GOTOWE
+GESPEICHERT.
+SAVED.
+ENREGISTRÉ.
+GUARDADO.
+KAYDEDİLDİ.
+ZAPISANO.
+SPEICHERN HAT NICHT GEKLAPPT.
+SAVING DID NOT WORK.
+L'ENREGISTREMENT A ÉCHOUÉ.
+NO SE PUDO GUARDAR.
+KAYDEDİLEMEDİ.
+NIE UDAŁO SIĘ ZAPISAĆ.
 SCREENMOON LÄUFT
 SCREENMOON IS RUNNING
 SCREENMOON EST ACTIF
@@ -5182,12 +5224,432 @@ RETIRER
 QUITAR
 KALDIR
 USUŃ
+DESKTOP
+DESKTOP
+BUREAU
+ESCRITORIO
+MASAÜSTÜ
+PULPIT
+> ELEMENTE AUS DEM BILDSCHIRMSCHONER IMMER AUF DEM DESKTOP
+> SCREENSAVER ELEMENTS ALWAYS ON THE DESKTOP
+> ÉLÉMENTS DE L'ÉCRAN DE VEILLE TOUJOURS SUR LE BUREAU
+> ELEMENTOS DEL SALVAPANTALLAS SIEMPRE EN EL ESCRITORIO
+> EKRAN KORUYUCU ÖGELERİ HER ZAMAN MASAÜSTÜNDE
+> ELEMENTY WYGASZACZA ZAWSZE NA PULPICIE
+ELEMENTE AUF DEM DESKTOP
+ELEMENTS ON THE DESKTOP
+ÉLÉMENTS SUR LE BUREAU
+ELEMENTOS EN EL ESCRITORIO
+MASAÜSTÜNDEKİ ÖGELER
+ELEMENTY NA PULPICIE
+Elemente auf dem Desktop
+Elements on the desktop
+Éléments sur le bureau
+Elementos en el escritorio
+Masaüstündeki ögeler
+Elementy na pulpicie
+TASTE: EIN- UND AUSBLENDEN
+KEY: SHOW AND HIDE
+TOUCHE : AFFICHER ET MASQUER
+TECLA: MOSTRAR Y OCULTAR
+TUŞ: GÖSTER VE GİZLE
+KLAWISZ: POKAŻ I UKRYJ
+KLICKS GEHEN DURCH DIE ELEMENTE HINDURCH ZU DEM, WAS DAHINTER LIEGT.
+CLICKS GO THROUGH THE ELEMENTS TO WHATEVER IS BEHIND THEM.
+LES CLICS TRAVERSENT LES ÉLÉMENTS JUSQU'À CE QUI EST DERRIÈRE.
+LOS CLICS ATRAVIESAN LOS ELEMENTOS HASTA LO QUE HAY DETRÁS.
+TIKLAMALAR ÖGELERİN İÇİNDEN GEÇİP ARKADAKİNE ULAŞIR.
+KLIKNIĘCIA PRZECHODZĄ PRZEZ ELEMENTY DO TEGO, CO JEST ZA NIMI.
+> ANORDNUNG
+> LAYOUT
+> DISPOSITION
+> DISPOSICIÓN
+> YERLEŞİM
+> UKŁAD
+LAGE
+POSITION
+POSITION
+POSICIÓN
+KONUM
+POŁOŻENIE
+VOR DEN FENSTERN
+IN FRONT OF WINDOWS
+DEVANT LES FENÊTRES
+ANTE LAS VENTANAS
+PENCERELERİN ÖNÜNDE
+PRZED OKNAMI
+HINTER DEN FENSTERN
+BEHIND WINDOWS
+DERRIÈRE LES FENÊTRES
+TRAS LAS VENTANAS
+PENCERELERİN ARDINDA
+ZA OKNAMI
+UNTER DER MAUS
+UNDER THE MOUSE
+SOUS LA SOURIS
+BAJO EL RATÓN
+FARE ÜZERİNDEYKEN
+POD MYSZĄ
+BEI VOLLBILD
+IN FULL SCREEN
+EN PLEIN ÉCRAN
+PANTALLA COMPLETA
+TAM EKRANDA
+NA PEŁNYM EKRANIE
+IN SCREENSHOTS
+IN SCREENSHOTS
+DANS LES CAPTURES
+EN CAPTURAS
+EKRAN GÖRÜNTÜSÜNDE
+NA ZRZUTACH EKRANU
+BEDIENEN MIT
+USE WITH
+UTILISER AVEC
+USAR CON
+KULLANMA TUŞU
+OBSŁUGA Z
+STRG + UMSCHALT
+CTRL + SHIFT
+CTRL + MAJ
+CTRL + MAYÚS
+CTRL + SHIFT
+CTRL + SHIFT
+STRG + ALT
+CTRL + ALT
+CTRL + ALT
+CTRL + ALT
+CTRL + ALT
+CTRL + ALT
+AUS BILDSCHIRMSCHONER
+FROM SCREENSAVER
+DEPUIS L'ÉCRAN DE VEILLE
+DESDE SALVAPANTALLAS
+EKRAN KORUYUCUDAN
+Z WYGASZACZA
+AUF DEM DESKTOP TESTEN
+TEST ON THE DESKTOP
+TESTER SUR LE BUREAU
+PROBAR EN ESCRITORIO
+MASAÜSTÜNDE DENE
+TEST NA PULPICIE
+KLICKS GEHEN HINDURCH. KNÖPFE GEHEN MIT DEN TASTEN, DIE IM REITER DESKTOP STEHEN.
+CLICKS GO THROUGH. BUTTONS WORK WITH THE KEYS SET IN THE DESKTOP TAB.
+LES CLICS TRAVERSENT. LES BOUTONS MARCHENT AVEC LES TOUCHES DE L'ONGLET BUREAU.
+LOS CLICS ATRAVIESAN. LOS BOTONES VAN CON LAS TECLAS DE LA PESTAÑA ESCRITORIO.
+TIKLAMALAR İÇİNDEN GEÇER. DÜĞMELER MASAÜSTÜ SEKMESİNDEKİ TUŞLARLA ÇALIŞIR.
+KLIKNIĘCIA PRZECHODZĄ DALEJ. PRZYCISKI DZIAŁAJĄ Z KLAWISZAMI Z KARTY PULPIT.
+SENDEN
+SEND
+ENVOYER
+ENVIAR
+GÖNDER
+WYŚLIJ
 Kein Songtext gefunden
 No lyrics found
 Aucune parole trouvée
 No se encontró la letra
 Şarkı sözü bulunamadı
-Nie znaleziono tekstu";
+Nie znaleziono tekstu
+FERTIGE STILE …
+READY STYLES …
+STYLES PRÊTS …
+ESTILOS LISTOS …
+HAZIR STİLLER …
+GOTOWE STYLE …
+FALSCHER TEXT? …
+WRONG LYRICS? …
+MAUVAIS TEXTE ? …
+¿LETRA ERRÓNEA? …
+SÖZLER YANLIŞ MI? …
+ZŁY TEKST? …
+ABLAUF
+MOTION
+ANIMATION
+MOVIMIENTO
+HAREKET
+RUCH
+AUFBAU
+LAYOUT
+MISE EN PAGE
+DISEÑO
+DÜZEN
+UKŁAD
+KARAOKE
+KARAOKE
+KARAOKÉ
+KARAOKE
+KARAOKE
+KARAOKE
+KINO
+CINEMA
+CINÉMA
+CINE
+SİNEMA
+KINO
+NEON
+NEON
+NÉON
+NEÓN
+NEON
+NEON
+ALBUM
+ALBUM
+ALBUM
+ÁLBUM
+ALBÜM
+ALBUM
+SCHREIBMASCHINE
+TYPEWRITER
+MACHINE À ÉCRIRE
+MÁQUINA DE ESCRIBIR
+DAKTİLO
+MASZYNA DO PISANIA
+GROSS UND FETT
+BIG AND BOLD
+GRAND ET GRAS
+GRANDE Y NEGRITA
+BÜYÜK VE KALIN
+DUŻY I GRUBY
+KURSIV
+ITALIC
+ITALIQUE
+CURSIVA
+İTALİK
+KURSYWA
+GROSSBUCHSTABEN
+ALL CAPS
+MAJUSCULES
+MAYÚSCULAS
+BÜYÜK HARF
+WIELKIE LITERY
+LAUFWEITE
+LETTER SPACING
+ESPACEMENT
+ENTRE LETRAS
+HARF ARALIĞI
+ODSTĘP LITER
+FARBEN AUS COVER
+COVER COLORS
+COULEUR ALBUM
+COLOR DEL DISCO
+KAPAK RENKLERİ
+KOLORY OKŁADKI
+FARBVERLAUF
+GRADIENT
+DÉGRADÉ
+DEGRADADO
+RENK GEÇİŞİ
+GRADIENT
+RUHIG
+STILL
+FIXE
+FIJO
+SABİT
+STAŁY
+WANDERND
+MOVING
+ANIMÉ
+EN MOVIMIENTO
+HAREKETLİ
+RUCHOMY
+ZWEITE FARBE
+SECOND COLOR
+DEUXIÈME COULEUR
+SEGUNDO COLOR
+İKİNCİ RENK
+DRUGI KOLOR
+EFFEKT
+EFFECT
+EFFET
+EFECTO
+EFEKT
+EFEKT
+KONTUR
+OUTLINE
+CONTOUR
+CONTORNO
+KONTUR
+KONTUR
+SCHATTEN
+SHADOW
+OMBRE
+SOMBRA
+GÖLGE
+CIEŃ
+LEUCHTEN
+GLOW
+LUEUR
+BRILLO
+PARLAMA
+POŚWIATA
+STÄRKE
+STRENGTH
+INTENSITÉ
+INTENSIDAD
+GÜÇ
+SIŁA
+ANDERE BLASSER
+FADE OTHERS
+AUTRES PÂLES
+OTRAS TENUES
+DİĞERLERİ SOLUK
+BLEDSZE INNE
+ÜBERBLENDEN
+FADE
+FONDU
+FUNDIDO
+SOLMA
+PRZENIKANIE
+ZOOM
+ZOOM
+ZOOM
+ZOOM
+YAKINLAŞMA
+ZOOM
+TIPPEN
+TYPING
+FRAPPE
+ESCRIBIR
+YAZMA
+PISANIE
+VON DER SEITE
+FROM THE SIDE
+DE CÔTÉ
+DESDE EL LADO
+YANDAN
+Z BOKU
+TEMPO
+SPEED
+VITESSE
+VELOCIDAD
+HIZ
+TEMPO
+IN PAUSEN
+IN BREAKS
+PENDANT PAUSE
+EN PAUSAS
+ARALARDA
+W PRZERWACH
+NOTE
+NOTE
+NOTE
+NOTA
+NOTA
+NUTA
+PUNKTE
+DOTS
+POINTS
+PUNTOS
+NOKTALAR
+KROPKI
+NICHTS
+NOTHING
+RIEN
+NADA
+HİÇBİR ŞEY
+NIC
+TITEL AM ANFANG
+TITLE AT START
+TITRE AU DÉBUT
+TÍTULO AL INICIO
+BAŞTA ŞARKI ADI
+TYTUŁ NA POCZĄTKU
+SIE STEHT
+ITS POSITION
+SA POSITION
+SU POSICIÓN
+KONUMU
+JEGO POZYCJA
+OBEN
+TOP
+EN HAUT
+ARRIBA
+ÜSTTE
+U GÓRY
+IN DER MITTE
+CENTER
+AU CENTRE
+EN EL CENTRO
+ORTADA
+NA ŚRODKU
+UNTEN
+BOTTOM
+EN BAS
+ABAJO
+ALTTA
+NA DOLE
+BREITE
+WIDTH
+LARGEUR
+ANCHO
+GENİŞLİK
+SZEROKOŚĆ
+ZEILENABSTAND
+LINE SPACING
+INTERLIGNE
+INTERLINEADO
+SATIR ARALIĞI
+ODSTĘP WIERSZY
+SPIEL ZUERST DAS LIED AB, DAS DU ÄNDERN WILLST.
+PLAY THE SONG YOU WANT TO CHANGE FIRST.
+LANCE D'ABORD LE TITRE À MODIFIER.
+PRIMERO REPRODUCE LA CANCIÓN QUE QUIERES CAMBIAR.
+ÖNCE DEĞİŞTİRMEK İSTEDİĞİN ŞARKIYI ÇAL.
+NAJPIERW WŁĄCZ PIOSENKĘ, KTÓRĄ CHCESZ ZMIENIĆ.
+Text für dieses Lied
+Lyrics for this song
+Paroles pour ce titre
+Letra para esta canción
+Bu şarkının sözleri
+Tekst tej piosenki
+SUCHEN
+SEARCH
+CHERCHER
+BUSCAR
+ARA
+SZUKAJ
+SUCHT …
+SEARCHING …
+RECHERCHE …
+BUSCANDO …
+ARANIYOR …
+SZUKAM …
+OFFLINE
+OFFLINE
+HORS LIGNE
+SIN CONEXIÓN
+ÇEVRİMDIŞI
+OFFLINE
+VON SELBST WÄHLEN
+CHOOSE AUTOMATICALLY
+CHOIX AUTOMATIQUE
+ELEGIR AUTOMÁTICAMENTE
+OTOMATİK SEÇ
+WYBIERZ AUTOMATYCZNIE
+KEINEN TEXT ZEIGEN
+SHOW NO LYRICS
+NE PAS AFFICHER DE PAROLES
+NO MOSTRAR LETRA
+SÖZ GÖSTERME
+NIE POKAZUJ TEKSTU
+BISHERIGE WAHL
+PREVIOUS CHOICE
+CHOIX PRÉCÉDENT
+ELECCIÓN ANTERIOR
+ÖNCEKİ SEÇİM
+POPRZEDNI WYBÓR
+OHNE ZEITEN
+NO TIMING
+SANS MINUTAGE
+SIN TIEMPOS
+ZAMANSIZ
+BEZ CZASÓW
+VERSATZ FÜR DIESES LIED
+OFFSET FOR THIS SONG
+DÉCALAGE POUR CE TITRE
+DESFASE PARA ESTA CANCIÓN
+BU ŞARKI İÇİN KAYDIRMA
+PRZESUNIĘCIE DLA TEJ PIOSENKI";
 }
 
 // ================================================================ Einstellungen
@@ -5213,8 +5675,9 @@ class Settings
     public int DimLevel = 3;            // Helligkeit gedimmt, %
     public int Boost = 0;               // Aufhellen, wenn nicht gedimmt, %
     public int IntervalMs = 400;
-    // Dimmen an/aus = AltGr+F8, heller = AltGr+F9, dunkler = AltGr+F7, Auflösung = AltGr+F10, Farben = AltGr+F11
-    public Hotkey[] Keys = { new Hotkey(3, 0x77), new Hotkey(3, 0x78), new Hotkey(3, 0x76), new Hotkey(3, 0x79), new Hotkey(3, 0x7A), new Hotkey(3, 0x75), new Hotkey(3, 0x74) };
+    // Dimmen an/aus = AltGr+F8, heller = AltGr+F9, dunkler = AltGr+F7, Auflösung = AltGr+F10, Farben = AltGr+F11,
+    // Pause = AltGr+F6, schwarz = AltGr+F5, Elemente auf dem Desktop = AltGr+F12
+    public Hotkey[] Keys = { new Hotkey(3, 0x77), new Hotkey(3, 0x78), new Hotkey(3, 0x76), new Hotkey(3, 0x79), new Hotkey(3, 0x7A), new Hotkey(3, 0x75), new Hotkey(3, 0x74), new Hotkey(3, 0x7B) };
     public bool Autostart = !Program.Store;      // aus dem Store nur, wenn der Nutzer es selbst einschaltet
     public string Language = "de";
     public bool IgnoreSaver = false;    // auch im Energiesparmodus von selbst dimmen
@@ -5258,6 +5721,12 @@ class Settings
     public int SceneOthers = 0;         // was die anderen Bildschirme dabei zeigen, siehe OtherNames
     public Scene OtherScene;            // eigene Gestaltung dafür, null = noch keine
     public string ScenePass = "";       // Prüfwert des Passworts zum Beenden, siehe Password; leer = keins
+    // Elemente dauerhaft auf dem Desktop, siehe DeskLayer
+    public bool DeskOn, DeskBehind, DeskAvoid = true, DeskSkipFullscreen = true, DeskSecret;
+    public int DeskHold = 1;            // Tasten, mit denen sie sich bedienen lassen, siehe DeskLayer.Held
+    public Dictionary<string, Scene> DeskScenes = new Dictionary<string, Scene>();      // je Bildschirm-Id, nur Elemente ohne Hintergrund
+    public Scene Desk(string id) { Scene v; return id != null && DeskScenes.TryGetValue(id, out v) ? v : new Scene(); }
+    public bool HasDesk { get { foreach (var d in DeskScenes.Values) if (d.Items.Count > 0) return true; return false; } }
     public bool BlackKnown;             // weiß der Nutzer schon, wie man aus "Bildschirm schwarz" herauskommt?
     public bool ColorsOn = true;        // per Taste abschaltbar, die Werte bleiben gespeichert
     public bool HasColors
@@ -5306,6 +5775,8 @@ class Settings
         c.Keys = (Hotkey[])Keys.Clone();
         c.Scene = Scene.Clone();
         if (OtherScene != null) c.OtherScene = OtherScene.Clone();
+        c.DeskScenes = new Dictionary<string, Scene>();
+        foreach (var d in DeskScenes) c.DeskScenes[d.Key] = d.Value.Clone();
         c.Levels = new Dictionary<string, int[]>();
         foreach (var l in Levels) c.Levels[l.Key] = (int[])l.Value.Clone();
         c.ProvenModes = new List<string>(ProvenModes);
@@ -5340,7 +5811,7 @@ class Settings
     internal static Settings Parse(IEnumerable<string> lines)
     {
         var s = new Settings();
-        bool sawEntries = false, pauseKey = false, blackKey = false;
+        bool sawEntries = false, pauseKey = false, blackKey = false, deskKey = false;
         Scene scene = null;
         foreach (var raw in lines)
         {
@@ -5373,6 +5844,20 @@ class Settings
                 case "tastefarben": ReadKey(val, ref s.Keys[4]); break;
                 case "tastepause": ReadKey(val, ref s.Keys[5]); pauseKey = true; break;
                 case "tasteschwarz": ReadKey(val, ref s.Keys[6]); blackKey = true; break;
+                case "tastedesktop": ReadKey(val, ref s.Keys[7]); deskKey = true; break;
+                case "desktop": s.DeskOn = val == "1"; break;
+                case "desktoplage": s.DeskBehind = val == "hinten"; break;
+                case "desktopausweichen": s.DeskAvoid = val == "1"; break;
+                case "desktopvollbildausnahme": s.DeskSkipFullscreen = val == "1"; break;
+                case "desktopgeheim": s.DeskSecret = val == "1"; break;
+                case "desktoptasten": if (int.TryParse(val, out n)) s.DeskHold = Clamp(n, 0, 2); break;
+                case "desktopelement":
+                    int end = val.IndexOf('|');
+                    if (end <= 0) break;
+                    Scene desk;
+                    if (!s.DeskScenes.TryGetValue(val.Substring(0, end), out desk)) s.DeskScenes[val.Substring(0, end)] = desk = new Scene();
+                    desk.Add(SceneItem.Parse(val.Substring(end + 1)));
+                    break;
                 case "pausenminuten": if (int.TryParse(val, out n)) s.PauseMinutes = Clamp(n, 1, PauseTime.Max); break;
                 case "schwarzbekannt": s.BlackKnown = val == "1"; break;
                 case "schwarzzeigt": s.BlackShowsScene = val == "schoner"; break;
@@ -5387,6 +5872,7 @@ class Settings
                 case "kiprojekt": Chats.Project = val; break;
                 case "kilink": Chats.AddLink(val); break;
                 case "songtexte": ReadLyrics(val); break;
+                case "songtext": LyricsData.AddPick(val); break;
                 case "farbenan": s.ColorsOn = val == "1"; break;
                 case "startanimationimmer": s.IntroAlways = val == "1"; break;
                 case "animationen": if (int.TryParse(val, out n)) s.Motion = Clamp(n, 0, 2); break;
@@ -5440,15 +5926,20 @@ class Settings
         if (scene != null) s.Scene = scene;
         if (!pauseKey) s.FreeKey(5);
         if (!blackKey) s.FreeKey(6);
+        if (!deskKey)
+        {
+            s.FreeKey(7);
+            if (s.Keys[7].Key == 0) { s.Keys[7] = new Hotkey(7, 0x7B); s.FreeKey(7); }     // AltGr+F12 ist vergeben: mit Umschalt dazu
+        }
         if (s.TrayName.Length == 0 || s.TrayName == "Dimmer") s.TrayName = "ScreenMoon";      // so hieß das Programm früher
         return s;
     }
 
     static void ReadLyrics(string val) { if (val.Length > 1 && val[1] == '|') LyricsData.Use(val[0] == '1', val.Substring(2)); }
 
-    public void Save()
+    public bool Save()
     {
-        try { File.WriteAllText(FilePath, Text(), new UTF8Encoding(true)); } catch { }
+        try { File.WriteAllText(FilePath, Text(), new UTF8Encoding(true)); return true; } catch { return false; }
     }
 
     internal string Text()
@@ -5471,6 +5962,7 @@ class Settings
         sb.Append("TasteFarben=" + Keys[4].Mods + "," + Keys[4].Key + "\r\n");
         sb.Append("TastePause=" + Keys[5].Mods + "," + Keys[5].Key + "\r\n");
         sb.Append("TasteSchwarz=" + Keys[6].Mods + "," + Keys[6].Key + "\r\n");
+        sb.Append("TasteDesktop=" + Keys[7].Mods + "," + Keys[7].Key + "\r\n");
         sb.Append("PausenMinuten=" + PauseMinutes + "\r\n");
         sb.Append("SchwarzBekannt=" + (BlackKnown ? 1 : 0) + "\r\n");
         sb.Append("SchwarzZeigt=" + (BlackShowsScene ? "schoner" : "schwarz") + "\r\n");
@@ -5484,10 +5976,18 @@ class Settings
             foreach (var i in OtherScene.Items) sb.Append("SchonerElement2=" + i.Line + "\r\n");
         }
         if (ScenePass.Length > 0) sb.Append("SchonerPasswort=" + ScenePass + "\r\n");
+        sb.Append("Desktop=" + (DeskOn ? 1 : 0) + "\r\n");
+        sb.Append("DesktopLage=" + (DeskBehind ? "hinten" : "vorne") + "\r\n");
+        sb.Append("DesktopAusweichen=" + (DeskAvoid ? 1 : 0) + "\r\n");
+        sb.Append("DesktopVollbildAusnahme=" + (DeskSkipFullscreen ? 1 : 0) + "\r\n");
+        sb.Append("DesktopGeheim=" + (DeskSecret ? 1 : 0) + "\r\n");
+        sb.Append("DesktopTasten=" + DeskHold + "\r\n");
+        foreach (var d in DeskScenes) foreach (var i in d.Value.Items) sb.Append("DesktopElement=" + d.Key + "|" + i.Line + "\r\n");
         if (Chats.Source.Length > 0) sb.Append("KiQuelle=" + Chats.Source + "\r\n");
         if (Chats.Project.Length > 0) sb.Append("KiProjekt=" + Chats.Project + "\r\n");
         foreach (var l in Chats.Links) sb.Append("KiLink=" + l.Line + "\r\n");
         if (LyricsData.Ready) sb.Append("Songtexte=" + (LyricsData.Online ? 1 : 0) + "|" + LyricsData.Folder + "\r\n");
+        foreach (var l in LyricsData.PickLines) sb.Append("Songtext=" + l + "\r\n");
         sb.Append("FarbenAn=" + (ColorsOn ? 1 : 0) + "\r\n");
         sb.Append("StartanimationImmer=" + (IntroAlways ? 1 : 0) + "\r\n");
         sb.Append("Animationen=" + Motion + "\r\n");
@@ -7776,6 +8276,25 @@ static class Theme
 class TermControl : Control
 {
     protected bool Hover;
+    bool opened;
+    // Mit Enter geöffnet: die Pfeiltasten ändern dann den Wert, statt weiterzuwandern
+    public bool Opened
+    {
+        get { return opened; }
+        set
+        {
+            if (value == opened) return;
+            opened = value;
+            Invalidate();
+            TellKeys();
+        }
+    }
+    void TellKeys()
+    {
+        var f = FindForm() as TermForm;
+        if (f != null) f.KeysChanged();
+    }
+    protected static bool Arrow(Keys k) { return k == Keys.Left || k == Keys.Right || k == Keys.Up || k == Keys.Down; }
     public TermControl(int x, int y, int w, int h)
     {
         SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
@@ -7789,8 +8308,8 @@ class TermControl : Control
     }
     protected override void OnMouseEnter(EventArgs e) { Hover = true; Invalidate(); base.OnMouseEnter(e); }
     protected override void OnMouseLeave(EventArgs e) { Hover = false; Invalidate(); base.OnMouseLeave(e); }
-    protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); }
-    protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
+    protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); TellKeys(); }
+    protected override void OnLostFocus(EventArgs e) { Opened = false; Invalidate(); base.OnLostFocus(e); }
     protected override void OnTextChanged(EventArgs e) { Invalidate(); base.OnTextChanged(e); }
     protected override void OnMouseDown(MouseEventArgs e) { Focus(); base.OnMouseDown(e); }
 }
@@ -7939,16 +8458,15 @@ class TermValue : TermControl
 
         string t = items != null ? items[value] : Format(value);
         bool active = Focused || Hover;
-        if (Focused)
-            using (var b = new SolidBrush(Theme.Fg))
-            {
-                int w = Theme.Measure(g, t, Font) + Theme.Px(12), h = Theme.Px(18);
-                g.FillRectangle(b, v.X + (v.Width - w) / 2, (RowH - h) / 2, w, h);
-            }
-        Theme.Write(g, t, Font, v, Focused ? Theme.Bg : Theme.Fg, TextFormatFlags.HorizontalCenter);
-        var arrow = active ? Theme.Fg : Theme.Muted;
-        Theme.Write(g, "<", Font, v, arrow, TextFormatFlags.Left);
-        Theme.Write(g, ">", Font, v, arrow, TextFormatFlags.Right);
+        // ausgewählt: Rahmen, geöffnet: gefüllt
+        var box = new Rectangle(v.X, Math.Max(0, (RowH - Theme.Px(22)) / 2), v.Width, Math.Min(RowH, Theme.Px(22)));
+        if (Opened) using (var b = new SolidBrush(Theme.Fg)) g.FillRectangle(b, box);
+        else if (Focused) using (var p = new Pen(Theme.Fg)) g.DrawRectangle(p, box.X, box.Y, box.Width - 1, box.Height - 1);
+        Theme.Write(g, t, Font, v, Opened ? Theme.Bg : Theme.Fg, TextFormatFlags.HorizontalCenter);
+        var arrow = Opened ? Theme.Bg : active ? Theme.Fg : Theme.Muted;
+        int inset = Theme.Px(4);
+        Theme.Write(g, "<", Font, new Rectangle(v.X + inset, 0, v.Width, RowH), arrow, TextFormatFlags.Left);
+        Theme.Write(g, ">", Font, new Rectangle(v.X, 0, v.Width - inset, RowH), arrow, TextFormatFlags.Right);
         if (!Enabled) using (var shade = new SolidBrush(Color.FromArgb(170, Theme.Bg))) g.FillRectangle(shade, ClientRectangle);     // gesperrt: grau
 
         if (items != null) return;
@@ -7972,13 +8490,19 @@ class TermValue : TermControl
     protected override void OnMouseUp(MouseEventArgs e) { dragging = false; repeat.Stop(); base.OnMouseUp(e); }
     protected override void OnLostFocus(EventArgs e) { dragging = false; repeat.Stop(); base.OnLostFocus(e); }
 
-    protected override bool IsInputKey(Keys k) { return k == Keys.Left || k == Keys.Right || k == Keys.Enter || base.IsInputKey(k); }
+    protected override bool IsInputKey(Keys k) { return (Opened && Arrow(k)) || k == Keys.Enter || base.IsInputKey(k); }
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
-        int big = items != null ? 1 : 10;
+        // Enter öffnet und schließt; AN / AUS schaltet es gleich um
+        if (e.KeyCode == Keys.Enter && (items == null || items.Length != 2)) Opened = !Opened;
+        else if (items != null && (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space)) Step(1);
+        if (!Opened) return;
+        int big = items != null ? 1 : 10, up = items != null ? -1 : 1;      // Listen laufen nach unten weiter, Zahlen nach oben
         if (e.KeyCode == Keys.Left) Step(-1);
-        else if (e.KeyCode == Keys.Right || (items != null && (e.KeyCode == Keys.Space || e.KeyCode == Keys.Enter))) Step(1);
+        else if (e.KeyCode == Keys.Right) Step(1);
+        else if (e.KeyCode == Keys.Up) Step(up);
+        else if (e.KeyCode == Keys.Down) Step(-up);
         else if (e.KeyCode == Keys.PageDown) Step(-big);
         else if (e.KeyCode == Keys.PageUp) Step(big);
     }
@@ -8058,6 +8582,97 @@ class TermTabs : TermControl
         base.OnKeyDown(e);
         if (e.KeyCode == Keys.Left) Selected = selected - 1;
         else if (e.KeyCode == Keys.Right) Selected = selected + 1;
+    }
+}
+
+// Leiste links in den Einstellungen: Gruppen mit Überschrift, der gewählte Reiter ist gefüllt, Pfeil hoch/runter wechselt
+class TermNav : TermControl
+{
+    readonly string[] heads;            // Überschriften
+    readonly List<string> names = new List<string>();
+    readonly List<int> group = new List<int>();         // zu welcher Überschrift ein Reiter gehört
+    int selected, hot = -1;
+    public event EventHandler SelectedChanged;
+
+    // je Gruppe zuerst die Überschrift, dann die Reiter
+    public TermNav(string[][] groups, int x, int y, int w, int h) : base(x, y, w, h)
+    {
+        heads = new string[groups.Length];
+        for (int i = 0; i < groups.Length; i++)
+        {
+            var t = Lang.T(groups[i]);
+            heads[i] = t[0];
+            for (int k = 1; k < t.Length; k++) { names.Add(t[k]); group.Add(i); }
+        }
+    }
+
+    public int Selected
+    {
+        get { return selected; }
+        set
+        {
+            selected = (value + names.Count) % names.Count;
+            Invalidate();
+            if (SelectedChanged != null) SelectedChanged(this, EventArgs.Empty);
+        }
+    }
+
+    const int RowH = 24, HeadH = 22, Gap = 10;
+
+    internal Rectangle Row(int i)
+    {
+        int y = i * RowH + (group[i] + 1) * HeadH + group[i] * Gap;
+        return new Rectangle(0, Theme.Px(y), Width, Theme.Px(y + RowH) - Theme.Px(y));
+    }
+
+    int RowAt(Point p)
+    {
+        for (int i = 0; i < names.Count; i++) if (Row(i).Contains(p)) return i;
+        return -1;
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        int left = Theme.Px(8), indent = Theme.Px(24);
+        using (var fill = new SolidBrush(Theme.Fg))
+            for (int i = 0; i < names.Count; i++)
+            {
+                var r = Row(i);
+                if (i == 0 || group[i] != group[i - 1])
+                    Theme.Write(g, heads[group[i]], Font, new Rectangle(left, r.Y - Theme.Px(HeadH), Width - left, Theme.Px(HeadH)), Theme.Muted, TextFormatFlags.Left);
+                bool on = i == selected;
+                if (on) g.FillRectangle(fill, r);
+                var color = on ? Theme.Bg : Theme.Fg;
+                if (i == hot || (on && Focused)) Theme.Write(g, ">", Font, new Rectangle(left, r.Y, indent, r.Height), color, TextFormatFlags.Left);
+                Theme.Write(g, names[i], Font, new Rectangle(indent, r.Y, Width - indent, r.Height), color, TextFormatFlags.Left);
+            }
+    }
+
+    void Hot(int i)
+    {
+        if (i == hot) return;
+        hot = i;
+        Cursor = i < 0 ? Cursors.Default : Cursors.Hand;
+        Invalidate();
+    }
+
+    protected override void OnMouseMove(MouseEventArgs e) { Hot(RowAt(e.Location)); base.OnMouseMove(e); }
+    protected override void OnMouseLeave(EventArgs e) { Hot(-1); base.OnMouseLeave(e); }
+    protected override void OnMouseDown(MouseEventArgs e)
+    {
+        base.OnMouseDown(e);
+        int i = RowAt(e.Location);
+        if (e.Button == MouseButtons.Left && i >= 0 && i != selected) Selected = i;
+    }
+    public event EventHandler Entered;          // Pfeil rechts oder Enter: hinein in den Reiter
+    protected override bool IsInputKey(Keys k) { return Arrow(k) || k == Keys.Enter || base.IsInputKey(k); }
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e.KeyCode == Keys.Up) Selected = selected - 1;
+        else if (e.KeyCode == Keys.Down) Selected = selected + 1;
+        else if ((e.KeyCode == Keys.Right || e.KeyCode == Keys.Enter) && Entered != null) Entered(this, EventArgs.Empty);
     }
 }
 
@@ -8158,7 +8773,7 @@ class TermList : TermControl
     {
         base.OnKeyDown(e);
         if (e.KeyCode == Keys.Space) ToggleItem(selected);
-        else if (e.KeyCode == Keys.Enter && EditRequested != null) EditRequested(this, EventArgs.Empty);
+        else if (e.KeyCode == Keys.Enter) { if (EditRequested != null) EditRequested(this, EventArgs.Empty); else ToggleItem(selected); }
         else if (e.KeyCode == Keys.Delete && DeleteRequested != null) DeleteRequested(this, EventArgs.Empty);
     }
     protected override void OnGotFocus(EventArgs e)
@@ -8192,7 +8807,7 @@ class TermField : Panel
         Box.BackColor = Theme.Bg;
         Box.ForeColor = Theme.Fg;
         Box.Text = text;
-        Box.Enter += (s, e) => Invalidate();
+        Box.Enter += (s, e) => { Invalidate(); var f = FindForm() as TermForm; if (f != null) f.KeysChanged(); };
         Box.Leave += (s, e) => Invalidate();
         Controls.Add(Box);
         Place();
@@ -8722,7 +9337,7 @@ class TermIntro : TermControl
 }
 
 // ================================================================ Welle beim Reiterwechsel
-// Liegt kurz über dem Reiter: eine Welle aus Nullen wischt durch, dahinter ordnen sich die Zeichen zum neuen Inhalt
+// Liegt kurz über dem Reiter: eine Welle aus Nullen wischt von oben nach unten durch (zurück: von unten nach oben), dahinter ordnen sich die Zeichen zum neuen Inhalt
 class TermWave : TermControl
 {
     readonly bool light = Theme.Motion == 1;        // begrenzt: nur ein schmales, blasses Band
@@ -8735,7 +9350,7 @@ class TermWave : TermControl
     readonly Stopwatch watch = new Stopwatch();
     readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
     readonly GlyphArt art = new GlyphArt();
-    readonly bool forward;              // nach rechts
+    readonly bool forward;              // nach unten
     readonly Bitmap before;
     Bitmap after;
     bool[] filled;                      // Felder, in denen im neuen Reiter etwas steht
@@ -8796,8 +9411,8 @@ class TermWave : TermControl
         var g = e.Graphics;
         if (after == null) { g.DrawImageUnscaled(before, 0, 0); return; }
         double t = Clock(watch), k = GlyphArt.Clamp(t / Seconds);
-        int crest = Theme.Px(light ? 48 : 80), settle = light ? 0 : Theme.Px(190), swing = light ? 0 : Theme.Px(14);
-        double front = (Width + crest + settle + 2 * swing) * k - swing;     // Abstand vom Rand, an dem die Welle beginnt
+        int crest = Theme.Px(light ? 48 : 80), settle = light ? 0 : Theme.Px(130), swing = light ? 0 : Theme.Px(16);
+        double front = (Height + crest + settle + 2 * swing) * k - swing;     // Abstand vom Rand, an dem die Welle beginnt
         int tick = (int)(t / 0.045);        // so oft wechseln die Zeichen
 
         GlyphArt.Begin(g);
@@ -8805,14 +9420,14 @@ class TermWave : TermControl
         g.InterpolationMode = InterpolationMode.NearestNeighbor;
         for (int row = 0; row * ch < Height; row++)
         {
-            double edge = front + swing * Math.Sin(row * 0.55 + t * 9);
             int from = 0;
             Bitmap run = null;          // zusammenhängende Felder am Stück kopieren
             for (int col = 0; col <= cols; col++)
             {
                 Bitmap image = null;
                 double x = (col + 0.5) * cw, y = (row + 0.5) * ch;
-                double behind = edge - (forward ? x : Width - x);
+                double edge = front + swing * Math.Sin(col * 0.16 + t * 9);
+                double behind = edge - (forward ? y : Height - y);
                 int cell = row * 97 + col;
                 if (col < cols)
                 {
@@ -9050,20 +9665,93 @@ class TermForm : Form
         get { var cp = base.CreateParams; cp.ClassStyle |= 0x20000; return cp; }   // Schatten
     }
 
-    // Pfeil hoch/runter wandert durch die Felder
+    // ---------- Tasten: Pfeile gehen zum nächsten Feld in dieser Richtung, Enter öffnet es, Esc schließt es oder geht eine Ebene zurück
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
-        if (keyData == Keys.Up || keyData == Keys.Down)
+        var c = ActiveControl as TermControl;
+        if (c != null && c.Opened)
         {
-            int d = keyData == Keys.Down ? 1 : -1;
-            var l = ActiveControl as TermList;
-            if (l != null && l.MoveBy(d)) return true;
-            var t = ActiveControl as TermText;
-            if (t != null) { t.ScrollBy(d); return true; }
-            SelectNextControl(ActiveControl, d > 0, true, true, true);
-            return true;
+            if (keyData == Keys.Escape) { c.Opened = false; return true; }
+            return base.ProcessCmdKey(ref msg, keyData);
         }
+        if (keyData == Keys.Escape && GoBack()) return true;
+        if ((keyData == Keys.Up || keyData == Keys.Down || keyData == Keys.Left || keyData == Keys.Right) && Walk(keyData)) return true;
         return base.ProcessCmdKey(ref msg, keyData);
+    }
+
+    // eine Ebene zurück, false = hier ist die oberste
+    protected virtual bool GoBack() { return false; }
+    // anderes Feld gewählt, geöffnet oder geschlossen
+    public virtual void KeysChanged() { }
+
+    bool Walk(Keys key)
+    {
+        bool across = key == Keys.Left || key == Keys.Right;
+        int d = key == Keys.Down || key == Keys.Right ? 1 : -1;
+        var at = ActiveControl;
+        if (at is TermNav || (across && at is TermTabs)) return false;
+        var list = at as TermList;
+        if (list != null && !across && list.MoveBy(d)) return true;
+        var text = at as TermText;
+        if (text != null && !across && text.ScrollBy(d)) return true;
+        var box = at as TextBox;
+        if (box != null && across)
+        {
+            // erst durch den Text, am Rand weiter zum nächsten Feld
+            bool all = box.SelectionLength > 0 && box.SelectionLength == box.TextLength;
+            if (!all && (box.SelectionLength > 0 || box.SelectionStart != (d < 0 ? 0 : box.TextLength))) return false;
+            return Go(key) || (key == Keys.Left && GoBack());
+        }
+        if (!Go(key) && key == Keys.Left) GoBack();
+        return true;
+    }
+
+    // Felder, die sich mit den Pfeiltasten erreichen lassen
+    protected List<Control> Targets(Control within)
+    {
+        var found = new List<Control>();
+        foreach (Control c in within.Controls)
+        {
+            if (!c.Visible || !c.Enabled) continue;
+            bool field = c is TextBox || c is EditStage || (c is TermControl && !(c is TermNav || c is TermLogo || c is TermWave || c is TermIntro));
+            if (field) { if (c.TabStop) found.Add(c); }
+            else found.AddRange(Targets(c));
+        }
+        return found;
+    }
+
+    protected Rectangle Area(Control c)
+    {
+        if (c is TextBox && c.Parent is TermField) c = c.Parent;
+        return RectangleToClient(c.RectangleToScreen(new Rectangle(Point.Empty, c.Size)));
+    }
+
+    protected bool Go(Keys key)
+    {
+        if (ActiveControl == null) return false;
+        bool across = key == Keys.Left || key == Keys.Right;
+        var a = Area(ActiveControl);
+        Control best = null;
+        int bestScore = int.MaxValue, bestAside = 0;
+        foreach (var c in Targets(this))
+        {
+            if (c == ActiveControl) continue;
+            var b = Area(c);
+            int way = key == Keys.Down ? b.Top - a.Bottom : key == Keys.Up ? a.Top - b.Bottom : key == Keys.Right ? b.Left - a.Right : a.Left - b.Right;
+            int gap = across ? Math.Max(b.Top - a.Bottom, a.Top - b.Bottom) : Math.Max(b.Left - a.Right, a.Left - b.Right);
+            int aside = across ? Math.Abs(b.Top - a.Top) : Math.Abs(b.Left - a.Left);
+            if (way < -Math.Min(across ? a.Width : a.Height, across ? b.Width : b.Height) / 2) continue;
+            if (across && gap >= 0) continue;       // seitlich nur in derselben Zeile
+            int score = way + (gap < 0 ? 0 : 100000 + 3 * gap);       // was direkt darunter oder darüber liegt, geht vor
+            // fast gleich weit weg: das, was besser in der Flucht steht
+            if (best != null && Math.Abs(score - bestScore) <= Theme.Px(8) ? aside >= bestAside : score >= bestScore) continue;
+            best = c;
+            bestScore = score;
+            bestAside = aside;
+        }
+        if (best == null) return false;
+        best.Select();
+        return true;
     }
 }
 
@@ -9552,7 +10240,14 @@ class TermText : TermControl
     int Rows { get { return Math.Max(1, (Height - 2 * Theme.Px(10)) / RowH); } }
     int MaxTop { get { return Math.Max(0, lines.Count - Rows); } }
 
-    public void ScrollBy(int d) { top = Math.Max(0, Math.Min(MaxTop, top + d)); Invalidate(); }
+    // false = am Rand
+    public bool ScrollBy(int d)
+    {
+        int old = top;
+        top = Math.Max(0, Math.Min(MaxTop, top + d));
+        Invalidate();
+        return top != old;
+    }
 
     void Wrap(int cols)
     {
@@ -10913,7 +11608,8 @@ class SceneItem
     public int Chat;                        // KI: Verlauf zeigen, 0 = aus, 1 bis 3 = klein, mittel, groß
     public int Form, Frame, Grain = 5;      // dort: Form und Rahmen der Flächen; Grain = Rundung oder Pixelgröße, 1 bis 10
 
-    public int Lines = 2, Align = 1, Shift;  // Songtext: Nummer in LyricsPainter.Counts, 0 = links bis 2 = rechts, Zehntelsekunden früher; Form = Hervorhebung, Range = gleitend
+    public int Lines = 2, Align = 1, Shift;  // Songtext: Nummer in LyricsPainter.Counts, 0 = links bis 2 = rechts, Zehntelsekunden früher; Form = Hervorhebung, Range = mit Übergang
+    public LyricsLook Look = new LyricsLook();           // Songtext: alles Weitere
 
     public const double MinSize = 0.015, MaxSize = 0.6;
 
@@ -10925,7 +11621,7 @@ class SceneItem
             var f = new List<string>
             {
                 Names[(int)Kind], Whole(X), Whole(Y), Whole(Size), ItemPainter.FontKey(Font) + (Font2 < 0 ? "" : ";" + ItemPainter.FontKey(Font2)), Scene.Hex(Fore), Scene.Hex(Back), b(ShowPlace),
-                Agents || Notices ? (Clear + (Bubbles ? 1000 : 0) + Form * 10000 + Grain * 100000 + Frame * 10000000 + Chat * 100000000).ToString() : Lyrics ? (Form + 10 * (Shift + 50)).ToString() : b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : Lyrics ? Lines.ToString() : b(Icon), Clock ? Date.ToString() : Lyrics ? Align.ToString() : b(Words), b(Range), b(Wind)
+                Agents || Notices ? (Clear + (Bubbles ? 1000 : 0) + Form * 10000 + Grain * 100000 + Frame * 10000000 + Chat * 100000000).ToString() : Lyrics ? (Form + 10 * (Shift + 50)).ToString() : b(Weather ? Fahrenheit : H12), Clock || Notices ? Precision.ToString() : Lyrics ? Lines.ToString() : b(Icon), Clock ? Date.ToString() : Lyrics ? Align.ToString() : b(Words), b(Range), Lyrics ? Look.Line : b(Wind)
             };
             if (Place != null) f.AddRange(new[] { Uri.EscapeDataString(Place.Name), Place.Num(Place.Lat), Place.Num(Place.Lon), Uri.EscapeDataString(Place.Zone) });
             return string.Join("|", f.ToArray());
@@ -10970,6 +11666,7 @@ class SceneItem
         }
         i.Range = f[11] == "1";
         i.Wind = f[12] == "1";
+        if (i.Lyrics) i.Look = LyricsLook.Parse(f[12]);
         if (f.Length == 17)
         {
             var p = new Place();
@@ -11393,7 +12090,7 @@ static class ItemPainter
     }
 
     // Fehlt eine Schrift auf diesem PC, kommt die moderne
-    static FontFamily Family(int font)
+    internal static FontFamily Family(int font)
     {
         FontFamily f;
         if (families.TryGetValue(font, out f)) return f;
@@ -11403,7 +12100,7 @@ static class ItemPainter
     }
 
     // manche Schriften gibt es nur fett oder nur kursiv
-    static FontStyle Style(FontFamily f)
+    internal static FontStyle Style(FontFamily f)
     {
         foreach (var s in new[] { FontStyle.Regular, FontStyle.Bold, FontStyle.Italic }) if (f.IsStyleAvailable(s)) return s;
         return FontStyle.Bold | FontStyle.Italic;
@@ -11729,6 +12426,7 @@ static class ItemPainter
     // hot = Knopf unter der Maus
     public static void Draw(Graphics g, SceneItem it, Block block, string hot)
     {
+        if (it.Lyrics) { LyricsPainter.Draw(g, it, block); return; }
         g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAlias;
         g.SmoothingMode = SmoothingMode.AntiAlias;
         g.PixelOffsetMode = PixelOffsetMode.Half;
@@ -11737,7 +12435,7 @@ static class ItemPainter
             foreach (var p in block.Parts)
             {
                 if (p.Kind == 'I') { WeatherIcon(g, p.Text[0] - '0', p.Text[1] == 'd', new RectangleF(p.X, p.Y + p.Em * (Ascent(p.Font) - 0.97f), p.Em * 1.1f, p.Em * 1.1f), it.Fore); continue; }
-                if (p.Kind != 'T' && p.Kind != 'D') { if (it.Music) DrawMusic(g, it, block, p, brush, hot); else if (it.Lyrics) LyricsPainter.Draw(g, it, p); else Feed.Draw(g, it, p, brush, hot); continue; }
+                if (p.Kind != 'T' && p.Kind != 'D') { if (it.Music) DrawMusic(g, it, block, p, brush, hot); else Feed.Draw(g, it, p, brush, hot); continue; }
                 var font = Get(p.Font, p.Em);
                 float x = p.X, y = p.Y + Lift(p.Font) * p.Em;
                 if (p.Kind == 'T') { g.DrawString(p.Text, font, brush, x, y, Tight); continue; }
@@ -11908,6 +12606,34 @@ class Cover
             g.DrawImage(source, new Rectangle(0, 0, side, side), part.X, part.Y, part.Width, part.Height, GraphicsUnit.Pixel, edge);
         }
         return b;
+    }
+
+    // die kräftigste Farbe des Bildes, leer = grau. Nur vom Fenster aus aufrufen
+    Color? accent;
+    public Color Accent
+    {
+        get
+        {
+            if (accent.HasValue) return accent.Value;
+            var weight = new double[12];
+            var sum = new double[12, 3];
+            const int Side = 32;
+            using (var small = Scale(image, new Rectangle(0, 0, image.Width, image.Height), Side))
+                for (int i = 0; i < Side * Side; i++)
+                {
+                    var c = small.GetPixel(i % Side, i / Side);
+                    double max = Math.Max(c.R, Math.Max(c.G, c.B)), much = max - Math.Min(c.R, Math.Min(c.G, c.B));
+                    if (much < 30) continue;
+                    double w = much * much * max;
+                    int hue = (int)(c.GetHue() / 30) % 12;
+                    weight[hue] += w;
+                    sum[hue, 0] += c.R * w; sum[hue, 1] += c.G * w; sum[hue, 2] += c.B * w;
+                }
+            int best = 0;
+            for (int i = 1; i < 12; i++) if (weight[i] > weight[best]) best = i;
+            accent = weight[best] <= 0 ? Color.Empty : Color.FromArgb(255, (int)(sum[best, 0] / weight[best]), (int)(sum[best, 1] / weight[best]), (int)(sum[best, 2] / weight[best]));
+            return accent.Value;
+        }
     }
 
     // merkt sich die letzte Größe; nur vom Fenster aus aufrufen
@@ -12194,7 +12920,7 @@ class Stage : Control
         if (still) return;
         int finest = 0;
         foreach (var i in scene.Items) if (i.Clock) finest = Math.Max(finest, i.Precision);
-        timer.Interval = finest >= 4 ? 15 : finest == 3 || Moving || scene.Items.Exists(i => i.Lyrics && i.Range) ? 40 : 100;
+        timer.Interval = finest >= 4 ? 15 : finest == 3 || Moving || scene.Items.Exists(LyricsPainter.Lively) ? 40 : 100;
         timer.Enabled = Visible && IsHandleCreated;
         atomic = finest >= 2;
         if (timer.Enabled && atomic) AtomTime.Refresh();
@@ -12212,10 +12938,13 @@ class Stage : Control
     }
 
     // jede Elementart, auch beim Einrasten in EditStage
-    protected ItemPainter.Block Build(SceneItem i, long now, NowPlaying music)
+    protected ItemPainter.Block Build(SceneItem i, long now, NowPlaying music) { return Make(i, ClientSize, now, music, i.Agents || i.Notices ? Feed : null, Example, still); }
+
+    // auch für die Elemente auf dem Desktop
+    public static ItemPainter.Block Make(SceneItem i, Size size, long now, NowPlaying music, FeedView feed, bool example, bool still)
     {
-        if (i.Lyrics) return LyricsPainter.Build(i, ClientSize, music, Example, still);
-        return i.Agents || i.Notices ? ScreenMoon.Feed.Build(i, ClientSize, Feed) : ItemPainter.Build(i, ClientSize, now, music);
+        if (i.Lyrics) return LyricsPainter.Build(i, size, music, example, still);
+        return i.Agents || i.Notices ? ScreenMoon.Feed.Build(i, size, feed) : ItemPainter.Build(i, size, now, music);
     }
 
     protected NowPlaying Music()
@@ -12397,12 +13126,44 @@ class Stage : Control
         if (key == groundKey) return;
         groundKey = key;
         if (ground != null) ground.Dispose();
-        ground = new Bitmap(Width, Height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+        ground = MakeGround(scene, Size, ref problem);
+    }
+
+    // Hintergrund schon laden, bevor er zu sehen ist: ein großes Bild dauert sonst eine halbe Sekunde
+    public void LoadAhead()
+    {
+        var copy = scene.Clone();
+        var size = Size;
+        string key = copy.Ground + size;
+        if (key == groundKey || copy.Kind != Scene.Picture || !IsHandleCreated) return;
+        System.Threading.ThreadPool.QueueUserWorkItem(o =>
+        {
+            string trouble = null;
+            var made = MakeGround(copy, size, ref trouble);
+            try
+            {
+                BeginInvoke((MethodInvoker)delegate
+                {
+                    if (IsDisposed || key == groundKey || key != scene.Ground + Size) { made.Dispose(); return; }
+                    if (ground != null) ground.Dispose();
+                    ground = made;
+                    groundKey = key;
+                    problem = trouble;
+                });
+            }
+            catch (InvalidOperationException) { made.Dispose(); }       // Fenster schon zu
+        });
+    }
+
+    static Bitmap MakeGround(Scene scene, Size size, ref string problem)
+    {
+        int Width = size.Width, Height = size.Height;
+        var ground = new Bitmap(Width, Height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
         if (scene.Kind != Scene.Picture) problem = null;
         using (var g = Graphics.FromImage(ground))
         {
             g.Clear(scene.Kind == Scene.Rain ? Color.Black : scene.Color);
-            if (Moving) return;
+            if (scene.Kind == Scene.Stars || scene.Kind == Scene.Rain) return ground;
             if (scene.Kind == Scene.Picture && scene.File.Length > 0 && !IsVideo(scene.File))
                 try
                 {
@@ -12426,6 +13187,7 @@ class Stage : Control
                 catch (Exception) { problem = "DIESES BILD KONNTE NICHT GELADEN WERDEN."; }
             if (scene.Shade > 0) using (var b = new SolidBrush(Color.FromArgb(255 * scene.Shade / 100, Color.Black))) g.FillRectangle(b, 0, 0, Width, Height);
         }
+        return ground;
     }
 
     // Handyfotos liegen oft gedreht in der Datei
@@ -12777,6 +13539,7 @@ class TermColors : TermControl
     };
     static readonly int[] own = new int[16];        // eigene Farben im Windows-Fenster, bis ScreenMoon beendet wird
     readonly bool none;
+    bool atOwn;         // mit den Pfeiltasten auf dem letzten Feld (eigene Farbe)
     Color value;
     public event EventHandler ValueChanged;
 
@@ -12817,12 +13580,17 @@ class TermColors : TermControl
         g.Clear(Theme.Bg);
         string name = value.A == 0 ? Lang.T("KEINE") : "#" + Scene.Hex(value);
         int w = Theme.Measure(g, name, Font) + Theme.Px(6);
+        if (Focused) w += Theme.Px(8);
         Theme.Leader(g, Text, new Rectangle(0, 0, Width - w, Theme.Px(20)));
-        Theme.Write(g, name, Font, new Rectangle(0, 0, Width, Theme.Px(20)), Theme.Fg, TextFormatFlags.Right);
+        // ausgewählt: Rahmen, geöffnet: gefüllt
+        var box = new Rectangle(Width - w + Theme.Px(4), 0, w - Theme.Px(4), Theme.Px(20));
+        if (Opened) using (var b = new SolidBrush(Theme.Fg)) g.FillRectangle(b, box);
+        else if (Focused) using (var p = new Pen(Theme.Fg)) g.DrawRectangle(p, box.X, box.Y, box.Width - 1, box.Height - 1);
+        Theme.Write(g, name, Font, new Rectangle(0, 0, Width - (Focused ? Theme.Px(4) : 0), Theme.Px(20)), Opened ? Theme.Bg : Theme.Fg, TextFormatFlags.Right);
         for (int i = 0; i < Count; i++)
         {
             var r = Field(i);
-            bool last = i == Count - 1, on = i == Index;
+            bool last = i == Count - 1, on = i == (Opened && atOwn ? Count - 1 : Index);
             var c = last ? on ? value : Theme.Bg : ColorOf(i);
             using (var b = new SolidBrush(c.A == 0 ? Theme.Bg : c)) g.FillRectangle(b, r);
             using (var p = new Pen(on ? Theme.Fg : Theme.Dots)) g.DrawRectangle(p, r.X, r.Y, r.Width - 1, r.Height - 1);
@@ -12853,14 +13621,20 @@ class TermColors : TermControl
         if (e.Button != MouseButtons.Left) return;
         for (int i = 0; i < Count; i++) if (Field(i).Contains(e.Location)) { Take(i); return; }
     }
-    protected override bool IsInputKey(Keys k) { return k == Keys.Left || k == Keys.Right || k == Keys.Enter || base.IsInputKey(k); }
+    protected override bool IsInputKey(Keys k) { return (Opened && Arrow(k)) || k == Keys.Enter || base.IsInputKey(k); }
+    // Enter öffnet, Pfeil links/rechts wählt; Enter auf dem letzten Feld fragt nach einer eigenen Farbe
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
-        int i = Index;
-        if (e.KeyCode == Keys.Left) Value = ColorOf(Math.Max(0, i - 1));
-        else if (e.KeyCode == Keys.Right && i < Count - 2) Value = ColorOf(i + 1);
-        else if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space) Choose();
+        int last = Count - 1, i = Opened && atOwn ? last : Index;
+        if (e.KeyCode == Keys.Space) Choose();
+        else if (e.KeyCode == Keys.Enter && Opened && i == last) Choose();
+        else if (e.KeyCode == Keys.Enter) { atOwn = Index == last; Opened = !Opened; }
+        if (!Opened || !Arrow(e.KeyCode)) return;
+        i = Math.Max(0, Math.Min(last, i + (e.KeyCode == Keys.Left || e.KeyCode == Keys.Up ? -1 : 1)));
+        atOwn = i == last;
+        if (i < last) Value = ColorOf(i);
+        Invalidate();
     }
 }
 
@@ -13774,10 +14548,11 @@ class SceneForm : TermForm
     bool loading;
 
     // so groß, wie der Bildschirm es zulässt, im Format des Bildschirms, für den gestaltet wird
-    static Size StageSize(bool others)
+    static Size StageSize(bool others) { return StageSize(Array.Find(Screen.AllScreens, s => s.Primary != others)); }
+    static Size StageSize(Screen shown)
     {
         var screen = Screen.FromPoint(Cursor.Position);
-        var shown = Array.Find(Screen.AllScreens, s => s.Primary != others) ?? screen;
+        shown = shown ?? screen;
         double shape = SceneItem.Within(shown.Bounds.Width / (double)shown.Bounds.Height, 0.5, 3.6);
         double w = SceneItem.Within(screen.WorkingArea.Width / Theme.Scale - Side - 92, 560, 960), h = w / shape, most = Math.Max(340, screen.WorkingArea.Height / Theme.Scale - 196);
         if (h > most) { h = most; w = h * shape; }
@@ -13787,8 +14562,17 @@ class SceneForm : TermForm
     // others = für die anderen Bildschirme statt für den Hauptbildschirm
     public SceneForm(Scene scene, Icon icon, bool others) : this(scene, icon, StageSize(others)) { if (others) Text = Lang.T("Andere Bildschirme gestalten"); }
 
-    internal SceneForm(Scene scene, Icon icon, Size view) : base("Bildschirmschoner gestalten", Math.Max(560, view.Width) + Side + 72, Math.Max(340, view.Height) + 166)
+    internal SceneForm(Scene scene, Icon icon, Size view) : this(scene, icon, view, null, "Bildschirmschoner gestalten") { }
+
+    // Elemente für den Desktop dieses Bildschirms. Der Hintergrund ist nur zur Ansicht da, siehe DeskLayer.Preview und Only.
+    public static SceneForm ForDesk(Scene items, Icon icon, Screen screen, Scene saver) { return new SceneForm(DeskLayer.Preview(items), icon, StageSize(screen), saver, "Elemente auf dem Desktop"); }
+
+    readonly bool desk;
+
+    // saver = Bildschirmschoner, aus dem sich Elemente holen lassen; null = dieses Fenster gestaltet ihn selbst
+    SceneForm(Scene scene, Icon icon, Size view, Scene saver, string title) : base(title, Math.Max(560, view.Width) + Side + 72, Math.Max(340, view.Height) + 166)
     {
+        desk = saver != null;
         Icon = icon;
         ShowInTaskbar = false;
         StartPosition = FormStartPosition.CenterParent;
@@ -13854,14 +14638,15 @@ class SceneForm : TermForm
         BuildGround();
 
         int bottom = high + 122;
-        var presets = new TermButton("VORLAGEN …", 24, bottom, 150, 28);
+        var presets = new TermButton(desk ? "AUS BILDSCHIRMSCHONER" : "VORLAGEN …", 24, bottom, desk ? 230 : 150, 28);
         presets.Click += (s, e) =>
         {
+            if (desk) { Take(saver); return; }
             using (var f = new GalleryForm())
                 if (f.ShowDialog(this) == DialogResult.OK) { Mark("vorlage" + marks.Count); stage.Selected = -1; stage.Scene = Scene.Preset(f.Chosen); ShowSelected(); }
         };
         Controls.Add(presets);
-        var test = new TermButton("IM VOLLBILD TESTEN", 182, bottom, 190, 28);
+        var test = new TermButton(desk ? "AUF DEM DESKTOP TESTEN" : "IM VOLLBILD TESTEN", desk ? 262 : 182, bottom, desk ? 230 : 190, 28);
         test.Click += (s, e) => { if (Test != null) Test(stage.Scene.Clone()); };
         Controls.Add(test);
         var share = new TermButton("TEILEN", 380, bottom, 116, 28);
@@ -13870,6 +14655,7 @@ class SceneForm : TermForm
         var paste = new TermButton("CODE EINFÜGEN", 504, bottom, 150, 28);
         paste.Click += (s, e) => Paste();
         Controls.Add(paste);
+        share.Visible = paste.Visible = !desk;
         int right = left + Side + 48;
         var cancel = new TermButton("ABBRECHEN", right - 260, bottom, 126, 28);
         cancel.DialogResult = DialogResult.Cancel;
@@ -14005,27 +14791,109 @@ class SceneForm : TermForm
         LookRows(p, l, "SCHRIFT TEXT", 132);
     }
 
+    static readonly string[] Steps = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10" };
+
+    // Regler mit Zahl und Balken, 46 hoch
+    void Slider(Panel p, List<Action<SceneItem>> load, string label, int y, int lo, int hi, Func<int, string> format, Func<SceneItem, int> get, Action<SceneItem, int> set)
+    {
+        var v = new TermValue(label, null, 0, 0, y, Side, 46);
+        v.SetRange(lo, hi, lo);
+        v.Format = format;
+        v.ValueChanged += (s, e) => Change(label, i => set(i, v.Value));
+        load.Add(i => v.Value = get(i));
+        p.Controls.Add(v);
+    }
+
+    void Colors(Panel p, List<Action<SceneItem>> load, string label, bool none, int y, Func<SceneItem, Color> get, Action<SceneItem, Color> set)
+    {
+        var v = new TermColors(label, none, 0, y, Side);
+        v.ValueChanged += (s, e) => Change(label, i => set(i, v.Value));
+        load.Add(i => v.Value = get(i));
+        p.Controls.Add(v);
+    }
+
     void BuildLyrics()
     {
         var p = lyrics;
         var l = loadLyrics;
+        p.Height += Theme.Px(24);
         p.Controls.Add(Theme.MakeLabel("> SONGTEXT", Theme.Fg, 0, 0));
-        p.Controls.Add(new TermLeader("QUELLE", 0, 22, 144, 24));
-        var source = new TermButton("", 150, 22, Side - 150, 24);
+        var styles = new TermButton("FERTIGE STILE …", 150, 0, Side - 150, 24);
+        var menu = new TermMenu();
+        for (int n = 0; n < LyricsLook.StyleNames.Length; n++)
+        {
+            int style = n;
+            menu.Items.Add(Lang.T(LyricsLook.StyleNames[n]), null, delegate { Change("stil" + marks.Count, i => LyricsLook.Style(i, style)); LoadValues(); });
+        }
+        menu.Style();
+        styles.Click += (s, e) => menu.Show(styles, new Point(0, styles.Height));
+        Disposed += delegate { menu.Dispose(); };
+        p.Controls.Add(styles);
+        var source = new TermButton("", 0, 28, 166, 24);
         source.Click += (s, e) => PickLyrics();
-        l.Add(i => source.Text = !LyricsData.Ready ? Lang.T("WÄHLEN …") : (LyricsData.Online ? "LRCLIB" : "") + (LyricsData.Online && LyricsData.Folder.Length > 0 ? " + " : "") + (LyricsData.Folder.Length > 0 ? Lang.T("ORDNER") : ""));
+        l.Add(i => source.Text = Lang.T("QUELLE") + ": " + (!LyricsData.Ready ? Lang.T("KEINE") : (LyricsData.Online ? "LRCLIB" : "") + (LyricsData.Online && LyricsData.Folder.Length > 0 ? " + " : "") + (LyricsData.Folder.Length > 0 ? Lang.T("ORDNER") : "")));
         p.Controls.Add(source);
-        Choice(p, l, "ZEILEN", Array.ConvertAll(LyricsPainter.Counts, n => n.ToString()), 47, i => i.Lines, (i, v) => i.Lines = v);
-        Choice(p, l, "AUSRICHTUNG", new[] { "LINKS", "MITTE", "RECHTS" }, 71, i => i.Align, (i, v) => i.Align = v);
-        Choice(p, l, "AKTUELLE ZEILE", new[] { "GRÖSSER", "HELLER", "WIE ALLE" }, 95, i => i.Form, (i, v) => i.Form = v);
-        Choice(p, l, "WECHSEL", new[] { "SPRINGEND", "GLEITEND" }, 119, i => i.Range ? 1 : 0, (i, v) => i.Range = v == 1);
-        var shift = new TermValue("VERSATZ", null, 0, 0, 143, Side, 46);
-        shift.SetRange(-50, 50, 0);
-        shift.Format = v => (v > 0 ? "+" : "") + (v / 10.0).ToString("0.0", Lang.Culture) + " s";
-        shift.ValueChanged += (s, e) => Change("versatz", i => i.Shift = -shift.Value);
-        l.Add(i => shift.Value = -i.Shift);
-        p.Controls.Add(shift);
-        LookRows(p, l, "ANDERE ZEILEN", 195);
+        var other = new TermButton("FALSCHER TEXT? …", 174, 28, Side - 174, 24);
+        other.Click += (s, e) => OtherLyrics();
+        p.Controls.Add(other);
+
+        var pages = new Panel[4];
+        var tabs = new TermTabs(new[] { "SCHRIFT", "FARBE", "ABLAUF", "AUFBAU" }, 0, 58, Side, 24);
+        for (int n = 0; n < pages.Length; n++)
+        {
+            pages[n] = new Panel { Location = new Point(0, 88), Size = new Size(Side, 322), BackColor = Theme.Bg, Visible = n == 0 };
+            p.Controls.Add(pages[n]);
+        }
+        tabs.SelectedChanged += (s, e) => { for (int n = 0; n < pages.Length; n++) pages[n].Visible = n == tabs.Selected; };
+        p.Controls.Add(tabs);
+        Func<int, string> percent = v => v + " %";
+
+        var q = pages[0];
+        FontRow(q, l, "SCHRIFT", false, 0);
+        FontRow(q, l, "ANDERE ZEILEN", true, 27);
+        Slider(q, l, "GRÖSSE", 56, 15, 600, v => (v / 10.0).ToString("0.0", Lang.Culture) + " %", i => (int)Math.Round(i.Size * 1000), (i, v) => i.Size = v / 1000.0);
+        Choice(q, l, "FETT", OffOn, 106, i => i.Look.Bold ? 1 : 0, (i, v) => i.Look.Bold = v == 1);
+        Choice(q, l, "KURSIV", OffOn, 131, i => i.Look.Italic ? 1 : 0, (i, v) => i.Look.Italic = v == 1);
+        Choice(q, l, "GROSSBUCHSTABEN", OffOn, 156, i => i.Look.Caps ? 1 : 0, (i, v) => i.Look.Caps = v == 1);
+        Slider(q, l, "LAUFWEITE", 183, 0, 50, percent, i => i.Look.Letters, (i, v) => i.Look.Letters = v);
+
+        q = pages[1];
+        Colors(q, l, "SCHRIFTFARBE", false, 0, i => i.Fore, (i, v) => i.Fore = v);
+        Colors(q, l, "AKTUELLE ZEILE", true, 48, i => i.Look.Now, (i, v) => i.Look.Now = v);
+        Choice(q, l, "FARBEN AUS COVER", OffOn, 97, i => i.Look.Cover ? 1 : 0, (i, v) => i.Look.Cover = v == 1);
+        Choice(q, l, "FARBVERLAUF", new[] { "AUS", "RUHIG", "WANDERND" }, 122, i => i.Look.Fill, (i, v) => i.Look.Fill = v);
+        Colors(q, l, "ZWEITE FARBE", false, 148, i => i.Look.Second, (i, v) => i.Look.Second = v);
+        Choice(q, l, "EFFEKT", new[] { "KEINER", "KONTUR", "SCHATTEN", "LEUCHTEN" }, 198, i => i.Look.Edge, (i, v) => i.Look.Edge = v);
+        Choice(q, l, "STÄRKE", Steps, 223, i => i.Look.Strength - 1, (i, v) => i.Look.Strength = v + 1);
+        Slider(q, l, "ANDERE BLASSER", 250, 0, 100, percent, i => i.Look.Pale, (i, v) => i.Look.Pale = v);
+
+        q = pages[2];
+        Choice(q, l, "WECHSEL", new[] { "SPRINGEND", "GLEITEND", "ÜBERBLENDEN", "ZOOM", "TIPPEN", "VON DER SEITE" }, 0, i => i.Range ? i.Look.Move + 1 : 0, (i, v) => { i.Range = v > 0; if (v > 0) i.Look.Move = v - 1; });
+        Choice(q, l, "TEMPO", Steps, 25, i => i.Look.Tempo - 1, (i, v) => i.Look.Tempo = v + 1);
+        Choice(q, l, "KARAOKE", OffOn, 50, i => i.Look.Karaoke ? 1 : 0, (i, v) => i.Look.Karaoke = v == 1);
+        Choice(q, l, "IN PAUSEN", new[] { "NOTE", "PUNKTE", "NICHTS" }, 75, i => i.Look.Pause, (i, v) => i.Look.Pause = v);
+        Choice(q, l, "TITEL AM ANFANG", OffOn, 100, i => i.Look.Title ? 1 : 0, (i, v) => i.Look.Title = v == 1);
+        Slider(q, l, "VERSATZ", 127, -50, 50, v => (v > 0 ? "+" : "") + (v / 10.0).ToString("0.0", Lang.Culture) + " s", i => -i.Shift, (i, v) => i.Shift = -v);
+
+        q = pages[3];
+        Choice(q, l, "ZEILEN", Array.ConvertAll(LyricsPainter.Counts, n => n.ToString()), 0, i => i.Lines, (i, v) => i.Lines = v);
+        Choice(q, l, "AUSRICHTUNG", new[] { "LINKS", "MITTE", "RECHTS" }, 24, i => i.Align, (i, v) => i.Align = v);
+        Choice(q, l, "AKTUELLE ZEILE", new[] { "GRÖSSER", "HELLER", "WIE ALLE" }, 48, i => i.Form, (i, v) => i.Form = v);
+        Choice(q, l, "SIE STEHT", new[] { "OBEN", "IN DER MITTE", "UNTEN" }, 72, i => i.Look.Focus, (i, v) => i.Look.Focus = v);
+        Slider(q, l, "BREITE", 98, 8, 50, v => v.ToString(), i => i.Look.Wide, (i, v) => i.Look.Wide = v);
+        Slider(q, l, "ZEILENABSTAND", 146, 0, 200, percent, i => i.Look.Gap, (i, v) => i.Look.Gap = v);
+        Colors(q, l, "HINTERGRUND", true, 194, i => i.Back, (i, v) => i.Back = v);
+        Slider(q, l, "DURCHSICHTIG", 242, 0, 100, percent, i => i.Look.Clear, (i, v) => i.Look.Clear = v);
+        Choice(q, l, "RUNDUNG", new[] { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10" }, 290, i => i.Look.Round, (i, v) => i.Look.Round = v);
+    }
+
+    // anderer Text oder Versatz für das Lied, das gerade läuft
+    void OtherLyrics()
+    {
+        var now = Media.Get();
+        if (now == null || !LyricsData.Ready) { hint.Text = Lang.T(now == null ? "SPIEL ZUERST DAS LIED AB, DAS DU ÄNDERN WILLST." : "WÄHLE RECHTS EINE QUELLE, SONST BLEIBT DAS FELD LEER."); return; }
+        using (var f = new LyricsPickForm(now)) f.ShowDialog(this);
+        stage.Changed();
     }
 
     void PickLyrics()
@@ -14222,7 +15090,7 @@ class SceneForm : TermForm
         lyrics.Visible = it != null && it.Lyrics;
         notices.Visible = it != null && it.Notices;
         agents.Visible = it != null && it.Agents;
-        ground.Visible = it == null;
+        ground.Visible = it == null && !desk;
         copy.Enabled = delete.Enabled = it != null;
         ShowHint();
     }
@@ -14232,6 +15100,7 @@ class SceneForm : TermForm
         var it = Current;
         hint.Text = Lang.T(it == null ? "KLICKE AUF EIN ELEMENT, UM ES ZU ÄNDERN."
             : it.Weather ? "WETTERDATEN: OPEN-METEO.COM (CC BY 4.0). DORTHIN GEHEN NUR DIE KOORDINATEN DES ORTES."
+            : desk && (it.Music || it.Agents) ? "KLICKS GEHEN HINDURCH. KNÖPFE GEHEN MIT DEN TASTEN, DIE IM REITER DESKTOP STEHEN."
             : it.Music ? "ZEIGT, WAS IN WINDOWS LÄUFT, SONST NICHTS. KLICK NEBEN DIE KNÖPFE BEENDET."
             : it.Lyrics ? (LyricsData.Ready ? "ZEIGT DEN TEXT ZUM LIED, DAS IN WINDOWS LÄUFT. KOMMT ER ZU FRÜH ODER ZU SPÄT, VERSCHIEB IHN." : "WÄHLE RECHTS EINE QUELLE, SONST BLEIBT DAS FELD LEER.")
             : it.Notices ? (Notices.State == Notices.Access.Denied ? "WINDOWS LÄSST SCREENMOON DIE BENACHRICHTIGUNGEN NICHT LESEN. KLICKE RECHTS AUF ZUGRIFF."
@@ -14259,6 +15128,17 @@ class SceneForm : TermForm
         stage.Changed();
         stage.Pick(stage.Scene.Items.Count - 1);
         stage.Focus();
+    }
+
+    // Elemente aus dem Bildschirmschoner dazuholen
+    void Take(Scene from)
+    {
+        if (from.Items.Count == 0) return;
+        if (stage.Scene.Items.Count + from.Items.Count > 40) { hint.Text = Lang.T("MEHR ALS 40 ELEMENTE GEHEN NICHT."); return; }
+        Mark("schoner" + marks.Count);
+        foreach (var i in from.Items) stage.Scene.Add(SceneItem.Parse(i.Line));
+        stage.Changed();
+        stage.Pick(stage.Scene.Items.Count - 1);
     }
 
     void Duplicate()
@@ -14332,19 +15212,21 @@ class SceneForm : TermForm
         if (keyData == (Keys.Control | Keys.Z)) { Undo(); return true; }
         if (stage.Focused)
         {
-            if (stage.HandleKey(keyData)) return true;
+            if (stage.HandleKey(keyData) || (keyData == Keys.Enter && Go(Keys.Right))) return true;
             if (keyData == Keys.Delete) { Delete(); return true; }
             if (keyData == (Keys.Control | Keys.D)) { Duplicate(); return true; }
         }
         return base.ProcessCmdKey(ref msg, keyData);
     }
 
+    protected override bool GoBack() { return !stage.Focused && stage.Focus(); }
+
     // Arbeit nicht aus Versehen wegwerfen
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
         bool byUser = e.CloseReason == CloseReason.None || e.CloseReason == CloseReason.UserClosing;
         if (byUser && DialogResult != DialogResult.OK && stage.Scene.Text != before)
-            using (var ask = new UnsavedForm(new[] { Lang.T("BILDSCHIRMSCHONER") + ": " + Lang.T("BISHER") + " → *" + Lang.T("GEÄNDERT") + "*" }))
+            using (var ask = new UnsavedForm(new[] { Lang.T(desk ? "DESKTOP" : "BILDSCHIRMSCHONER") + ": " + Lang.T("BISHER") + " → *" + Lang.T("GEÄNDERT") + "*" }))
             {
                 var answer = ask.ShowDialog(this);
                 if (answer == DialogResult.Yes) DialogResult = DialogResult.OK;
@@ -14395,7 +15277,8 @@ class SettingsForm : TermForm
     internal static readonly int[] IdleMinutes = { 0, 1, 2, 5, 10, 15, 30, 60 };
     internal static readonly string[] IdleNames = { "AUS", "1 MINUTE", "2 MINUTEN", "5 MINUTEN", "10 MINUTEN", "15 MINUTEN", "30 MINUTEN", "60 MINUTEN" };
 
-    const int W = 760, H = 646, PW = 712;      // Fenster, Breite eines Reiters
+    const int W = 956, H = 602, PW = 712;      // Fenster, Breite eines Reiters
+    const int NavW = 204, PageX = 220, PageY = 216;     // Leiste links bis zur Linie, Platz der Reiter
     const string ColorHint = "WIRD SOFORT ANGEZEIGT. GILT FÜR ALLE BILDSCHIRME.";
     const string OwnHint = "WIRD SOFORT ANGEZEIGT. GILT NUR FÜR DIESEN BILDSCHIRM.";
     const string MixedHint = "VERSCHIEDENE SÄTTIGUNG BRAUCHT MEHR STROM UND KANN LEICHT RUCKELN.";
@@ -14403,7 +15286,7 @@ class SettingsForm : TermForm
     const string Refused = "GEHT AUF DIESEM BILDSCHIRM NICHT (HDR AN?).";
 
     readonly List<Panel> pages = new List<Panel>();
-    readonly TermTabs tabs;
+    readonly TermNav tabs;
     TermLogo logo;
     int shown = -1;             // Reiter, der gerade zu sehen ist
     TermWave wave;
@@ -14443,29 +15326,37 @@ class SettingsForm : TermForm
         Text += "   " + Program.Version;
 
         BuildHeader();
-        tabs = new TermTabs(new[] { "HELLIGKEIT", "AUTOMATISCH", "FARBEN", "UHRZEIT", "AUFLÖSUNG", "BILDSCHIRMSCHONER", "SYSTEM", "ÜBER" }, 24, 220, PW, 26);
+        tabs = new TermNav(new[]
+        {
+            new[] { "BILDSCHIRM", "HELLIGKEIT", "FARBEN", "AUFLÖSUNG" },
+            new[] { "ZEIT", "AUTOMATISCH", "UHRZEIT" },
+            new[] { "ELEMENTE", "BILDSCHIRMSCHONER", "DESKTOP" },
+            new[] { "PROGRAMM", "SYSTEM", "ÜBER" },
+        }, 12, 222, NavW - 24, H - 222 - 12);
         tabs.SelectedChanged += (s, e) => ShowPage();
+        tabs.Entered += (s, e) => EnterPage();
         Controls.Add(tabs);
 
         BuildBrightness(NewPage());
-        BuildAutomatic(NewPage());
         BuildColors(NewPage());
-        BuildTimes(NewPage());
         BuildResolution(NewPage());
+        BuildAutomatic(NewPage());
+        BuildTimes(NewPage());
         BuildScene(NewPage());
+        BuildDesk(NewPage());
         BuildSystem(NewPage());
         BuildAbout(NewPage());
         ShowPage();
         Collect();                  // gerundete Werte zählen nicht als Änderung
         Before = S.Clone();
 
-        footer = Theme.MakeLabel("PFEILTASTEN = BEWEGEN   ENTER = WÄHLEN   ESC = ABBRECHEN", Theme.Muted, 24, H - 39);
+        footer = Theme.MakeLabel(NavKeys, Theme.Muted, PageX, H - 39);
         Controls.Add(footer);
-        var cancel = new TermButton("ABBRECHEN", W - 260, H - 44, 114, 28);
+        cancel = new TermButton("ABBRECHEN", W - 260, H - 44, 114, 28);
         cancel.DialogResult = DialogResult.Cancel;
         var save = new TermButton("SPEICHERN", W - 138, H - 44, 114, 28);
         save.Primary = true;
-        save.Click += (s, e) => { Collect(); DialogResult = DialogResult.OK; };
+        save.Click += (s, e) => SaveNow();
         Controls.Add(cancel);
         Controls.Add(save);
         CancelButton = cancel;
@@ -14473,19 +15364,88 @@ class SettingsForm : TermForm
         Finish();
         FitScreen();
 
+        noticeTimer.Tick += (s, e) => Notice(null, 0);
+        FormClosed += (s, e) => noticeTimer.Dispose();
         Action changed = () => { try { BeginInvoke((MethodInvoker)ShowPeople); } catch (InvalidOperationException) { } };
         Credits.Changed += changed;
         FormClosed += (s, e) => Credits.Changed -= changed;
     }
 
-    const int ResolutionPage = 4, SystemPage = 6, AboutPage = 7;
+    // ---------- Speichern lässt das Fenster offen
+    public Func<Settings, bool> Store;          // speichert und wendet an, false = ging nicht
+    TermButton cancel;
+    readonly System.Windows.Forms.Timer noticeTimer = new System.Windows.Forms.Timer();
+    bool noticed;               // unten steht gerade eine Meldung statt der Tasten
+
+    void SaveNow()
+    {
+        StopCapture();
+        Collect();
+        if (Store == null) { DialogResult = DialogResult.OK; return; }
+        if (!Store(S.Clone())) { Notice("SPEICHERN HAT NICHT GEKLAPPT.", 0); return; }
+        Before = S.Clone();
+        string over = Lang.T("ÜBERNOMMEN. JETZT NOCH SPEICHERN.");
+        if (sceneHint.Text == over) sceneHint.Text = Lang.T(BlackHint);
+        if (deskHint.Text == over) deskHint.Text = Lang.T(DeskHint);
+        if (modeHint.Text == Lang.T("PRESET ÜBERNOMMEN. JETZT NOCH SPEICHERN.")) modeHint.Text = Lang.T(ModeHint);
+        cancel.Text = Lang.T("SCHLIESSEN");
+        Notice("GESPEICHERT.", 4000);
+    }
+
+    // Direkt neben den Knöpfen und in jedem Reiter zu sehen. 0 = bleibt stehen, null = wieder die Tasten zeigen
+    void Notice(string text, int time)
+    {
+        noticeTimer.Stop();
+        noticed = text != null;
+        footer.ForeColor = noticed ? Theme.Green : Theme.Muted;
+        if (!noticed) { footer.Left = Theme.Px(PageX); KeysChanged(); return; }
+        footer.Text = Lang.T(text);
+        footer.Left = cancel.Left - footer.Width - Theme.Px(12);
+        if (time > 0) { noticeTimer.Interval = time; noticeTimer.Start(); }
+    }
+
+    // ---------- Tasten: links die Reiter, Pfeil rechts oder Enter geht hinein, Esc wieder zurück
+    const string NavKeys = "↑↓ = WECHSELN   → = HINEIN   ESC = SCHLIESSEN";
+    const string PageKeys = "↑↓←→ = BEWEGEN   ENTER = ÖFFNEN   ESC = ZURÜCK";
+    const string OpenKeys = "←→ = ÄNDERN   ENTER / ESC = FERTIG";
+
+    public override void KeysChanged()
+    {
+        if (footer == null || noticed) return;
+        var c = ActiveControl as TermControl;
+        footer.Text = Lang.T(c is TermNav || c == null && !(ActiveControl is TextBox) ? NavKeys : c != null && c.Opened ? OpenKeys : PageKeys);
+    }
+
+
+    protected override bool GoBack() { return !tabs.Focused && tabs.Focus(); }
+
+    // oberstes Feld im Reiter
+    void EnterPage()
+    {
+        Control first = null;
+        foreach (var c in Targets(pages[shown]))
+        {
+            if (first == null) { first = c; continue; }
+            Rectangle a = Area(c), b = Area(first);
+            if (a.Top < b.Top - Theme.Px(8) || (a.Top < b.Top + Theme.Px(8) && a.Left < b.Left)) first = c;
+        }
+        if (first != null) first.Select();
+    }
+
+    const int ResolutionPage = 2, SystemPage = 7, AboutPage = 8;
 
     // Kleiner Bildschirm (z. B. 1366 x 768 mit 125 %): Kopf mit Logo und Farbtest weglassen, damit alles draufpasst
     internal static bool ForceCompact = false;      // für Tests (ohne "= false" warnt der Compiler, und Add-Type bricht ab)
     void FitScreen()
     {
-        if (!ForceCompact && Height <= Screen.FromPoint(Cursor.Position).WorkingArea.Height) return;
-        int bar = Theme.Px(31), head = Theme.Px(215), shift = Theme.Px(176);
+        var area = Screen.FromPoint(Cursor.Position).WorkingArea;
+        if (Width > area.Width)         // links und rechts fällt dann nur der leere Rand weg
+        {
+            StartPosition = FormStartPosition.Manual;
+            Location = new Point(area.X + (area.Width - Width) / 2, area.Y + Math.Max(0, (area.Height - Height) / 2));
+        }
+        if (!ForceCompact && Height <= area.Height) return;
+        int bar = Theme.Px(31), head = Theme.Px(PageY - 10), shift = Theme.Px(PageY - 44);
         foreach (Control c in Controls)
         {
             if (c.Top < bar) continue;                  // Titelzeile
@@ -14493,6 +15453,12 @@ class SettingsForm : TermForm
             else c.Top -= shift;
         }
         Height -= shift;
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        base.OnPaint(e);
+        using (var p = new Pen(Theme.Fg)) e.Graphics.DrawLine(p, Theme.Px(NavW), Theme.Px(30), Theme.Px(NavW), ClientSize.Height);
     }
 
     protected override void CreditClicked()
@@ -14515,8 +15481,8 @@ class SettingsForm : TermForm
         logo = new TermLogo(12, 34, 184, 182, true);
         logo.Click += (s, e) => ToggleDim();
         Controls.Add(logo);
-        Controls.Add(Theme.MakeLabel("◆", Theme.Green, 214, 80));
-        Controls.Add(Theme.MakeLabel("SCREENMOON LÄUFT", Theme.Fg, 232, 80));
+        Controls.Add(Theme.MakeLabel("◆", Theme.Green, PageX, 80));
+        Controls.Add(Theme.MakeLabel("SCREENMOON LÄUFT", Theme.Fg, PageX + 18, 80));
         Controls.Add(new ColorTest(W - 24 - 300, 60, 300, 130));
         // gefundene Bildschirme und wie sie gedimmt werden können
         int y = 108;
@@ -14524,7 +15490,7 @@ class SettingsForm : TermForm
         {
             if (y > 180) break;
             int cut = line.LastIndexOf('.') + 1;
-            Controls.Add(Theme.MakeLabel(line.Substring(0, cut) + Lang.T(line.Substring(cut)), Theme.Muted, 214, y));
+            Controls.Add(Theme.MakeLabel(line.Substring(0, cut) + Lang.T(line.Substring(cut)), Theme.Muted, PageX, y));
             y += 18;
         }
     }
@@ -14567,7 +15533,7 @@ class SettingsForm : TermForm
     Panel NewPage()
     {
         var p = new Panel();
-        p.Location = new Point(24, 260);
+        p.Location = new Point(PageX, PageY);
         p.Size = new Size(PW, 330);
         p.BackColor = Theme.Bg;
         pages.Add(p);
@@ -14609,6 +15575,7 @@ class SettingsForm : TermForm
         if (prepared == ResolutionPage) LoadModes();
         p.SendToBack();         // liegt unsichtbar hinter dem gewählten Reiter
         p.Visible = true;
+        if (deskPreview.Parent == p) deskPreview.LoadAhead();
         p.Visible = false;
         prepared++;
         return prepared < pages.Count;
@@ -15196,6 +16163,81 @@ class SettingsForm : TermForm
         }
     }
 
+    // ---------- Reiter: Desktop
+    public Action<Settings> TestDesk;       // zeigt die Elemente mit diesen Werten, ohne zu speichern
+    const string DeskHint = "KLICKS GEHEN DURCH DIE ELEMENTE HINDURCH ZU DEM, WAS DAHINTER LIEGT.";
+    internal static readonly string[] DeskPlaces = { "VOR DEN FENSTERN", "HINTER DEN FENSTERN" }, HideNames = { "ZEIGEN", "VERBERGEN" }, DeskKeys = { "AUS", "STRG + UMSCHALT", "STRG + ALT" };
+    TermValue deskOn, deskScreen;
+    Label deskHint;
+    Stage deskPreview;
+    readonly List<KeyValuePair<string, Screen>> deskScreens = new List<KeyValuePair<string, Screen>>();
+
+    void BuildDesk(Panel p)
+    {
+        p.Controls.Add(Theme.MakeLabel("> ELEMENTE AUS DEM BILDSCHIRMSCHONER IMMER AUF DEM DESKTOP", Theme.Fg, 0, 0));
+        deskOn = Choice(p, "ELEMENTE AUF DEM DESKTOP", OffOn, S.DeskOn ? 1 : 0, 0, 24, PW);
+        deskOn.ValueChanged += (s, e) => S.DeskOn = deskOn.Value == 1;
+        p.Controls.Add(new TermLeader("TASTE: EIN- UND AUSBLENDEN", 0, 52, 460, 26));
+        KeyButton(p, 7, 52);
+        deskHint = Theme.MakeLabel(DeskHint, Theme.Muted, 0, 82);
+        p.Controls.Add(deskHint);
+
+        var names = new List<string>();
+        foreach (var screen in Screen.AllScreens)
+        {
+            string id = Hardware.IdOf(screen.DeviceName) ?? screen.DeviceName, name = "MONITOR " + (names.Count + 1);
+            foreach (var s in screens) if (s.Key == id) name = s.Value;          // gleicher Name wie im Reiter HELLIGKEIT
+            deskScreens.Add(new KeyValuePair<string, Screen>(id, screen));
+            names.Add(name);
+        }
+        p.Controls.Add(Theme.MakeLabel("> ANORDNUNG", Theme.Fg, 0, 112));
+        deskPreview = new Stage(new Scene(), false) { Location = new Point(0, 138), Size = new Size(340, 191), Cursor = Cursors.Hand, Framed = true };
+        deskPreview.Click += (s, e) => EditDesk();
+        p.Controls.Add(deskPreview);
+        const int X = 364, CW = PW - X;
+        deskScreen = Choice(p, "BILDSCHIRM", names.ToArray(), 0, X, 138, CW);
+        deskScreen.ValueChanged += (s, e) => ShowDesk();
+        var edit = new TermButton("GESTALTEN …", X, 166, CW, 30) { Primary = true };
+        edit.Click += (s, e) => EditDesk();
+        p.Controls.Add(edit);
+        var place = Choice(p, "LAGE", DeskPlaces, S.DeskBehind ? 1 : 0, X, 206, CW);
+        place.ValueChanged += (s, e) => S.DeskBehind = place.Value == 1;
+        var avoid = Choice(p, "UNTER DER MAUS", HideNames, S.DeskAvoid ? 1 : 0, X, 230, CW);
+        avoid.ValueChanged += (s, e) => S.DeskAvoid = avoid.Value == 1;
+        var full = Choice(p, "BEI VOLLBILD", HideNames, S.DeskSkipFullscreen ? 1 : 0, X, 254, CW);
+        full.ValueChanged += (s, e) => S.DeskSkipFullscreen = full.Value == 1;
+        var secret = Choice(p, "IN SCREENSHOTS", HideNames, S.DeskSecret ? 1 : 0, X, 278, CW);
+        secret.ValueChanged += (s, e) => S.DeskSecret = secret.Value == 1;
+        var hold = Choice(p, "BEDIENEN MIT", DeskKeys, S.DeskHold, X, 302, CW);
+        hold.ValueChanged += (s, e) => S.DeskHold = hold.Value;
+        ShowDesk();
+    }
+
+    string DeskId { get { return deskScreens[deskScreen.Value].Key; } }
+    void ShowDesk() { deskPreview.Scene = DeskLayer.Preview(S.Desk(DeskId)); }
+
+    void EditDesk()
+    {
+        string id = DeskId;
+        using (var f = SceneForm.ForDesk(S.Desk(id), Icon, deskScreens[deskScreen.Value].Value, S.Scene))
+        {
+            f.Test = scene =>
+            {
+                var draft = S.Clone();
+                draft.DeskOn = true;
+                draft.DeskScenes[id] = DeskLayer.Only(scene);
+                if (TestDesk != null) TestDesk(draft);
+            };
+            if (f.ShowDialog(this) != DialogResult.OK) return;
+            var made = DeskLayer.Only(f.Result);
+            if (made.Text == S.Desk(id).Text) return;
+            if (made.Items.Count > 0) S.DeskScenes[id] = made; else S.DeskScenes.Remove(id);
+            if (made.Items.Count > 0) deskOn.Value = 1;         // wer etwas gestaltet, will es auch sehen
+            ShowDesk();
+            deskHint.Text = Lang.T("ÜBERNOMMEN. JETZT NOCH SPEICHERN.");
+        }
+    }
+
     // ---------- Reiter: System
     void BuildSystem(Panel p)
     {
@@ -15249,6 +16291,7 @@ class SettingsForm : TermForm
 
         p.Controls.Add(new TermLeader("NAME DES SYMBOLS", 0, 225, 460, 25));
         nameField = new TermField(S.TrayName, 466, 225, 246, 25);
+        nameField.Box.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Go(Keys.Down); } };
         p.Controls.Add(nameField);
 
         IconRow(p, "SYMBOL NORMAL", 252, true);
@@ -15278,13 +16321,8 @@ class SettingsForm : TermForm
         return true;
     }
     public bool Imported;
-    // Direkt neben den Knöpfen und in jedem Reiter zu sehen, bis gespeichert oder abgebrochen wird
-    public void ShowImported()
-    {
-        footer.Text = Lang.T("IMPORTIERT. JETZT NOCH SPEICHERN.");
-        footer.ForeColor = Theme.Green;
-        footer.Left = ((Control)CancelButton).Left - footer.Width - Theme.Px(12);
-    }
+    // bis gespeichert oder abgebrochen wird
+    public void ShowImported() { Notice("IMPORTIERT. JETZT NOCH SPEICHERN.", 0); }
 
     const string PauseHint = "IN DER PAUSE DIMMT SCREENMOON NICHT VON SELBST.";
     const string LengthHint = "EIGENE DAUER, Z. B. 3:00. ENTER STARTET DIE PAUSE NEU MIT DIESER DAUER.";
@@ -15352,9 +16390,9 @@ class SettingsForm : TermForm
     }
 
     // ---------- Tastenkürzel aufnehmen
-    readonly TermButton[] hotButtons = new TermButton[7];
+    readonly TermButton[] hotButtons = new TermButton[8];
     int capturing = -1;      // welches Kürzel gerade aufgenommen wird
-    Label KeyHint { get { return capturing == 3 ? modeHint : capturing == 4 ? colorHint : capturing == 6 ? sceneHint : hotHint; } }
+    Label KeyHint { get { return capturing == 3 ? modeHint : capturing == 4 ? colorHint : capturing == 6 ? sceneHint : capturing == 7 ? deskHint : hotHint; } }
 
     void StartCapture(int slot)
     {
@@ -15368,12 +16406,13 @@ class SettingsForm : TermForm
     {
         if (capturing < 0) return;
         hotButtons[capturing].Text = HotkeyWindow.Describe(S.Keys[capturing]).ToUpperInvariant();
-        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = Lang.T(capturing == 3 ? ModeHint : capturing == 6 ? BlackHint : PauseHint);
+        if (capturing == 4) ShowColorHint(true, true); else KeyHint.Text = Lang.T(capturing == 3 ? ModeHint : capturing == 6 ? BlackHint : capturing == 7 ? DeskHint : PauseHint);
         capturing = -1;
     }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
+        if (keyData == (Keys.Control | Keys.S) && capturing < 0) { SaveNow(); return true; }
         if (capturing < 0) return base.ProcessCmdKey(ref msg, keyData);
 
         var k = keyData & Keys.KeyCode;
@@ -15527,6 +16566,16 @@ class SettingsForm : TermForm
         if (wasOther != isOther) add(t("ANDERE BILDSCHIRME") + ", " + t("EIGENE GESTALTUNG"), t("BISHER"), t("GEÄNDERT"));
         add(t("PASSWORT"), on(a.ScenePass.Length > 0), a.ScenePass.Length > 0 && b.ScenePass.Length > 0 && a.ScenePass != b.ScenePass ? t("GEÄNDERT") : on(b.ScenePass.Length > 0));
 
+        // Desktop
+        string desk = t("DESKTOP") + ", ";
+        add(t("ELEMENTE AUF DEM DESKTOP"), on(a.DeskOn), on(b.DeskOn));
+        add(desk + t("LAGE"), t(DeskPlaces[a.DeskBehind ? 1 : 0]), t(DeskPlaces[b.DeskBehind ? 1 : 0]));
+        add(desk + t("UNTER DER MAUS"), t(HideNames[a.DeskAvoid ? 1 : 0]), t(HideNames[b.DeskAvoid ? 1 : 0]));
+        add(desk + t("BEI VOLLBILD"), t(HideNames[a.DeskSkipFullscreen ? 1 : 0]), t(HideNames[b.DeskSkipFullscreen ? 1 : 0]));
+        add(desk + t("IN SCREENSHOTS"), t(HideNames[a.DeskSecret ? 1 : 0]), t(HideNames[b.DeskSecret ? 1 : 0]));
+        add(desk + t("BEDIENEN MIT"), t(DeskKeys[a.DeskHold]), t(DeskKeys[b.DeskHold]));
+        foreach (var id in Ids(a.DeskScenes.Keys, b.DeskScenes.Keys)) if (a.Desk(id).Text != b.Desk(id).Text) add(desk + ScreenName(id), t("BISHER"), t("GEÄNDERT"));
+
         // System
         add("SPRACHE / LANGUAGE", Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, a.Language))], Lang.Names[Math.Max(0, Array.IndexOf(Lang.Codes, b.Language))]);
         add(t("MIT WINDOWS STARTEN"), on(a.Autostart), on(b.Autostart));
@@ -15534,7 +16583,7 @@ class SettingsForm : TermForm
         add(t(Updater.CheckLabel), on(a.UpdateCheck), on(b.UpdateCheck));
         add(t("ANIMATIONEN"), t(MotionNames[a.Motion]), t(MotionNames[b.Motion]));
         add(t("STARTANIMATION"), t(IntroNames[a.IntroAlways ? 1 : 0]), t(IntroNames[b.IntroAlways ? 1 : 0]));
-        string[] keys = { "DIMMEN AN / AUS", "HELLER", "DUNKLER", "AUFLÖSUNG", "FARBEN", "PAUSE", "BILDSCHIRM SCHWARZ" };
+        string[] keys = { "DIMMEN AN / AUS", "HELLER", "DUNKLER", "AUFLÖSUNG", "FARBEN", "PAUSE", "BILDSCHIRM SCHWARZ", "DESKTOP" };
         for (int i = 0; i < keys.Length; i++)
             add(t("TASTE") + " " + t(keys[i]), HotkeyWindow.Describe(a.Keys[i]).ToUpperInvariant(), HotkeyWindow.Describe(b.Keys[i]).ToUpperInvariant());
         add(t("PAUSE (STD:MIN)"), PauseTime.Write(a.PauseMinutes), PauseTime.Write(b.PauseMinutes));
@@ -16124,6 +17173,7 @@ class DimmerContext : ApplicationContext
     Icon normalIcon, dimIcon;
     readonly OverlaySet overlay = new OverlaySet();
     readonly LevelPopup popup = new LevelPopup();
+    readonly DeskLayer desk = new DeskLayer();
     LanguageForm languageForm;
     WelcomeForm welcome;
     readonly Control ui = new Control();     // bringt Antworten aus dem Hintergrund-Thread zurück
@@ -16202,6 +17252,7 @@ class DimmerContext : ApplicationContext
             else if (slot == 3) SwitchResolution();
             else if (slot == 4) ToggleColors();
             else if (slot == 5) PauseByKey();
+            else if (slot == 7) ToggleDesk();
             else Nudge(slot == 1 ? 1 : -1);
         };
         timer.Tick += delegate { UpdateDim(); };
@@ -16219,6 +17270,7 @@ class DimmerContext : ApplicationContext
             screenTimer.Stop();
             Hardware.Rescan();
             if (black != null) { black.Cover(); screensChanged = true; return; }
+            desk.Again();
             ApplyLevel(dimmed || saverTouched);
             if (!saver) saverTouched = false;
         };
@@ -16375,7 +17427,10 @@ class DimmerContext : ApplicationContext
     }
 
     // ---------- Einstellungen anwenden
-    void ApplySettings()
+    void ApplySettings() { ApplySettings(true); }
+
+    // keys = Tastenkürzel anmelden. Solange die Einstellungen offen sind, bleiben sie frei, damit man dort jede Kombination drücken kann.
+    void ApplySettings(bool keys)
     {
         // auto = echte Helligkeit, wo es geht, sonst abdunkeln | brightness = nur Helligkeit | overlay = nur abdunkeln
         string newMode = settings.Mode == "brightness" || settings.Mode == "overlay" ? settings.Mode : "auto";
@@ -16397,8 +17452,8 @@ class DimmerContext : ApplicationContext
         lastHwnd = IntPtr.Zero;
 
         var taken = new List<string>();
-        for (int i = 0; i < settings.Keys.Length; i++)
-            if (!hotkey.Register(i, (i == 3 && settings.Modes.Count == 0) || (i == 4 && !settings.HasColors) ? new Hotkey(0, 0) : settings.Keys[i])) taken.Add(HotkeyWindow.Describe(settings.Keys[i]));
+        for (int i = 0; keys && i < settings.Keys.Length; i++)
+            if (!hotkey.Register(i, (i == 3 && settings.Modes.Count == 0) || (i == 4 && !settings.HasColors) || (i == 7 && !settings.HasDesk) ? new Hotkey(0, 0) : settings.Keys[i])) taken.Add(HotkeyWindow.Describe(settings.Keys[i]));
         if (taken.Count > 0)
             Balloon(Lang.T("Schon von einem anderen Programm belegt: {0}. Bitte in den Einstellungen unter SYSTEM eine andere Taste wählen.", string.Join(", ", taken.ToArray())),
                 ToolTipIcon.Warning, false);
@@ -16408,6 +17463,7 @@ class DimmerContext : ApplicationContext
         UpdateSaver();
         ApplyLevel(true);
         UpdateTray();
+        desk.Show(settings);
     }
 
     string link;                // angeklickter Link, der noch auf ein freies Fenster wartet
@@ -16457,16 +17513,27 @@ class DimmerContext : ApplicationContext
                     form.Shown += (s, e) => form.BeginInvoke((MethodInvoker)delegate { if (!form.Import(start, true)) form.DialogResult = DialogResult.Cancel; });
                 }
                 if (opened == null) opened = settingsForm.Before; else settingsForm.Before = opened;
+                settingsForm.Store = made =>
+                {
+                    if (!made.Save()) return false;
+                    settings = made;
+                    normalShift = dimShift = 0;
+                    imported = false;
+                    ApplySettings(false);
+                    return true;
+                };
                 settingsForm.DimToggle = ToggleInSettings;
                 settingsForm.Pause = PauseInSettings;
                 settingsForm.GoBlack = ToggleBlack;
                 settingsForm.TestScene = (scene, others) => StartBlack(scene, others, false, "");      // beim Gestalten ohne Passwort
+                settingsForm.TestDesk = desk.Show;
                 settingsForm.Dimmed = dimmed;
                 settingsForm.BeforeScreensOff = BeforeScreensOff;
                 settingsForm.AfterScreens = AfterScreens;
                 result = settingsForm.ShowDialog();
                 place = settingsForm.Location;
                 draft = settingsForm.S;
+                opened = settingsForm.Before;           // inzwischen gespeichert?
                 imported |= settingsForm.Imported;      // auch nach einem Wechsel der Sprache noch ungespeichert
                 Lang.Set(draft.Language);
             }
@@ -16570,10 +17637,12 @@ class DimmerContext : ApplicationContext
             if (settingsForm != null) settingsForm.S.BlackKnown = true;
         }
         var key = settingsForm != null ? settingsForm.S.Keys[6] : settings.Keys[6];
-        if (scene != null) RunAgents(scene, others);
+        if (scene != null) RunAgents(scene, others, false);
+        desk.Hidden = true;
         black = new BlackScreen(key, explain, scene == null && mode != "overlay", scene, others, auto, pass, () =>
         {
             black = null;
+            desk.Hidden = false;
             RunAgents();
             var next = afterBlack;
             afterBlack = null;
@@ -16583,11 +17652,11 @@ class DimmerContext : ApplicationContext
     }
 
     // Rückfragen von Claude Code nimmt ScreenMoon nur an, wenn ein KI-Feld sie auch zeigt
-    void RunAgents(Scene scene, Scene others)
+    void RunAgents(Scene scene, Scene others, bool onDesk)
     {
-        Agents.Run((scene != null && scene.Items.Exists(i => i.Agents)) || (others != null && others.Items.Exists(i => i.Agents)));
+        Agents.Run((onDesk && settings.DeskOn && new List<Scene>(settings.DeskScenes.Values).Exists(d => d.Items.Exists(i => i.Agents))) || (scene != null && scene.Items.Exists(i => i.Agents)) || (others != null && others.Items.Exists(i => i.Agents)));
     }
-    void RunAgents() { RunAgents(settings.Scene, settings.ForOthers()); }
+    void RunAgents() { RunAgents(settings.Scene, settings.ForOthers(), true); }
 
     void EndBlack() { if (black != null) black.Close(); }
 
@@ -16776,6 +17845,16 @@ class DimmerContext : ApplicationContext
         popup.Display("FARBEN", settings.ColorsOn ? "AN" : "AUS");
     }
 
+    // Tastenkürzel: Elemente auf dem Desktop ein- und ausblenden
+    void ToggleDesk()
+    {
+        settings.DeskOn = !settings.DeskOn;
+        settings.Save();
+        desk.Show(settings);
+        RunAgents();
+        popup.Display("DESKTOP", settings.DeskOn ? "AN" : "AUS");
+    }
+
     // Tastenkürzel heller / dunkler: verstellt den Zustand, der gerade zu sehen ist
     void Nudge(int direction)
     {
@@ -16878,6 +17957,7 @@ class DimmerContext : ApplicationContext
         updateTimer.Stop();
         if (keepForm != null) keepForm.Answer(false);
         resolution.Restore();
+        desk.Dispose();
         RestoreNormal();
         hotkey.UnregisterAll();
         tray.Visible = false;
