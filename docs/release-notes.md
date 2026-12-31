@@ -1,19 +1,15 @@
-# ScreenMoon 1.5.0
+# ScreenMoon 1.6.0
 
 ## What's new
 
-The screensaver has four new elements. Add them in the **Screensaver** tab, in the design window with **+ ELEMENT**.
-
-- **Music:** title, artist, cover and progress of what is playing, with previous, pause and next buttons.
-- **Lyrics** in time with the music, from your own folder with .lrc files or, only if you switch it on, from LRCLIB.
-- **Notifications:** the latest Windows notifications, with their text or only the name of the app.
-- **AI:** read questions and answers from Claude Code and reply right there. Open Claude projects, ChatGPT and Gemini as a small pop-up.
-
-Also new: **all Windows fonts** for clocks, dates and texts. With the DIGITAL font, a date made of numbers looks like the clock.
-
-With a screensaver password, notifications and AI stay hidden until you enter it, unless you choose to show them.
+- **Elements on the desktop:** keep the clock, weather, lyrics, music and every other screensaver element on your desktop, with its own layout for each monitor. Clicks go through to whatever is behind. Hold Ctrl + Shift to use the buttons. AltGr + F12 shows or hides everything.
+- The elements can stay in front of or behind your windows, fade while the mouse is over them, hide in full screen and stay out of screenshots.
+- **Lyrics, much more to choose from:** karaoke, gradients, colors from the album cover, outline, shadow and glow, new transitions and seven ready-made styles.
+- **Wrong lyrics?** Pick other ones or shift them. ScreenMoon remembers it for that song.
+- **New settings window:** the tabs are now in a list on the left, in four groups.
+- **Arrow keys** work in all windows: move with the arrows, open with Enter, go back with Esc.
+- **Saving** keeps the settings open. Ctrl + S saves too.
 
 ## Fixed
 
-- After an import, the reminder to save now stands next to the SAVE button and stays until you save or cancel.
-- Volume and media keys no longer end the screensaver.
+- Signing out of the AI pop-up now always deletes its browser profile.
