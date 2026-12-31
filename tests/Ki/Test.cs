@@ -86,8 +86,9 @@ static class KiTest
             if (only == "songtext") { SongLogic(); SongPictures(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
             if (only == "desktop") { DeskTexts(); DeskLogic(); DeskReal(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
             if (only == "desktop-fenster") { DeskTexts(); DeskLogic(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
+            if (only == "tasten") { Keyboard(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
             if (only == "ziehen") { Drag(); Console.WriteLine(bad == 0 ? "ALLES OK" : bad + " FEHLER"); return bad; }
-            Texts(); Reading(); SongLogic(); SongPictures(); SongWindows(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Chatting(); Editor(); Drag(); DeskTexts(); DeskLogic(); DeskReal();
+            Texts(); Reading(); SongLogic(); SongPictures(); SongWindows(); Files(); Hooks(); Messages(); Windows_(); FullScreen(); Chatting(); Editor(); Drag(); Keyboard(); DeskTexts(); DeskLogic(); DeskReal();
         }
         catch (Exception e) { bad++; Console.WriteLine("FAIL " + e); }
         foreach (var p in Process.GetProcessesByName("claude")) try { p.Kill(); } catch (Exception) { }
@@ -1020,6 +1021,70 @@ static class KiTest
             }
         }
         Application.ThreadException -= caught;
+    }
+
+    // ---------- Einstellungen nur mit der Tastatur
+    static void Keyboard()
+    {
+        Theme.Motion = 0;
+        var made = new List<Settings>();
+        var f = new SettingsForm(new Settings { IdleMinutes = 0 }, null) { Quiet = true, TopMost = true };
+        f.Store = s => { made.Add(s); return true; };
+        f.Show(); f.Activate(); Wait(1.5);
+        var nav = Field<TermNav>(f, "tabs");
+        var pages = Field<List<Panel>>(f, "pages");
+        var foot = Field<Label>(f, "footer");
+        Action<string> type = all => { foreach (var k in all.Split(new[] { '}' }, StringSplitOptions.RemoveEmptyEntries)) { SendKeys.SendWait(k + "}"); Wait(0.12); } };
+        Func<TermControl> at = () => f.ActiveControl as TermControl;
+        Check(nav.Focused, "Tasten: beginnt links in der Leiste");
+        Shot("tasten-1-leiste");
+        type("{DOWN}"); Check(nav.Selected == 1, "Tasten: runter wechselt den Reiter");
+        type("{UP}"); Check(nav.Selected == 0 && nav.Focused, "Tasten: hoch wechselt zurück");
+        Wait(0.6);
+        type("{RIGHT}"); Check(at() == Field<TermValue>(f, "method") && foot.Text.Contains("BEWEGEN"), "Tasten: rechts geht zum obersten Feld");
+        Shot("tasten-2-feld");
+        type("{DOWN}{DOWN}"); var level = Field<TermValue>(f, "normalLevel");
+        Check(at() == level, "Tasten: runter geht Feld für Feld (" + (f.ActiveControl == null ? "" : f.ActiveControl.Text) + ")");
+        int was = level.Value;
+        type("{ENTER}"); Check(level.Opened, "Tasten: Enter öffnet"); Shot("tasten-3-offen");
+        type("{LEFT}{LEFT}{DOWN}"); Check(level.Value == was - 3 && at() == level, "Tasten: offen ändern die Pfeile den Wert");
+        type("{ESC}"); Check(!level.Opened && level.Value == was - 3 && at() == level, "Tasten: Esc schließt das Feld, der Wert bleibt");
+        type("{ESC}"); Check(nav.Focused && f.Visible, "Tasten: Esc geht zurück in die Leiste");
+        type("{ENTER}"); Check(!nav.Focused, "Tasten: Enter geht auch hinein");
+        type("{LEFT}"); Check(nav.Focused, "Tasten: links geht zurück in die Leiste");
+
+        // Speichern
+        type("{RIGHT}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}");
+        for (int i = 0; i < 3 && (at() == null || at().Text != "SPEICHERN"); i++) type("{RIGHT}");
+        Check(at() != null && at().Text == "SPEICHERN", "Tasten: SPEICHERN ist erreichbar");
+        type("{ENTER}");
+        Check(made.Count == 1 && made[0].NormalLevel == was - 3, "Speichern übergibt die Werte");
+        Check(f.Visible && f.DialogResult == DialogResult.None, "Speichern lässt das Fenster offen");
+        Check(foot.Text == "GESPEICHERT.", "Speichern zeigt die Meldung"); Shot("tasten-4-gespeichert");
+        Check(f.AskUnsaved() == DialogResult.No, "nach dem Speichern fragt es beim Schließen nicht");
+        Until(() => foot.Text != "GESPEICHERT.", 6); Check(foot.Text.Contains("ENTER"), "die Meldung verschwindet wieder");
+        type("{ESC}"); Check(nav.Focused, "Tasten: Esc von SPEICHERN in die Leiste");
+        type("{ESC}"); Check(f.DialogResult == DialogResult.Cancel, "Tasten: Esc in der Leiste schließt");
+        f.DialogResult = DialogResult.None;
+
+        // jedes Feld jedes Reiters mit den Pfeiltasten erreichbar
+        var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+        var go = typeof(TermForm).GetMethod("Go", flags); var targets = typeof(TermForm).GetMethod("Targets", flags); var enter = typeof(SettingsForm).GetMethod("EnterPage", flags);
+        for (int n = 0; n < pages.Count; n++)
+        {
+            nav.Selected = n; Wait(0.6); enter.Invoke(f, null);
+            var seen = new List<Control> { f.ActiveControl };
+            for (int i = 0; i < seen.Count; i++)
+                foreach (var k in new[] { Keys.Up, Keys.Down, Keys.Left, Keys.Right })
+                {
+                    f.ActiveControl = seen[i];
+                    go.Invoke(f, new object[] { k });
+                    if (!seen.Contains(f.ActiveControl)) seen.Add(f.ActiveControl);
+                }
+            var lost = ((List<Control>)targets.Invoke(f, new object[] { f })).FindAll(c => !seen.Contains(c)).ConvertAll(c => c.GetType().Name + " " + c.Text + " " + c.Bounds);
+            Check(lost.Count == 0, "Reiter " + n + ": alle " + seen.Count + " Felder mit Pfeiltasten erreichbar " + string.Join(" / ", lost.ToArray()));
+        }
+        f.Close(); f.Dispose();
     }
 
     // ---------- Elemente auf dem Desktop

@@ -2560,12 +2560,36 @@ SYSTÈME
 SISTEMA
 SİSTEM
 SYSTEM
-PFEILTASTEN = BEWEGEN   ENTER = WÄHLEN   ESC = ABBRECHEN
-ARROW KEYS = MOVE   ENTER = SELECT   ESC = CANCEL
-FLÈCHES = BOUGER   ENTRÉE = CHOISIR   ÉCHAP = ANNULER
-FLECHAS = MOVER   ENTER = ELEGIR   ESC = CANCELAR
-OK TUŞLARI = GEZİN   ENTER = SEÇ   ESC = İPTAL
-STRZAŁKI = RUCH   ENTER = WYBÓR   ESC = ANULUJ
+↑↓ = WECHSELN   → = HINEIN   ESC = SCHLIESSEN
+↑↓ = SWITCH   → = GO IN   ESC = CLOSE
+↑↓ = CHANGER   → = ENTRER   ÉCHAP = FERMER
+↑↓ = CAMBIAR   → = ENTRAR   ESC = CERRAR
+↑↓ = DEĞİŞTİR   → = İÇERİ GİR   ESC = KAPAT
+↑↓ = ZMIEŃ   → = WEJDŹ   ESC = ZAMKNIJ
+↑↓←→ = BEWEGEN   ENTER = ÖFFNEN   ESC = ZURÜCK
+↑↓←→ = MOVE   ENTER = OPEN   ESC = BACK
+↑↓←→ = BOUGER   ENTRÉE = OUVRIR   ÉCHAP = RETOUR
+↑↓←→ = MOVER   ENTER = ABRIR   ESC = VOLVER
+↑↓←→ = GEZİN   ENTER = AÇ   ESC = GERİ
+↑↓←→ = RUCH   ENTER = OTWÓRZ   ESC = WSTECZ
+←→ = ÄNDERN   ENTER / ESC = FERTIG
+←→ = CHANGE   ENTER / ESC = DONE
+←→ = MODIFIER   ENTRÉE / ÉCHAP = TERMINÉ
+←→ = CAMBIAR   ENTER / ESC = LISTO
+←→ = DEĞİŞTİR   ENTER / ESC = TAMAM
+←→ = ZMIEŃ   ENTER / ESC = GOTOWE
+GESPEICHERT.
+SAVED.
+ENREGISTRÉ.
+GUARDADO.
+KAYDEDİLDİ.
+ZAPISANO.
+SPEICHERN HAT NICHT GEKLAPPT.
+SAVING DID NOT WORK.
+L'ENREGISTREMENT A ÉCHOUÉ.
+NO SE PUDO GUARDAR.
+KAYDEDİLEMEDİ.
+NIE UDAŁO SIĘ ZAPISAĆ.
 SCREENMOON LÄUFT
 SCREENMOON IS RUNNING
 SCREENMOON EST ACTIF
@@ -5913,9 +5937,9 @@ class Settings
 
     static void ReadLyrics(string val) { if (val.Length > 1 && val[1] == '|') LyricsData.Use(val[0] == '1', val.Substring(2)); }
 
-    public void Save()
+    public bool Save()
     {
-        try { File.WriteAllText(FilePath, Text(), new UTF8Encoding(true)); } catch { }
+        try { File.WriteAllText(FilePath, Text(), new UTF8Encoding(true)); return true; } catch { return false; }
     }
 
     internal string Text()
@@ -8252,6 +8276,25 @@ static class Theme
 class TermControl : Control
 {
     protected bool Hover;
+    bool opened;
+    // Mit Enter geöffnet: die Pfeiltasten ändern dann den Wert, statt weiterzuwandern
+    public bool Opened
+    {
+        get { return opened; }
+        set
+        {
+            if (value == opened) return;
+            opened = value;
+            Invalidate();
+            TellKeys();
+        }
+    }
+    void TellKeys()
+    {
+        var f = FindForm() as TermForm;
+        if (f != null) f.KeysChanged();
+    }
+    protected static bool Arrow(Keys k) { return k == Keys.Left || k == Keys.Right || k == Keys.Up || k == Keys.Down; }
     public TermControl(int x, int y, int w, int h)
     {
         SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
@@ -8265,8 +8308,8 @@ class TermControl : Control
     }
     protected override void OnMouseEnter(EventArgs e) { Hover = true; Invalidate(); base.OnMouseEnter(e); }
     protected override void OnMouseLeave(EventArgs e) { Hover = false; Invalidate(); base.OnMouseLeave(e); }
-    protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); }
-    protected override void OnLostFocus(EventArgs e) { Invalidate(); base.OnLostFocus(e); }
+    protected override void OnGotFocus(EventArgs e) { Invalidate(); base.OnGotFocus(e); TellKeys(); }
+    protected override void OnLostFocus(EventArgs e) { Opened = false; Invalidate(); base.OnLostFocus(e); }
     protected override void OnTextChanged(EventArgs e) { Invalidate(); base.OnTextChanged(e); }
     protected override void OnMouseDown(MouseEventArgs e) { Focus(); base.OnMouseDown(e); }
 }
@@ -8415,16 +8458,15 @@ class TermValue : TermControl
 
         string t = items != null ? items[value] : Format(value);
         bool active = Focused || Hover;
-        if (Focused)
-            using (var b = new SolidBrush(Theme.Fg))
-            {
-                int w = Theme.Measure(g, t, Font) + Theme.Px(12), h = Theme.Px(18);
-                g.FillRectangle(b, v.X + (v.Width - w) / 2, (RowH - h) / 2, w, h);
-            }
-        Theme.Write(g, t, Font, v, Focused ? Theme.Bg : Theme.Fg, TextFormatFlags.HorizontalCenter);
-        var arrow = active ? Theme.Fg : Theme.Muted;
-        Theme.Write(g, "<", Font, v, arrow, TextFormatFlags.Left);
-        Theme.Write(g, ">", Font, v, arrow, TextFormatFlags.Right);
+        // ausgewählt: Rahmen, geöffnet: gefüllt
+        var box = new Rectangle(v.X, Math.Max(0, (RowH - Theme.Px(22)) / 2), v.Width, Math.Min(RowH, Theme.Px(22)));
+        if (Opened) using (var b = new SolidBrush(Theme.Fg)) g.FillRectangle(b, box);
+        else if (Focused) using (var p = new Pen(Theme.Fg)) g.DrawRectangle(p, box.X, box.Y, box.Width - 1, box.Height - 1);
+        Theme.Write(g, t, Font, v, Opened ? Theme.Bg : Theme.Fg, TextFormatFlags.HorizontalCenter);
+        var arrow = Opened ? Theme.Bg : active ? Theme.Fg : Theme.Muted;
+        int inset = Theme.Px(4);
+        Theme.Write(g, "<", Font, new Rectangle(v.X + inset, 0, v.Width, RowH), arrow, TextFormatFlags.Left);
+        Theme.Write(g, ">", Font, new Rectangle(v.X, 0, v.Width - inset, RowH), arrow, TextFormatFlags.Right);
         if (!Enabled) using (var shade = new SolidBrush(Color.FromArgb(170, Theme.Bg))) g.FillRectangle(shade, ClientRectangle);     // gesperrt: grau
 
         if (items != null) return;
@@ -8448,13 +8490,19 @@ class TermValue : TermControl
     protected override void OnMouseUp(MouseEventArgs e) { dragging = false; repeat.Stop(); base.OnMouseUp(e); }
     protected override void OnLostFocus(EventArgs e) { dragging = false; repeat.Stop(); base.OnLostFocus(e); }
 
-    protected override bool IsInputKey(Keys k) { return k == Keys.Left || k == Keys.Right || k == Keys.Enter || base.IsInputKey(k); }
+    protected override bool IsInputKey(Keys k) { return (Opened && Arrow(k)) || k == Keys.Enter || base.IsInputKey(k); }
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
-        int big = items != null ? 1 : 10;
+        // Enter öffnet und schließt; AN / AUS schaltet es gleich um
+        if (e.KeyCode == Keys.Enter && (items == null || items.Length != 2)) Opened = !Opened;
+        else if (items != null && (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space)) Step(1);
+        if (!Opened) return;
+        int big = items != null ? 1 : 10, up = items != null ? -1 : 1;      // Listen laufen nach unten weiter, Zahlen nach oben
         if (e.KeyCode == Keys.Left) Step(-1);
-        else if (e.KeyCode == Keys.Right || (items != null && (e.KeyCode == Keys.Space || e.KeyCode == Keys.Enter))) Step(1);
+        else if (e.KeyCode == Keys.Right) Step(1);
+        else if (e.KeyCode == Keys.Up) Step(up);
+        else if (e.KeyCode == Keys.Down) Step(-up);
         else if (e.KeyCode == Keys.PageDown) Step(-big);
         else if (e.KeyCode == Keys.PageUp) Step(big);
     }
@@ -8617,12 +8665,14 @@ class TermNav : TermControl
         int i = RowAt(e.Location);
         if (e.Button == MouseButtons.Left && i >= 0 && i != selected) Selected = i;
     }
-    protected override bool IsInputKey(Keys k) { return k == Keys.Up || k == Keys.Down || base.IsInputKey(k); }
+    public event EventHandler Entered;          // Pfeil rechts oder Enter: hinein in den Reiter
+    protected override bool IsInputKey(Keys k) { return Arrow(k) || k == Keys.Enter || base.IsInputKey(k); }
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
         if (e.KeyCode == Keys.Up) Selected = selected - 1;
         else if (e.KeyCode == Keys.Down) Selected = selected + 1;
+        else if ((e.KeyCode == Keys.Right || e.KeyCode == Keys.Enter) && Entered != null) Entered(this, EventArgs.Empty);
     }
 }
 
@@ -8723,7 +8773,7 @@ class TermList : TermControl
     {
         base.OnKeyDown(e);
         if (e.KeyCode == Keys.Space) ToggleItem(selected);
-        else if (e.KeyCode == Keys.Enter && EditRequested != null) EditRequested(this, EventArgs.Empty);
+        else if (e.KeyCode == Keys.Enter) { if (EditRequested != null) EditRequested(this, EventArgs.Empty); else ToggleItem(selected); }
         else if (e.KeyCode == Keys.Delete && DeleteRequested != null) DeleteRequested(this, EventArgs.Empty);
     }
     protected override void OnGotFocus(EventArgs e)
@@ -8757,7 +8807,7 @@ class TermField : Panel
         Box.BackColor = Theme.Bg;
         Box.ForeColor = Theme.Fg;
         Box.Text = text;
-        Box.Enter += (s, e) => Invalidate();
+        Box.Enter += (s, e) => { Invalidate(); var f = FindForm() as TermForm; if (f != null) f.KeysChanged(); };
         Box.Leave += (s, e) => Invalidate();
         Controls.Add(Box);
         Place();
@@ -9615,20 +9665,93 @@ class TermForm : Form
         get { var cp = base.CreateParams; cp.ClassStyle |= 0x20000; return cp; }   // Schatten
     }
 
-    // Pfeil hoch/runter wandert durch die Felder
+    // ---------- Tasten: Pfeile gehen zum nächsten Feld in dieser Richtung, Enter öffnet es, Esc schließt es oder geht eine Ebene zurück
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
-        if (keyData == Keys.Up || keyData == Keys.Down)
+        var c = ActiveControl as TermControl;
+        if (c != null && c.Opened)
         {
-            int d = keyData == Keys.Down ? 1 : -1;
-            var l = ActiveControl as TermList;
-            if (l != null && l.MoveBy(d)) return true;
-            var t = ActiveControl as TermText;
-            if (t != null) { t.ScrollBy(d); return true; }
-            SelectNextControl(ActiveControl, d > 0, true, true, true);
-            return true;
+            if (keyData == Keys.Escape) { c.Opened = false; return true; }
+            return base.ProcessCmdKey(ref msg, keyData);
         }
+        if (keyData == Keys.Escape && GoBack()) return true;
+        if ((keyData == Keys.Up || keyData == Keys.Down || keyData == Keys.Left || keyData == Keys.Right) && Walk(keyData)) return true;
         return base.ProcessCmdKey(ref msg, keyData);
+    }
+
+    // eine Ebene zurück, false = hier ist die oberste
+    protected virtual bool GoBack() { return false; }
+    // anderes Feld gewählt, geöffnet oder geschlossen
+    public virtual void KeysChanged() { }
+
+    bool Walk(Keys key)
+    {
+        bool across = key == Keys.Left || key == Keys.Right;
+        int d = key == Keys.Down || key == Keys.Right ? 1 : -1;
+        var at = ActiveControl;
+        if (at is TermNav || (across && at is TermTabs)) return false;
+        var list = at as TermList;
+        if (list != null && !across && list.MoveBy(d)) return true;
+        var text = at as TermText;
+        if (text != null && !across && text.ScrollBy(d)) return true;
+        var box = at as TextBox;
+        if (box != null && across)
+        {
+            // erst durch den Text, am Rand weiter zum nächsten Feld
+            bool all = box.SelectionLength > 0 && box.SelectionLength == box.TextLength;
+            if (!all && (box.SelectionLength > 0 || box.SelectionStart != (d < 0 ? 0 : box.TextLength))) return false;
+            return Go(key) || (key == Keys.Left && GoBack());
+        }
+        if (!Go(key) && key == Keys.Left) GoBack();
+        return true;
+    }
+
+    // Felder, die sich mit den Pfeiltasten erreichen lassen
+    protected List<Control> Targets(Control within)
+    {
+        var found = new List<Control>();
+        foreach (Control c in within.Controls)
+        {
+            if (!c.Visible || !c.Enabled) continue;
+            bool field = c is TextBox || c is EditStage || (c is TermControl && !(c is TermNav || c is TermLogo || c is TermWave || c is TermIntro));
+            if (field) { if (c.TabStop) found.Add(c); }
+            else found.AddRange(Targets(c));
+        }
+        return found;
+    }
+
+    protected Rectangle Area(Control c)
+    {
+        if (c is TextBox && c.Parent is TermField) c = c.Parent;
+        return RectangleToClient(c.RectangleToScreen(new Rectangle(Point.Empty, c.Size)));
+    }
+
+    protected bool Go(Keys key)
+    {
+        if (ActiveControl == null) return false;
+        bool across = key == Keys.Left || key == Keys.Right;
+        var a = Area(ActiveControl);
+        Control best = null;
+        int bestScore = int.MaxValue, bestAside = 0;
+        foreach (var c in Targets(this))
+        {
+            if (c == ActiveControl) continue;
+            var b = Area(c);
+            int way = key == Keys.Down ? b.Top - a.Bottom : key == Keys.Up ? a.Top - b.Bottom : key == Keys.Right ? b.Left - a.Right : a.Left - b.Right;
+            int gap = across ? Math.Max(b.Top - a.Bottom, a.Top - b.Bottom) : Math.Max(b.Left - a.Right, a.Left - b.Right);
+            int aside = across ? Math.Abs(b.Top - a.Top) : Math.Abs(b.Left - a.Left);
+            if (way < -Math.Min(across ? a.Width : a.Height, across ? b.Width : b.Height) / 2) continue;
+            if (across && gap >= 0) continue;       // seitlich nur in derselben Zeile
+            int score = way + (gap < 0 ? 0 : 100000 + 3 * gap);       // was direkt darunter oder darüber liegt, geht vor
+            // fast gleich weit weg: das, was besser in der Flucht steht
+            if (best != null && Math.Abs(score - bestScore) <= Theme.Px(8) ? aside >= bestAside : score >= bestScore) continue;
+            best = c;
+            bestScore = score;
+            bestAside = aside;
+        }
+        if (best == null) return false;
+        best.Select();
+        return true;
     }
 }
 
@@ -10117,7 +10240,14 @@ class TermText : TermControl
     int Rows { get { return Math.Max(1, (Height - 2 * Theme.Px(10)) / RowH); } }
     int MaxTop { get { return Math.Max(0, lines.Count - Rows); } }
 
-    public void ScrollBy(int d) { top = Math.Max(0, Math.Min(MaxTop, top + d)); Invalidate(); }
+    // false = am Rand
+    public bool ScrollBy(int d)
+    {
+        int old = top;
+        top = Math.Max(0, Math.Min(MaxTop, top + d));
+        Invalidate();
+        return top != old;
+    }
 
     void Wrap(int cols)
     {
@@ -13409,6 +13539,7 @@ class TermColors : TermControl
     };
     static readonly int[] own = new int[16];        // eigene Farben im Windows-Fenster, bis ScreenMoon beendet wird
     readonly bool none;
+    bool atOwn;         // mit den Pfeiltasten auf dem letzten Feld (eigene Farbe)
     Color value;
     public event EventHandler ValueChanged;
 
@@ -13449,12 +13580,17 @@ class TermColors : TermControl
         g.Clear(Theme.Bg);
         string name = value.A == 0 ? Lang.T("KEINE") : "#" + Scene.Hex(value);
         int w = Theme.Measure(g, name, Font) + Theme.Px(6);
+        if (Focused) w += Theme.Px(8);
         Theme.Leader(g, Text, new Rectangle(0, 0, Width - w, Theme.Px(20)));
-        Theme.Write(g, name, Font, new Rectangle(0, 0, Width, Theme.Px(20)), Theme.Fg, TextFormatFlags.Right);
+        // ausgewählt: Rahmen, geöffnet: gefüllt
+        var box = new Rectangle(Width - w + Theme.Px(4), 0, w - Theme.Px(4), Theme.Px(20));
+        if (Opened) using (var b = new SolidBrush(Theme.Fg)) g.FillRectangle(b, box);
+        else if (Focused) using (var p = new Pen(Theme.Fg)) g.DrawRectangle(p, box.X, box.Y, box.Width - 1, box.Height - 1);
+        Theme.Write(g, name, Font, new Rectangle(0, 0, Width - (Focused ? Theme.Px(4) : 0), Theme.Px(20)), Opened ? Theme.Bg : Theme.Fg, TextFormatFlags.Right);
         for (int i = 0; i < Count; i++)
         {
             var r = Field(i);
-            bool last = i == Count - 1, on = i == Index;
+            bool last = i == Count - 1, on = i == (Opened && atOwn ? Count - 1 : Index);
             var c = last ? on ? value : Theme.Bg : ColorOf(i);
             using (var b = new SolidBrush(c.A == 0 ? Theme.Bg : c)) g.FillRectangle(b, r);
             using (var p = new Pen(on ? Theme.Fg : Theme.Dots)) g.DrawRectangle(p, r.X, r.Y, r.Width - 1, r.Height - 1);
@@ -13485,14 +13621,20 @@ class TermColors : TermControl
         if (e.Button != MouseButtons.Left) return;
         for (int i = 0; i < Count; i++) if (Field(i).Contains(e.Location)) { Take(i); return; }
     }
-    protected override bool IsInputKey(Keys k) { return k == Keys.Left || k == Keys.Right || k == Keys.Enter || base.IsInputKey(k); }
+    protected override bool IsInputKey(Keys k) { return (Opened && Arrow(k)) || k == Keys.Enter || base.IsInputKey(k); }
+    // Enter öffnet, Pfeil links/rechts wählt; Enter auf dem letzten Feld fragt nach einer eigenen Farbe
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
-        int i = Index;
-        if (e.KeyCode == Keys.Left) Value = ColorOf(Math.Max(0, i - 1));
-        else if (e.KeyCode == Keys.Right && i < Count - 2) Value = ColorOf(i + 1);
-        else if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space) Choose();
+        int last = Count - 1, i = Opened && atOwn ? last : Index;
+        if (e.KeyCode == Keys.Space) Choose();
+        else if (e.KeyCode == Keys.Enter && Opened && i == last) Choose();
+        else if (e.KeyCode == Keys.Enter) { atOwn = Index == last; Opened = !Opened; }
+        if (!Opened || !Arrow(e.KeyCode)) return;
+        i = Math.Max(0, Math.Min(last, i + (e.KeyCode == Keys.Left || e.KeyCode == Keys.Up ? -1 : 1)));
+        atOwn = i == last;
+        if (i < last) Value = ColorOf(i);
+        Invalidate();
     }
 }
 
@@ -15070,12 +15212,14 @@ class SceneForm : TermForm
         if (keyData == (Keys.Control | Keys.Z)) { Undo(); return true; }
         if (stage.Focused)
         {
-            if (stage.HandleKey(keyData)) return true;
+            if (stage.HandleKey(keyData) || (keyData == Keys.Enter && Go(Keys.Right))) return true;
             if (keyData == Keys.Delete) { Delete(); return true; }
             if (keyData == (Keys.Control | Keys.D)) { Duplicate(); return true; }
         }
         return base.ProcessCmdKey(ref msg, keyData);
     }
+
+    protected override bool GoBack() { return !stage.Focused && stage.Focus(); }
 
     // Arbeit nicht aus Versehen wegwerfen
     protected override void OnFormClosing(FormClosingEventArgs e)
@@ -15190,6 +15334,7 @@ class SettingsForm : TermForm
             new[] { "PROGRAMM", "SYSTEM", "ÜBER" },
         }, 12, 222, NavW - 24, H - 222 - 12);
         tabs.SelectedChanged += (s, e) => ShowPage();
+        tabs.Entered += (s, e) => EnterPage();
         Controls.Add(tabs);
 
         BuildBrightness(NewPage());
@@ -15205,13 +15350,13 @@ class SettingsForm : TermForm
         Collect();                  // gerundete Werte zählen nicht als Änderung
         Before = S.Clone();
 
-        footer = Theme.MakeLabel("PFEILTASTEN = BEWEGEN   ENTER = WÄHLEN   ESC = ABBRECHEN", Theme.Muted, PageX, H - 39);
+        footer = Theme.MakeLabel(NavKeys, Theme.Muted, PageX, H - 39);
         Controls.Add(footer);
-        var cancel = new TermButton("ABBRECHEN", W - 260, H - 44, 114, 28);
+        cancel = new TermButton("ABBRECHEN", W - 260, H - 44, 114, 28);
         cancel.DialogResult = DialogResult.Cancel;
         var save = new TermButton("SPEICHERN", W - 138, H - 44, 114, 28);
         save.Primary = true;
-        save.Click += (s, e) => { Collect(); DialogResult = DialogResult.OK; };
+        save.Click += (s, e) => SaveNow();
         Controls.Add(cancel);
         Controls.Add(save);
         CancelButton = cancel;
@@ -15219,9 +15364,72 @@ class SettingsForm : TermForm
         Finish();
         FitScreen();
 
+        noticeTimer.Tick += (s, e) => Notice(null, 0);
+        FormClosed += (s, e) => noticeTimer.Dispose();
         Action changed = () => { try { BeginInvoke((MethodInvoker)ShowPeople); } catch (InvalidOperationException) { } };
         Credits.Changed += changed;
         FormClosed += (s, e) => Credits.Changed -= changed;
+    }
+
+    // ---------- Speichern lässt das Fenster offen
+    public Func<Settings, bool> Store;          // speichert und wendet an, false = ging nicht
+    TermButton cancel;
+    readonly System.Windows.Forms.Timer noticeTimer = new System.Windows.Forms.Timer();
+    bool noticed;               // unten steht gerade eine Meldung statt der Tasten
+
+    void SaveNow()
+    {
+        StopCapture();
+        Collect();
+        if (Store == null) { DialogResult = DialogResult.OK; return; }
+        if (!Store(S.Clone())) { Notice("SPEICHERN HAT NICHT GEKLAPPT.", 0); return; }
+        Before = S.Clone();
+        string over = Lang.T("ÜBERNOMMEN. JETZT NOCH SPEICHERN.");
+        if (sceneHint.Text == over) sceneHint.Text = Lang.T(BlackHint);
+        if (deskHint.Text == over) deskHint.Text = Lang.T(DeskHint);
+        if (modeHint.Text == Lang.T("PRESET ÜBERNOMMEN. JETZT NOCH SPEICHERN.")) modeHint.Text = Lang.T(ModeHint);
+        cancel.Text = Lang.T("SCHLIESSEN");
+        Notice("GESPEICHERT.", 4000);
+    }
+
+    // Direkt neben den Knöpfen und in jedem Reiter zu sehen. 0 = bleibt stehen, null = wieder die Tasten zeigen
+    void Notice(string text, int time)
+    {
+        noticeTimer.Stop();
+        noticed = text != null;
+        footer.ForeColor = noticed ? Theme.Green : Theme.Muted;
+        if (!noticed) { footer.Left = Theme.Px(PageX); KeysChanged(); return; }
+        footer.Text = Lang.T(text);
+        footer.Left = cancel.Left - footer.Width - Theme.Px(12);
+        if (time > 0) { noticeTimer.Interval = time; noticeTimer.Start(); }
+    }
+
+    // ---------- Tasten: links die Reiter, Pfeil rechts oder Enter geht hinein, Esc wieder zurück
+    const string NavKeys = "↑↓ = WECHSELN   → = HINEIN   ESC = SCHLIESSEN";
+    const string PageKeys = "↑↓←→ = BEWEGEN   ENTER = ÖFFNEN   ESC = ZURÜCK";
+    const string OpenKeys = "←→ = ÄNDERN   ENTER / ESC = FERTIG";
+
+    public override void KeysChanged()
+    {
+        if (footer == null || noticed) return;
+        var c = ActiveControl as TermControl;
+        footer.Text = Lang.T(c is TermNav || c == null && !(ActiveControl is TextBox) ? NavKeys : c != null && c.Opened ? OpenKeys : PageKeys);
+    }
+
+
+    protected override bool GoBack() { return !tabs.Focused && tabs.Focus(); }
+
+    // oberstes Feld im Reiter
+    void EnterPage()
+    {
+        Control first = null;
+        foreach (var c in Targets(pages[shown]))
+        {
+            if (first == null) { first = c; continue; }
+            Rectangle a = Area(c), b = Area(first);
+            if (a.Top < b.Top - Theme.Px(8) || (a.Top < b.Top + Theme.Px(8) && a.Left < b.Left)) first = c;
+        }
+        if (first != null) first.Select();
     }
 
     const int ResolutionPage = 2, SystemPage = 7, AboutPage = 8;
@@ -16083,6 +16291,7 @@ class SettingsForm : TermForm
 
         p.Controls.Add(new TermLeader("NAME DES SYMBOLS", 0, 225, 460, 25));
         nameField = new TermField(S.TrayName, 466, 225, 246, 25);
+        nameField.Box.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Go(Keys.Down); } };
         p.Controls.Add(nameField);
 
         IconRow(p, "SYMBOL NORMAL", 252, true);
@@ -16112,13 +16321,8 @@ class SettingsForm : TermForm
         return true;
     }
     public bool Imported;
-    // Direkt neben den Knöpfen und in jedem Reiter zu sehen, bis gespeichert oder abgebrochen wird
-    public void ShowImported()
-    {
-        footer.Text = Lang.T("IMPORTIERT. JETZT NOCH SPEICHERN.");
-        footer.ForeColor = Theme.Green;
-        footer.Left = ((Control)CancelButton).Left - footer.Width - Theme.Px(12);
-    }
+    // bis gespeichert oder abgebrochen wird
+    public void ShowImported() { Notice("IMPORTIERT. JETZT NOCH SPEICHERN.", 0); }
 
     const string PauseHint = "IN DER PAUSE DIMMT SCREENMOON NICHT VON SELBST.";
     const string LengthHint = "EIGENE DAUER, Z. B. 3:00. ENTER STARTET DIE PAUSE NEU MIT DIESER DAUER.";
@@ -16208,6 +16412,7 @@ class SettingsForm : TermForm
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
+        if (keyData == (Keys.Control | Keys.S) && capturing < 0) { SaveNow(); return true; }
         if (capturing < 0) return base.ProcessCmdKey(ref msg, keyData);
 
         var k = keyData & Keys.KeyCode;
@@ -17222,7 +17427,10 @@ class DimmerContext : ApplicationContext
     }
 
     // ---------- Einstellungen anwenden
-    void ApplySettings()
+    void ApplySettings() { ApplySettings(true); }
+
+    // keys = Tastenkürzel anmelden. Solange die Einstellungen offen sind, bleiben sie frei, damit man dort jede Kombination drücken kann.
+    void ApplySettings(bool keys)
     {
         // auto = echte Helligkeit, wo es geht, sonst abdunkeln | brightness = nur Helligkeit | overlay = nur abdunkeln
         string newMode = settings.Mode == "brightness" || settings.Mode == "overlay" ? settings.Mode : "auto";
@@ -17244,7 +17452,7 @@ class DimmerContext : ApplicationContext
         lastHwnd = IntPtr.Zero;
 
         var taken = new List<string>();
-        for (int i = 0; i < settings.Keys.Length; i++)
+        for (int i = 0; keys && i < settings.Keys.Length; i++)
             if (!hotkey.Register(i, (i == 3 && settings.Modes.Count == 0) || (i == 4 && !settings.HasColors) || (i == 7 && !settings.HasDesk) ? new Hotkey(0, 0) : settings.Keys[i])) taken.Add(HotkeyWindow.Describe(settings.Keys[i]));
         if (taken.Count > 0)
             Balloon(Lang.T("Schon von einem anderen Programm belegt: {0}. Bitte in den Einstellungen unter SYSTEM eine andere Taste wählen.", string.Join(", ", taken.ToArray())),
@@ -17305,6 +17513,15 @@ class DimmerContext : ApplicationContext
                     form.Shown += (s, e) => form.BeginInvoke((MethodInvoker)delegate { if (!form.Import(start, true)) form.DialogResult = DialogResult.Cancel; });
                 }
                 if (opened == null) opened = settingsForm.Before; else settingsForm.Before = opened;
+                settingsForm.Store = made =>
+                {
+                    if (!made.Save()) return false;
+                    settings = made;
+                    normalShift = dimShift = 0;
+                    imported = false;
+                    ApplySettings(false);
+                    return true;
+                };
                 settingsForm.DimToggle = ToggleInSettings;
                 settingsForm.Pause = PauseInSettings;
                 settingsForm.GoBlack = ToggleBlack;
@@ -17316,6 +17533,7 @@ class DimmerContext : ApplicationContext
                 result = settingsForm.ShowDialog();
                 place = settingsForm.Location;
                 draft = settingsForm.S;
+                opened = settingsForm.Before;           // inzwischen gespeichert?
                 imported |= settingsForm.Imported;      // auch nach einem Wechsel der Sprache noch ungespeichert
                 Lang.Set(draft.Language);
             }
