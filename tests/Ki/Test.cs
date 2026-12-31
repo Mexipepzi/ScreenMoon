@@ -1026,6 +1026,7 @@ static class KiTest
     // ---------- Einstellungen nur mit der Tastatur
     static void Keyboard()
     {
+        Lang.Set("de");
         Theme.Motion = 0;
         var made = new List<Settings>();
         var f = new SettingsForm(new Settings { IdleMinutes = 0 }, null) { Quiet = true, TopMost = true };
