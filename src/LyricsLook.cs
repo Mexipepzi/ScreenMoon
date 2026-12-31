@@ -489,11 +489,7 @@ static class LyricsPainter
                     g.Restore(old);
                 }
             else if (look.Edge == LyricsLook.Outline) Stroke(g, shape, Color.FromArgb((int)(255 * b.Value), dark ? Color.White : Color.Black), 2 * reach);
-            else if (look.Edge == LyricsLook.Glow)
-            {
-                var light = b.Sung >= 0.5 ? b.Bright : b.Color;
-                for (int i = 4; i >= 1; i--) Stroke(g, shape, Color.FromArgb((int)(b.Value * (44 - 6 * i)), light), 2 * reach * i / 4);
-            }
+            else if (look.Edge == LyricsLook.Glow) DrawGlow(g, look, b, shape, reach);
 
             // Karaoke ohne eigene Farbe: der noch nicht gesungene Teil der Zeile ist blasser
             double rest = b.Color.ToArgb() == b.Bright.ToArgb() ? 1 - 0.6 * b.Live : 1;
@@ -505,6 +501,52 @@ static class LyricsPainter
             using (var brush = Paint(look, s, b.Bright, b.Value)) g.FillPath(brush, shape);
             g.Restore(clip);
         }
+    }
+
+    // Die breiten Striche sind teuer, deshalb liegt das Leuchten jeder Zeile fertig als Bild bereit
+    class Halo { public Bitmap Image; public int Used; }
+    static readonly Dictionary<string, Halo> halos = new Dictionary<string, Halo>();
+    static int turn;
+
+    static void DrawGlow(Graphics g, LyricsLook look, Bit b, GraphicsPath shape, float reach)
+    {
+        var light = b.Sung >= 0.5 ? b.Bright : b.Color;
+        var r = shape.GetBounds();
+        if (r.Width <= 0 || r.Height <= 0) return;
+        r.Inflate(reach + 2, reach + 2);
+        int x = (int)Math.Floor(r.X), y = (int)Math.Floor(r.Y);
+        string key = b.Font + "|" + b.Style + "|" + b.Letters + "|" + b.Em + "|" + look.Strength + "|" + light.ToArgb() + "|" + b.Text;
+        Halo halo;
+        if (!halos.TryGetValue(key, out halo))
+        {
+            if (halos.Count >= 40)
+            {
+                string oldest = null;
+                foreach (var h in halos) if (oldest == null || h.Value.Used < halos[oldest].Used) oldest = h.Key;
+                halos[oldest].Image.Dispose();
+                halos.Remove(oldest);
+            }
+            var image = new Bitmap((int)Math.Ceiling(r.Width) + 1, (int)Math.Ceiling(r.Height) + 1, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+            using (var to = Graphics.FromImage(image))
+            {
+                to.SmoothingMode = SmoothingMode.AntiAlias;
+                to.PixelOffsetMode = PixelOffsetMode.Half;
+                to.TranslateTransform(-x, -y);
+                for (int i = 4; i >= 1; i--) Stroke(to, shape, Color.FromArgb(44 - 6 * i, light), 2 * reach * i / 4);
+            }
+            halos[key] = halo = new Halo { Image = image };
+        }
+        halo.Used = ++turn;
+        var area = new Rectangle(x, y, halo.Image.Width, halo.Image.Height);
+        var old = g.Save();
+        g.PixelOffsetMode = PixelOffsetMode.Default;
+        g.InterpolationMode = InterpolationMode.NearestNeighbor;            // wird nicht vergrößert
+        using (var fade = new System.Drawing.Imaging.ImageAttributes())
+        {
+            if (b.Value < 1) fade.SetColorMatrix(new System.Drawing.Imaging.ColorMatrix { Matrix33 = (float)b.Value });
+            g.DrawImage(halo.Image, area, 0, 0, area.Width, area.Height, GraphicsUnit.Pixel, fade);
+        }
+        g.Restore(old);
     }
 
     static void Stroke(Graphics g, GraphicsPath shape, Color c, float width)

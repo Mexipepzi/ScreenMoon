@@ -457,7 +457,7 @@ static class KiTest
         var full = new Scene(); full.Items.Clear(); full.Items.Add(new SceneItem { Kind = ItemKind.Lyrics, Size = 0.06, Font = 1 });
         foreach (bool heavy in new[] { false, true })
         {
-        if (heavy) { LyricsLook.Style(full.Items[0], 3); full.Items[0].Lines = 4; full.Items[0].Look.Karaoke = true; full.Items[0].Look.Caps = false; full.Items[0].Look.Fill = LyricsLook.Moving; began = Stopwatch.StartNew(); }
+        if (heavy) { LyricsLook.Style(full.Items[0], 3); full.Items[0].Lines = 4; full.Items[0].Look.Karaoke = true; full.Items[0].Look.Caps = false; full.Items[0].Look.Fill = LyricsLook.Moving; began = Stopwatch.StartNew(); Until(() => { var m = Media.Get(); return m != null && m.Position < 5; }); }
         using (var f = new Form { FormBorderStyle = FormBorderStyle.None, WindowState = FormWindowState.Maximized, TopMost = true })
         {
             var st = new Stage(full, false) { Dock = DockStyle.Fill };
@@ -474,6 +474,14 @@ static class KiTest
             }, 8);
             me.Refresh();
             Console.WriteLine("Verbrauch" + (heavy ? " mit allen Effekten: " : ": ") + Math.Round((me.TotalProcessorTime.TotalMilliseconds - cpu) / q.ElapsedMilliseconds * 100) + " % eines Kerns");
+            // woran es liegt: ein Bild ohne Fenster
+            var block = LyricsPainter.Build(full.Items[0], st.Size, Song("Mond", "Test", 30, 9), false, false);
+            using (var pic = new Bitmap(st.Width, st.Height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb)) using (var g = Graphics.FromImage(pic))
+            {
+                ItemPainter.Draw(g, full.Items[0], block, null); var one = Stopwatch.StartNew();
+                for (int n = 0; n < 20; n++) ItemPainter.Draw(g, full.Items[0], block, null);
+                Console.WriteLine("Zeichnen: " + one.ElapsedMilliseconds / 20.0 + " ms bei " + st.Size);
+            }
             Shot("songtext-vollbild" + (heavy ? "-effekte" : ""));
             Check(seen.Count >= 3 && seen[0].StartsWith("Der Mond") && seen[1].StartsWith("und jedes"), "läuft mit: " + string.Join(" / ", seen.ToArray()));
         }
