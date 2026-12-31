@@ -128,6 +128,12 @@ static class Popup
     public static bool Forget()
     {
         Close();
+        // Solange der Browser noch läuft, legt er gelöschte Dateien neu an. Braucht er zu lange, wird er beendet: Das Profil soll ohnehin weg
+        for (int i = 0; i < 30 && browser != 0 && Alive(browser); i++) Thread.Sleep(100);
+        if (browser != 0 && Alive(browser))
+            try { using (var p = Process.GetProcessById((int)browser)) p.Kill(); }
+            catch (Exception) { }           // gerade von selbst zu Ende
+        browser = 0;
         for (int i = 0; i < 30; i++)
         {
             try { if (HasProfile) Directory.Delete(Folder, true); return true; }
