@@ -911,7 +911,7 @@ static class KiTest
             {
                 f.TopMost = true; f.Show();
                 var st = Field<EditStage>(f, "stage");
-                st.Pick(1); Wait(0.4); Shot("desktop-gestalten-" + l);
+                st.Pick(1); Wait(1.2); Shot("desktop-gestalten-" + l);
                 int before = st.Scene.Items.Count;
                 foreach (Control c in f.Controls) if (c.Text == Lang.T("AUS BILDSCHIRMSCHONER")) ((TermButton)c).PerformClick();
                 Check(st.Scene.Items.Count == before + Scene.Preset(1).Items.Count, "Elemente aus dem Bildschirmschoner geholt");
