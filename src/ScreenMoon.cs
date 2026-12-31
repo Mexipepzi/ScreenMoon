@@ -12996,12 +12996,44 @@ class Stage : Control
         if (key == groundKey) return;
         groundKey = key;
         if (ground != null) ground.Dispose();
-        ground = new Bitmap(Width, Height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
+        ground = MakeGround(scene, Size, ref problem);
+    }
+
+    // Hintergrund schon laden, bevor er zu sehen ist: ein großes Bild dauert sonst eine halbe Sekunde
+    public void LoadAhead()
+    {
+        var copy = scene.Clone();
+        var size = Size;
+        string key = copy.Ground + size;
+        if (key == groundKey || copy.Kind != Scene.Picture || !IsHandleCreated) return;
+        System.Threading.ThreadPool.QueueUserWorkItem(o =>
+        {
+            string trouble = null;
+            var made = MakeGround(copy, size, ref trouble);
+            try
+            {
+                BeginInvoke((MethodInvoker)delegate
+                {
+                    if (IsDisposed || key == groundKey || key != scene.Ground + Size) { made.Dispose(); return; }
+                    if (ground != null) ground.Dispose();
+                    ground = made;
+                    groundKey = key;
+                    problem = trouble;
+                });
+            }
+            catch (InvalidOperationException) { made.Dispose(); }       // Fenster schon zu
+        });
+    }
+
+    static Bitmap MakeGround(Scene scene, Size size, ref string problem)
+    {
+        int Width = size.Width, Height = size.Height;
+        var ground = new Bitmap(Width, Height, System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
         if (scene.Kind != Scene.Picture) problem = null;
         using (var g = Graphics.FromImage(ground))
         {
             g.Clear(scene.Kind == Scene.Rain ? Color.Black : scene.Color);
-            if (Moving) return;
+            if (scene.Kind == Scene.Stars || scene.Kind == Scene.Rain) return ground;
             if (scene.Kind == Scene.Picture && scene.File.Length > 0 && !IsVideo(scene.File))
                 try
                 {
@@ -13025,6 +13057,7 @@ class Stage : Control
                 catch (Exception) { problem = "DIESES BILD KONNTE NICHT GELADEN WERDEN."; }
             if (scene.Shade > 0) using (var b = new SolidBrush(Color.FromArgb(255 * scene.Shade / 100, Color.Black))) g.FillRectangle(b, 0, 0, Width, Height);
         }
+        return ground;
     }
 
     // Handyfotos liegen oft gedreht in der Datei
@@ -15334,6 +15367,7 @@ class SettingsForm : TermForm
         if (prepared == ResolutionPage) LoadModes();
         p.SendToBack();         // liegt unsichtbar hinter dem gewählten Reiter
         p.Visible = true;
+        if (deskPreview.Parent == p) deskPreview.LoadAhead();
         p.Visible = false;
         prepared++;
         return prepared < pages.Count;
